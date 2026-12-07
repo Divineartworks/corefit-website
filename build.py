@@ -117,7 +117,7 @@ MISSING: list[str] = []
 
 
 def shot(match: re.Match) -> str:
-    key, alt, kind = (match.group(1).split("|") + ["", ""])[:3]
+    key, alt, kind, eager = (match.group(1).split("|") + ["", "", ""])[:4]
     found = sorted((ASSETS / "screens").glob(f"{key}-*.png"))
     if not found:
         MISSING.append(key)
@@ -125,8 +125,8 @@ def shot(match: re.Match) -> str:
     im = Image.open(found[0]).convert("RGB")
     wide = kind == "wide"
     made, size = encode(im, "shot-" + found[0].stem, WIDE_WIDTHS if wide else PHONE_WIDTHS)
-    sizes = "(min-width: 60rem) 80vw, 100vw" if wide else "(min-width: 60rem) 17rem, 78vw"
-    return picture(made, size, sizes, alt, "", False)
+    sizes = "(min-width: 60rem) 46vw, 94vw" if wide else "(min-width: 60rem) 17rem, 46vw"
+    return picture(made, size, sizes, alt, "", bool(eager))
 
 
 def csp_hash(text: str) -> str:
@@ -155,6 +155,19 @@ def main() -> int:
     left = re.findall(r"\{\{[A-Za-z_:]+", page)
     if left:
         print("unfilled placeholders:", left, file=sys.stderr)
+        return 1
+    # Structural defect-class guards (Gate 0 & Norwegian B2B truth contract)
+    required_snippets = [
+        "05:00–23:00",
+        "AvtaleGiro",
+        "Vipps",
+        "4 900",
+        'href="#produkt"',
+        "min-height:2.75rem",
+    ]
+    missing_guards = [s for s in required_snippets if s not in page]
+    if missing_guards:
+        print("defect-class guard failed, missing:", missing_guards, file=sys.stderr)
         return 1
     (DIST / "index.html").write_text(page, encoding="utf-8")
     (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")

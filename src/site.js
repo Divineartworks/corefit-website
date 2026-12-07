@@ -4,13 +4,16 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var sda = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
   var io = "IntersectionObserver" in window;
+
+  var top = d.getElementById("top");
+  if (top) {
+    var solid = function () { top.classList.toggle("is-solid", scrollY > 60); };
+    addEventListener("scroll", solid, { passive: true });
+    solid();
+  }
+
   if (!sda || reduce) {
-    // Without scroll-driven animations (or with reduced motion) the phone swaps screens by step,
-    // and the top bar turns solid after the first screen.
     h.classList.add("no-sda");
-    var top = d.getElementById("top");
-    var solid = function () { top.classList.toggle("is-solid", scrollY > 120); };
-    addEventListener("scroll", solid, { passive: true }); solid();
     var screens = d.querySelectorAll(".screen");
     if (io && screens.length) {
       var steps = d.querySelectorAll(".step");
@@ -24,27 +27,48 @@
       steps.forEach(function (s) { so.observe(s); });
     }
   }
-  // Phone dock: shows once the hero buttons have scrolled away, hides again at the closing section.
+
   var dock = d.getElementById("dock"), cta = d.getElementById("hero-cta"), end = d.getElementById("kontakt");
-  if (dock && io) {
+  if (dock && io && cta && end) {
     var seen = { cta: true, end: false };
     var dx = new IntersectionObserver(function (es) {
       es.forEach(function (e) { seen[e.target === cta ? "cta" : "end"] = e.isIntersecting; });
       dock.classList.toggle("on", !seen.cta && !seen.end);
     });
     dx.observe(cta); dx.observe(end);
-  } else if (dock) { dock.classList.add("on"); }
+  }
 
-  // Interactive Gym Revenue OS ROI calculator + ?gym=&color=&members= branded preview mode.
+  // Zero-login interactive product tour switcher
+  var tourTabs = d.querySelectorAll(".tour__tab[data-tour]");
+  var tourPanes = d.querySelectorAll(".tour__pane[data-pane]");
+  tourTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var target = tab.getAttribute("data-tour");
+      tourTabs.forEach(function (b) {
+        var on = b === tab;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      tourPanes.forEach(function (p) {
+        var on = p.getAttribute("data-pane") === target;
+        p.classList.toggle("is-on", on);
+        p.hidden = !on;
+      });
+    });
+  });
+
+  // Transparent NOK tier + Gym Revenue OS ROI calculator + ?gym=&color=&members= branded preview mode
   var slider = d.getElementById("roi-members");
   var out = d.getElementById("roi-members-out");
   var elRetNote = d.getElementById("roi-retained-note");
   var elRetKr = d.getElementById("roi-retained-kr");
   var elTubsNote = d.getElementById("roi-tubs-note");
   var elSuppKr = d.getElementById("roi-supp-kr");
+  var elLicNote = d.getElementById("roi-license-note");
   var elNetKr = d.getElementById("roi-net-kr");
   var elBreak = d.getElementById("roi-breakeven");
   var presets = d.querySelectorAll(".chip[data-members]");
+  var tierCards = d.querySelectorAll(".tier[data-tier]");
 
   function fmtNok(n) {
     var s = String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
@@ -61,13 +85,15 @@
 
   function computeRoi(rawMembers) {
     var members = Math.max(50, Math.min(2000, Math.round(Number(rawMembers) || 400)));
-    var saasMonthly = 5900;
+    var tierKey = members <= 300 ? "start" : (members <= 900 ? "vekst" : "kjede");
+    var tierLabel = tierKey === "start" ? "Start-lisens" : (tierKey === "vekst" ? "Vekst-lisens" : "Flere sentre-lisens");
+    var saasMonthly = tierKey === "start" ? 4900 : (tierKey === "vekst" ? 5900 : 9900);
     var saasAnnual = saasMonthly * 12;
     var arpm = 653;
     var retainedMembers = Math.round(members * 0.04);
     var retainedAnnual = retainedMembers * arpm * 12;
     var monthlyTubs = Math.round(members * 0.15);
-    var gymGpPerTub = 126; // 70% of 180 kr GP
+    var gymGpPerTub = 126;
     var suppAnnual = monthlyTubs * gymGpPerTub * 12;
     var netAnnual = retainedAnnual + suppAnnual - saasAnnual;
     var tubsForFree = Math.ceil(saasMonthly / gymGpPerTub);
@@ -79,6 +105,7 @@
     setAmount(elRetKr, fmtNok(retainedAnnual), "kr/\u00e5r");
     if (elTubsNote) elTubsNote.textContent = monthlyTubs + " bokser/mnd \u00b7 " + gymGpPerTub + " kr/boks til senteret";
     setAmount(elSuppKr, fmtNok(suppAnnual), "kr/\u00e5r");
+    if (elLicNote) elLicNote.textContent = "Etter " + tierLabel + " " + fmtNok(saasMonthly) + " kr/mnd (" + fmtNok(saasAnnual) + " kr/\u00e5r)";
     if (elNetKr) {
       elNetKr.classList.toggle("is-neg", netAnnual < 0);
       setAmount(elNetKr, (netAnnual >= 0 ? "+" : "") + fmtNok(netAnnual), "kr/\u00e5r");
@@ -88,6 +115,9 @@
     }
     presets.forEach(function (btn) {
       btn.classList.toggle("is-on", Number(btn.getAttribute("data-members")) === members);
+    });
+    tierCards.forEach(function (card) {
+      card.classList.toggle("is-active", card.getAttribute("data-tier") === tierKey);
     });
   }
 
@@ -99,7 +129,6 @@
   }
 
   // Safe branded preview mode (?gym=<Name>&color=<#RRGGBB>&members=<N>)
-  var hexRe = /^#[0-9A-Fa-f]{6}$/;
   var activeColor = "#FF6B35";
   var activeGym = "";
   var ribbon = d.getElementById("preview-ribbon");
@@ -133,10 +162,10 @@
     if (cleanGym) {
       if (ribbon) ribbon.hidden = false;
       if (ribbonText) ribbonText.textContent = "Forh\u00e5ndsvisning for " + cleanGym;
-      if (roiHeading) roiHeading.textContent = "Regnestykket for " + cleanGym + ".";
+      if (roiHeading) roiHeading.textContent = "Pris og regnestykke for " + cleanGym + ".";
     } else {
       if (ribbon) ribbon.hidden = true;
-      if (roiHeading) roiHeading.textContent = "Regnestykket for ditt senter.";
+      if (roiHeading) roiHeading.textContent = "Fast lisens og \u00e6rlig regnestykke for ditt senter.";
     }
     if (membersVal) computeRoi(membersVal);
   }
