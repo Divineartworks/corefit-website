@@ -27,6 +27,7 @@
   <nav aria-label="Hovedmeny">
     <a href="#medlem">Medlemmet</a>
     <a href="#senter">Senteret</a>
+    <a href="#regnestykke">Regnestykket</a>
     <a href="#status">Status</a>
   </nav>
   <a class="btn btn--sm" href="{{APP_URL}}">Prøv appen</a>
@@ -154,6 +155,78 @@
         <h3>Koden i resepsjonen.</h3>
         <p>Medlemmet åpner Sjekk inn og viser koden, og dere taster den inn i konsollen. Den byttes hvert 30. sekund, så en skjermdump fra i går slipper ingen inn.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="roi" id="regnestykke" aria-labelledby="roi-h">
+  <div class="wrap roi__grid">
+    <div class="roi__ctrl">
+      <div class="roi__badge" id="preview-ribbon" hidden>
+        <span class="dot dot--live" aria-hidden="true"></span>
+        <span id="preview-ribbon-text">Forhåndsvisning for senteret</span>
+        <button type="button" class="roi__reset" id="preview-reset">Tilbakestill</button>
+      </div>
+      <h2 id="roi-h">Regnestykket for ditt&nbsp;senter.</h2>
+      <p class="lead">Senteret betaler en fast lisens — medlemmene trener gratis. Flytt skyveknappen for å se hva 4&nbsp;% lavere frafall og 70/30-kosttilskudd betyr i kroner.</p>
+
+      <div class="roi__slider-wrap">
+        <div class="roi__slider-head">
+          <label for="roi-members">Aktive medlemmer</label>
+          <output class="num roi__out" id="roi-members-out" for="roi-members">400</output>
+        </div>
+        <input class="roi__range" id="roi-members" type="range" min="50" max="2000" step="10" value="400">
+        <div class="roi__presets" role="group" aria-label="Hurtigvalg for medlemstall">
+          <button type="button" class="chip" data-members="150">150</button>
+          <button type="button" class="chip is-on" data-members="400">400</button>
+          <button type="button" class="chip" data-members="800">800</button>
+          <button type="button" class="chip" data-members="1500">1 500</button>
+        </div>
+      </div>
+
+      <details class="roi__brand">
+        <summary>Forhåndsvis med eget senternavn og farge</summary>
+        <div class="roi__brand-body">
+          <label class="roi__field">
+            <span>Senternavn</span>
+            <input type="text" id="preview-gym-input" maxlength="60" placeholder="F.eks. Pulz Treningssenter">
+          </label>
+          <div class="roi__swatches" role="group" aria-label="Velg profilfarge">
+            <button type="button" class="swatch is-on" data-color="#FF6B35" aria-label="Ember oransje"></button>
+            <button type="button" class="swatch" data-color="#D4AF37" aria-label="Gull"></button>
+            <button type="button" class="swatch" data-color="#22C55E" aria-label="Grønn"></button>
+            <button type="button" class="swatch" data-color="#38BDF8" aria-label="Isblå"></button>
+            <button type="button" class="swatch" data-color="#E37B92" aria-label="Korall"></button>
+          </div>
+          <div class="roi__brand-actions">
+            <button type="button" class="btn btn--sm" id="preview-apply">Bruk forhåndsvisning</button>
+            <button type="button" class="btn btn--sm btn--ghost" id="preview-copy">Kopier delbar lenke</button>
+            <span class="roi__copied" id="preview-copied" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="roi__ledger" aria-live="polite">
+      <dl class="book roi__book">
+        <div class="book__row">
+          <dt>Beholdt medlemsinntekt <span class="roi__sub" id="roi-retained-note">16 medlemmer/år · 653 kr/mnd snitt</span></dt>
+          <dd class="num" id="roi-retained-kr">125 376 <small>kr/år</small></dd>
+        </div>
+        <div class="book__row">
+          <dt>Senterets 70&nbsp;% andel av kosttilskudd <span class="roi__sub" id="roi-tubs-note">60 bokser/mnd · 126 kr/boks til senteret</span></dt>
+          <dd class="num" id="roi-supp-kr">90 720 <small>kr/år</small></dd>
+        </div>
+        <div class="book__row roi__row-net">
+          <dt>Beregnet netto gevinst etter lisens <span class="roi__sub">Etter 5 900 kr/mnd (70 800 kr/år) i lisens</span></dt>
+          <dd class="num roi__net" id="roi-net-kr">+145 296 <small>kr/år</small></dd>
+        </div>
+        <div class="book__row">
+          <dt>Nullpunkt for gratis app</dt>
+          <dd id="roi-breakeven">47 bokser/mnd eller 8 beholdte medlemmer/år</dd>
+        </div>
+      </dl>
+      <p class="roi__foot">Tallgrunnlag: 653 kr/mnd norsk gjennomsnittspris (SATS Q1 2026), 4&nbsp;% årlig frafallsreduksjon, 15&nbsp;% kjøpsandel på 1 boks/mnd med 180 kr dekningsbidrag (70/30-deling). Illustrativt eksempel, ikke garantert utfall.</p>
     </div>
   </div>
 </section>
