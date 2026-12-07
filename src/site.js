@@ -209,13 +209,76 @@
     });
   }
 
+  var pilotGym = document.getElementById("pilot-gym");
+  var pilotOrg = document.getElementById("pilot-org");
+  var pilotSummary = document.getElementById("pilot-summary");
+  var pilotCopyBtn = document.getElementById("pilot-copy-btn");
+  var pilotDemoBtn = document.getElementById("pilot-demo-btn");
+  var pilotStatus = document.getElementById("pilot-status");
+
+  function syncPilotSummary() {
+    if (!pilotSummary) return;
+    var m = slider ? Math.max(50, Math.min(2000, parseInt(slider.value, 10) || 400)) : 400;
+    var license = m <= 300 ? "4 900 kr/mnd" : (m <= 900 ? "5 900 kr/mnd" : "9 900 kr/mnd");
+    var netText = elNetKr ? elNetKr.textContent.trim() : "";
+    pilotSummary.textContent = "Valgt st\u00f8rrelse: " + fmtNok(m) + " medlemmer \u00b7 veiledende lisens " + license + (netText ? " \u00b7 estimert nettoeffekt " + netText : "") + ".";
+  }
+
+  if (slider) {
+    slider.addEventListener("input", syncPilotSummary);
+    presets.forEach(function (btn) {
+      btn.addEventListener("click", syncPilotSummary);
+    });
+  }
+  if (pilotCopyBtn) {
+    pilotCopyBtn.addEventListener("click", function () {
+      var gymName = (pilotGym && pilotGym.value.trim()) || (gymInput && gymInput.value.trim()) || activeGym || "Uavhengig treningssenter";
+      var orgVal = pilotOrg ? pilotOrg.value.trim() : "";
+      var m = slider ? slider.value : "400";
+      var q = new URLSearchParams();
+      if (gymName && gymName !== "Uavhengig treningssenter") q.set("gym", gymName);
+      if (activeColor && activeColor !== "#FF6B35") q.set("color", activeColor);
+      q.set("members", m);
+      var demoUrl = location.origin + location.pathname + "?" + q.toString() + "#produkt";
+      var brief = [
+        "CoreFit pilotforesp\u00f8rsel",
+        "Senter: " + gymName + (orgVal ? " (" + orgVal + ")" : ""),
+        "Medlemmer: " + m,
+        "Estimert nettoeffekt: " + (elNetKr ? elNetKr.textContent.trim() : "se regnestykke"),
+        "Skreddersydd forh\u00e5ndsvisning: " + demoUrl
+      ].join("\n");
+      if (pilotStatus) pilotStatus.textContent = "Pilot-oppsett klargjort for " + gymName + ".";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(brief).then(function () {
+          if (pilotStatus) pilotStatus.textContent = "Pilot-oppsett kopiert til utklippstavlen \u2014 klart til \u00e5 sende.";
+        }, function () {
+          if (pilotStatus) pilotStatus.textContent = brief;
+        });
+      } else if (pilotStatus) {
+        pilotStatus.textContent = brief;
+      }
+    });
+  }
+  if (pilotDemoBtn) {
+    pilotDemoBtn.addEventListener("click", function () {
+      var gymName = (pilotGym && pilotGym.value.trim()) || (gymInput && gymInput.value.trim()) || "Ditt senter";
+      var m = slider ? slider.value : 400;
+      applyPreview(gymName, activeColor, m);
+      var tour = document.getElementById("produkt");
+      if (tour && tour.scrollIntoView) tour.scrollIntoView({ behavior: "smooth" });
+      if (pilotStatus) pilotStatus.textContent = "Forhåndsvisning aktivert for " + gymName + ".";
+    });
+  }
+
   var qs = new URLSearchParams(location.search);
   var qGym = qs.get("gym");
   var qColor = qs.get("color");
   var qMembers = qs.get("members");
+  if (qGym && pilotGym) pilotGym.value = qGym;
   if (qGym || qColor || qMembers) {
     applyPreview(qGym || "", qColor || "#FF6B35", qMembers || 400);
   } else {
     computeRoi(400);
   }
+  syncPilotSummary();
 })();
