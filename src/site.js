@@ -34,4 +34,159 @@
     });
     dx.observe(cta); dx.observe(end);
   } else if (dock) { dock.classList.add("on"); }
+
+  // Interactive Gym Revenue OS ROI calculator + ?gym=&color=&members= branded preview mode.
+  var slider = d.getElementById("roi-members");
+  var out = d.getElementById("roi-members-out");
+  var elRetNote = d.getElementById("roi-retained-note");
+  var elRetKr = d.getElementById("roi-retained-kr");
+  var elTubsNote = d.getElementById("roi-tubs-note");
+  var elSuppKr = d.getElementById("roi-supp-kr");
+  var elNetKr = d.getElementById("roi-net-kr");
+  var elBreak = d.getElementById("roi-breakeven");
+  var presets = d.querySelectorAll(".chip[data-members]");
+
+  function fmtNok(n) {
+    var s = String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+    return (n < 0 ? "\u2212" : "") + s;
+  }
+
+  function setAmount(el, text, unit) {
+    if (!el) return;
+    el.textContent = text + " ";
+    var sm = d.createElement("small");
+    sm.textContent = unit;
+    el.appendChild(sm);
+  }
+
+  function computeRoi(rawMembers) {
+    var members = Math.max(50, Math.min(2000, Math.round(Number(rawMembers) || 400)));
+    var saasMonthly = 5900;
+    var saasAnnual = saasMonthly * 12;
+    var arpm = 653;
+    var retainedMembers = Math.round(members * 0.04);
+    var retainedAnnual = retainedMembers * arpm * 12;
+    var monthlyTubs = Math.round(members * 0.15);
+    var gymGpPerTub = 126; // 70% of 180 kr GP
+    var suppAnnual = monthlyTubs * gymGpPerTub * 12;
+    var netAnnual = retainedAnnual + suppAnnual - saasAnnual;
+    var tubsForFree = Math.ceil(saasMonthly / gymGpPerTub);
+    var membersForFree = Math.ceil(saasAnnual / (arpm * 12));
+
+    if (slider) slider.value = String(members);
+    if (out) out.textContent = fmtNok(members);
+    if (elRetNote) elRetNote.textContent = retainedMembers + " medlemmer/\u00e5r \u00b7 " + arpm + " kr/mnd snitt";
+    setAmount(elRetKr, fmtNok(retainedAnnual), "kr/\u00e5r");
+    if (elTubsNote) elTubsNote.textContent = monthlyTubs + " bokser/mnd \u00b7 " + gymGpPerTub + " kr/boks til senteret";
+    setAmount(elSuppKr, fmtNok(suppAnnual), "kr/\u00e5r");
+    if (elNetKr) {
+      elNetKr.classList.toggle("is-neg", netAnnual < 0);
+      setAmount(elNetKr, (netAnnual >= 0 ? "+" : "") + fmtNok(netAnnual), "kr/\u00e5r");
+    }
+    if (elBreak) {
+      elBreak.textContent = tubsForFree + " bokser/mnd eller " + membersForFree + " beholdte medlemmer/\u00e5r";
+    }
+    presets.forEach(function (btn) {
+      btn.classList.toggle("is-on", Number(btn.getAttribute("data-members")) === members);
+    });
+  }
+
+  if (slider) {
+    slider.addEventListener("input", function () { computeRoi(slider.value); });
+    presets.forEach(function (btn) {
+      btn.addEventListener("click", function () { computeRoi(btn.getAttribute("data-members")); });
+    });
+  }
+
+  // Safe branded preview mode (?gym=<Name>&color=<#RRGGBB>&members=<N>)
+  var hexRe = /^#[0-9A-Fa-f]{6}$/;
+  var activeColor = "#FF6B35";
+  var activeGym = "";
+  var ribbon = d.getElementById("preview-ribbon");
+  var ribbonText = d.getElementById("preview-ribbon-text");
+  var roiHeading = d.getElementById("roi-h");
+  var gymInput = d.getElementById("preview-gym-input");
+  var swatches = d.querySelectorAll(".swatch[data-color]");
+  var btnApply = d.getElementById("preview-apply");
+  var btnReset = d.getElementById("preview-reset");
+  var btnCopy = d.getElementById("preview-copy");
+  var elCopied = d.getElementById("preview-copied");
+
+  var allowedColors = { "#FF6B35": 1, "#D4AF37": 1, "#22C55E": 1, "#38BDF8": 1, "#E37B92": 1 };
+  function applyPreview(gymName, colorHex, membersVal) {
+    var cleanGym = String(gymName || "").replace(/[<>]/g, "").trim().slice(0, 60);
+    var upper = String(colorHex || "").toUpperCase();
+    var cleanColor = allowedColors[upper] ? upper : "#FF6B35";
+    activeGym = cleanGym;
+    activeColor = cleanColor;
+
+    if (cleanColor === "#FF6B35") {
+      h.removeAttribute("data-accent");
+    } else {
+      h.setAttribute("data-accent", cleanColor);
+    }
+    swatches.forEach(function (sw) {
+      sw.classList.toggle("is-on", sw.getAttribute("data-color") === cleanColor);
+    });
+    if (gymInput && gymInput.value !== cleanGym) gymInput.value = cleanGym;
+
+    if (cleanGym) {
+      if (ribbon) ribbon.hidden = false;
+      if (ribbonText) ribbonText.textContent = "Forh\u00e5ndsvisning for " + cleanGym;
+      if (roiHeading) roiHeading.textContent = "Regnestykket for " + cleanGym + ".";
+    } else {
+      if (ribbon) ribbon.hidden = true;
+      if (roiHeading) roiHeading.textContent = "Regnestykket for ditt senter.";
+    }
+    if (membersVal) computeRoi(membersVal);
+  }
+
+  swatches.forEach(function (sw) {
+    sw.addEventListener("click", function () {
+      activeColor = sw.getAttribute("data-color") || "#FF6B35";
+      swatches.forEach(function (s) { s.classList.toggle("is-on", s === sw); });
+    });
+  });
+  if (btnApply) {
+    btnApply.addEventListener("click", function () {
+      applyPreview(gymInput ? gymInput.value : "", activeColor, slider ? slider.value : 400);
+    });
+  }
+  if (btnReset) {
+    btnReset.addEventListener("click", function () {
+      applyPreview("", "#FF6B35", 400);
+      if (history && history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.hash);
+      }
+    });
+  }
+  if (btnCopy) {
+    btnCopy.addEventListener("click", function () {
+      var nameVal = (gymInput && gymInput.value.trim()) || activeGym;
+      var q = new URLSearchParams();
+      if (nameVal) q.set("gym", nameVal);
+      if (activeColor && activeColor !== "#FF6B35") q.set("color", activeColor);
+      if (slider) q.set("members", slider.value);
+      var url = location.origin + location.pathname + (q.toString() ? "?" + q.toString() : "") + "#regnestykke";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          if (elCopied) elCopied.textContent = "Lenke kopiert.";
+        }, function () {
+          if (elCopied) elCopied.textContent = url;
+        });
+      } else if (elCopied) {
+        elCopied.textContent = url;
+      }
+    });
+  }
+
+  var qs = new URLSearchParams(location.search);
+  var qGym = qs.get("gym");
+  var qColor = qs.get("color");
+  var qMembers = qs.get("members");
+  if (qGym || qColor || qMembers) {
+    applyPreview(qGym || "", qColor || "#FF6B35", qMembers || 400);
+  } else {
+    computeRoi(400);
+  }
 })();

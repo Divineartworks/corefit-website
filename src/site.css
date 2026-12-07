@@ -162,6 +162,54 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--ember);outline-offset
 .door__img{width:100%;height:100%;object-fit:cover}
 @media (max-width:59.99rem){.gym__intro,.gym__pair{grid-template-columns:minmax(0,1fr)}.gym__photo{aspect-ratio:4/3}.door{aspect-ratio:4/3}}
 
+/* gym ROI calculator & branded preview mode */
+.roi{padding:clamp(4.5rem,10vw,8.5rem) 0;border-top:1px solid var(--hair);background:linear-gradient(var(--abyss),var(--ash) 55%,var(--abyss))}
+.roi__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.roi__ctrl .lead{margin-top:1.25rem}
+.roi__badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.45rem .85rem;margin-bottom:1.25rem;border-radius:16px;background:var(--hollow);border:1px solid var(--ember);font-size:.875rem;color:var(--ink)}
+.roi__badge[hidden]{display:none}
+.roi__reset{background:transparent;border:0;color:var(--ember);font:600 .85rem/1 var(--body);padding:.35rem .5rem;min-height:2.75rem;cursor:pointer;text-decoration:underline}
+.roi__slider-wrap{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--hollow);border:1px solid var(--hair)}
+.roi__slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.roi__slider-head label{font-weight:600;color:var(--ink-2)}
+.roi__out{font-size:clamp(2rem,3.5vw,2.75rem);line-height:1;color:var(--ember)}
+.roi__range{width:100%;min-height:2.75rem;margin-top:.75rem;accent-color:var(--ember);cursor:pointer}
+.roi__presets{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.chip{min-height:2.75rem;min-width:4.25rem;padding:0 .95rem;border-radius:12px;border:1px solid var(--hair);background:var(--ash);color:var(--ink-2);font:600 .95rem/1 var(--body);font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.chip:hover{border-color:var(--ink-2);color:var(--ink)}
+.chip.is-on{background:var(--ember);border-color:var(--ember);color:var(--abyss)}
+.roi__brand{margin-top:1.25rem;border:1px solid var(--hair);border-radius:16px;background:var(--ash)}
+.roi__brand summary{list-style:none;cursor:pointer;padding:.9rem 1.2rem;min-height:3rem;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:.95rem;color:var(--ink-2)}
+.roi__brand summary::-webkit-details-marker{display:none}
+.roi__brand summary::after{content:"+";font-size:1.25rem;color:var(--ember)}
+.roi__brand[open] summary::after{content:"\2212"}
+.roi__brand-body{padding:0 1.2rem 1.2rem;display:grid;gap:1rem;border-top:1px solid var(--hair);padding-top:1rem}
+.roi__field{display:grid;gap:.4rem;font-size:.9rem;color:var(--ink-2)}
+.roi__field input{min-height:2.75rem;padding:0 .9rem;border-radius:12px;border:1px solid var(--raised);background:var(--abyss);color:var(--ink);font:500 1rem/1.2 var(--body)}
+.roi__swatches{display:flex;flex-wrap:wrap;gap:.65rem}
+.swatch{width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid var(--hair);cursor:pointer;transition:transform .2s,border-color .2s}
+.swatch[data-color="#FF6B35"]{background:#FF6B35}
+.swatch[data-color="#D4AF37"]{background:#D4AF37}
+.swatch[data-color="#22C55E"]{background:#22C55E}
+.swatch[data-color="#38BDF8"]{background:#38BDF8}
+.swatch[data-color="#E37B92"]{background:#E37B92}
+html[data-accent="#D4AF37"]{--ember:#D4AF37;--ember-soft:#E5C558}
+html[data-accent="#22C55E"]{--ember:#22C55E;--ember-soft:#4ADE80}
+html[data-accent="#38BDF8"]{--ember:#38BDF8;--ember-soft:#7DD3FC}
+html[data-accent="#E37B92"]{--ember:#E37B92;--ember-soft:#F09CAE}
+.swatch.is-on{border-color:var(--ink);transform:scale(1.06)}
+.roi__brand-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.roi__copied{font-size:.875rem;color:var(--ok)}
+.roi__book{margin-top:0}
+.roi__sub{display:block;font-size:.85rem;color:var(--ink-m);margin-top:.2rem}
+.roi__net{color:var(--ok)}
+.roi__net.is-neg{color:var(--ember)}
+.roi__foot{margin-top:1.25rem;font-size:.85rem;color:var(--ink-m);line-height:1.5}
+.roi__book .book__row dd{font-size:clamp(1.65rem,3vw,2.5rem)}
+.roi__book .book__row:last-child dd{font-size:1rem;color:var(--ink)}
+@media (max-width:59.99rem){.roi__grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:47.99rem){.roi__book .book__row:last-child{grid-template-columns:minmax(0,1fr);gap:.45rem}.roi__book .book__row:last-child dd{text-align:left}}
+
 /* timeline that draws itself */
 .start{padding:clamp(5rem,12vw,10rem) 0}
 .start__head{text-align:center}
