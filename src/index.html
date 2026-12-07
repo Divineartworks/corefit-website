@@ -408,9 +408,24 @@
   <div class="wrap close__in">
     <h2 id="close-h">Bli et av de første pilotsentrene i&nbsp;Norge.</h2>
     <p class="lead">Vi tar inn uavhengige sentre på fast pilotvilkår i vinter — med personlig oppsett, utstyrsprofil og null nedetid ved overgang.</p>
-    <div class="row">
-      {{CONTACT_BUTTON}}
-      <a class="btn{{APP_BTN_MOD}}" href="#regnestykke">Tilpass for ditt senter {{ARROW}}</a>
+    <div class="pilot" id="pilot-skjema" aria-label="Pilot-oppsett for ditt senter">
+      <div class="pilot__grid">
+        <label class="pilot__field">
+          <span>Senternavn</span>
+          <input type="text" id="pilot-gym" maxlength="48" placeholder="f.eks. Pulz Treningssenter" autocomplete="organization">
+        </label>
+        <label class="pilot__field">
+          <span>Kommune eller org.nr (valgfritt)</span>
+          <input type="text" id="pilot-org" maxlength="40" placeholder="f.eks. Sandnes · 990798591">
+        </label>
+      </div>
+      <p class="pilot__summary" id="pilot-summary">Valgt størrelse: <strong>400 medlemmer</strong> · lisens fra 4 900 kr/mnd · uforpliktende pilotoppsett.</p>
+      <div class="pilot__actions">
+        {{CONTACT_BUTTON}}
+        <button type="button" class="btn" id="pilot-copy-btn">Kopier ferdig pilot-oppsett {{ARROW}}</button>
+        <button type="button" class="btn btn--ghost" id="pilot-demo-btn">Åpne skreddersydd senterdemo</button>
+      </div>
+      <p class="pilot__status" id="pilot-status" role="status" aria-live="polite"></p>
     </div>
   </div>
 </section>

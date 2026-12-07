@@ -163,6 +163,7 @@ def main() -> int:
         "Vipps",
         "4 900",
         'href="#produkt"',
+        'id="pilot-skjema"',
         "min-height:2.75rem",
     ]
     missing_guards = [s for s in required_snippets if s not in page]
