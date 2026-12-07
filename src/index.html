@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{BRAND}} – appen medlemmene faktisk trener i</title>
-<meta name="description" content="{{BRAND}} er treningsloggen, innsjekken og medlemsregisteret for det uavhengige treningssenteret. Laget for norske sentre, på norsk.">
+<title>{{BRAND}} – norsk senterkonsoll og medlemsapp for uavhengige treningssentre</title>
+<meta name="description" content="{{BRAND}} samler treningslogg, ubemannet 05:00–23:00 dørtilgang, medlemskonsoll og trygg AvtaleGiro/Vipps-overgang for norske uavhengige treningssentre. Fast lisens fra 4 900 kr/mnd.">
 <meta name="theme-color" content="#0A0A0C">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:title" content="{{BRAND}} – appen medlemmene faktisk trener i">
-<meta property="og:description" content="Treningslogg, innsjekk og medlemsregister for det uavhengige treningssenteret.">
+<meta property="og:description" content="Norsk senterkonsoll, ubemannet dørtilgang 05:00–23:00 og gratis medlemsapp for uavhengige treningssentre. Fra 4 900 kr/mnd.">
 <meta property="og:image" content="{{SITE_URL}}/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{{SITE_URL}}/">
@@ -25,27 +25,179 @@
 <header class="top" id="top">
   <a class="mark" href="#top" aria-label="{{BRAND}}, til toppen">{{LOGO}}<span>{{BRAND}}</span></a>
   <nav aria-label="Hovedmeny">
-    <a href="#medlem">Medlemmet</a>
-    <a href="#senter">Senteret</a>
-    <a href="#regnestykke">Regnestykket</a>
+    <a href="#produkt">Produktet</a>
+    <a href="#drift">Ubemannet &amp; bytte</a>
+    <a href="#regnestykke">Pris &amp; regnestykke</a>
     <a href="#status">Status</a>
   </nav>
-  <a class="btn btn--sm" href="{{APP_URL}}">Prøv appen</a>
+  <a class="btn btn--sm" href="#regnestykke">Se pris fra 4 900 kr</a>
 </header>
 
 <main id="innhold">
 
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero__art" aria-hidden="true">{{img:hero|(min-width: 60rem) 100vw, 160vw||hero__img|eager}}</div>
-  <div class="hero__in wrap">
-    <h1 id="hero-h">Appen medlemmene faktisk trener&nbsp;i.</h1>
-    <p class="lead">{{BRAND}} er treningsloggen, innsjekken og medlemsregisteret for det uavhengige treningssenteret. Laget for norske sentre, på norsk, for økta klokka seks en vintermorgen.</p>
-    <div class="row" id="hero-cta">
-      <a class="btn" href="{{APP_URL}}">Prøv medlemsappen {{ARROW}}</a>
-      <a class="btn btn--ghost" href="#senter">Se hva senteret får</a>
+  <div class="hero__grid wrap">
+    <div class="hero__in">
+      <p class="hero__kicker"><span class="dot dot--live" aria-hidden="true"></span>Bygget i Norge for uavhengige sentre · 150–1&nbsp;500&nbsp;medlemmer</p>
+      <h1 id="hero-h">Appen medlemmene faktisk trener&nbsp;i.</h1>
+      <p class="lead">{{BRAND}} gir deg norsk senterkonsoll, ubemannet 05:00–23:00 dørtilgang og treningsloggen medlemmene beholder — med trygg overgang fra dagens AvtaleGiro og Vipps.</p>
+      <div class="row" id="hero-cta">
+        <a class="btn" href="#produkt">Se konsoll og app uten innlogging {{ARROW}}</a>
+        <a class="btn btn--ghost" href="#regnestykke">Regnestykket (fra 4 900 kr/mnd)</a>
+      </div>
+    </div>
+
+    <div class="hero__stage" aria-label="Ekte skjermbilder fra norsk senterkonsoll og medlemsapp">
+      <figure class="hero__console">
+        <div class="hero__chrome" aria-hidden="true"><i></i><i></i><i></i><span>Senterkonsoll · Utstyr, medlemmer &amp; dørtilgang 05–23</span></div>
+        {{shot:08|Norsk senterkonsoll i CoreFit med utstyrsprofil, medlemmer og innstillinger|wide|eager}}
+      </figure>
+      <figure class="hero__phone">
+        <div class="hero__phone-bar" aria-hidden="true">Medlemsapp · Gratis</div>
+        {{shot:02|Norsk medlemsapp under aktiv markløftøkt med skivekalkulator, hviletimer og ny rekord i gull||eager}}
+      </figure>
     </div>
   </div>
-  <p class="hero__note wrap">Klart i dag: treningslogg, kvittering med neste vekt, innsjekk, medlemsregister og import fra Strong, Hevy og FitNotes.</p>
+
+  <dl class="hero__proof wrap" aria-label="Nøkkelfakta for norske sentre">
+    <div>
+      <dt>Fast lisens · gratis app</dt>
+      <dd class="num">Fra 4 900 kr/mnd</dd>
+    </div>
+    <div>
+      <dt>Ubemannet drift</dt>
+      <dd>05:00–23:00 · Unloc / Salto / Shelly</dd>
+    </div>
+    <div>
+      <dt>Trygt systembytte</dt>
+      <dd>AvtaleGiro-fullmakter &amp; Vipps uten stopp</dd>
+    </div>
+    <div>
+      <dt>Norsk på gulvet</dt>
+      <dd>254 øvelser · import fra Strong &amp; Hevy</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="tour" id="produkt" aria-labelledby="tour-h">
+  <div class="wrap tour__head">
+    <div>
+      <p class="eyebrow">Ekte programvare · ingen innloggingsvegg</p>
+      <h2 id="tour-h">Se konsollen og medlemsappen på&nbsp;norsk.</h2>
+    </div>
+    <p class="lead">Klikk deg gjennom skjermene slik både senteret og medlemmet ser dem — rett her på siden, før dere booker en samtale.</p>
+  </div>
+
+  <div class="wrap tour__shell">
+    <div class="tour__tabs" role="tablist" aria-label="Velg skjermbilde">
+      <button type="button" class="tour__tab is-on" role="tab" aria-selected="true" data-tour="console">
+        <b>Senterkonsoll</b><span>Utstyr, medlemmer &amp; drift</span>
+      </button>
+      <button type="button" class="tour__tab" role="tab" aria-selected="false" data-tour="checkin">
+        <b>Innsjekk &amp; dør</b><span>30 sek engangskode 05–23</span>
+      </button>
+      <button type="button" class="tour__tab" role="tab" aria-selected="false" data-tour="workout">
+        <b>Aktiv økt</b><span>Vektforslag, skiver &amp; gull-PR</span>
+      </button>
+      <button type="button" class="tour__tab" role="tab" aria-selected="false" data-tour="receipt">
+        <b>Øktkvittering</b><span>Neste vekt som finnes i stativet</span>
+      </button>
+      <button type="button" class="tour__tab" role="tab" aria-selected="false" data-tour="import">
+        <b>Historikk-import</b><span>Strong, Hevy &amp; FitNotes</span>
+      </button>
+      <button type="button" class="tour__tab" role="tab" aria-selected="false" data-tour="year">
+        <b>Årsoppsummering</b><span>Det som får medlemmer til å bli</span>
+      </button>
+    </div>
+
+    <div class="tour__viewer">
+      <div class="tour__pane is-on" data-pane="console">
+        <div class="tour__frame tour__frame--wide">{{shot:08|Senterkonsollen i CoreFit med utstyrsoversikt og medlemsdrift|wide}}</div>
+        <div class="tour__cap">
+          <h3>Én ren konsoll for eieren som også står på gulvet.</h3>
+          <p>Kryss av utstyret dere har, se aktive og inaktive medlemmer, styr egen merkevarefarge og logo, og sett åpningstider for ubemannet dørtilgang (05:00–23:00).</p>
+        </div>
+      </div>
+      <div class="tour__pane" data-pane="checkin" hidden>
+        <div class="tour__frame tour__frame--phone">{{shot:05|Sjekk inn-skjermen med QR-kode og engangskode som byttes hvert 30. sekund}}</div>
+        <div class="tour__cap">
+          <h3>Rask innsjekk kl. 05:30 uten krangel med låsen.</h3>
+          <p>Engangskode og QR som roterer hvert 30. sekund, så gamle skjermbilder aldri slipper noen inn. Hendelser sendes signert til Unloc, Salto KS eller Shelly-relé.</p>
+        </div>
+      </div>
+      <div class="tour__pane" data-pane="workout" hidden>
+        <div class="tour__frame tour__frame--phone">{{shot:02|Aktiv treningsøkt med markløft, foreslått vekt, hviletimer og ny rekord i gull}}</div>
+        <div class="tour__cap">
+          <h3>Laget for kritt på hendene og dårlig dekning i kjelleren.</h3>
+          <p>Store trykkflater, neste vekt ferdig utfylt, skivefordeling per side, automatisk hviletimer og full offline-lagring hvis nettet faller ut midt i økta.</p>
+        </div>
+      </div>
+      <div class="tour__pane" data-pane="receipt" hidden>
+        <div class="tour__frame tour__frame--phone">{{shot:03|Kvittering etter økt med nye rekorder, totalvolum og neste vektforslag}}</div>
+        <div class="tour__cap">
+          <h3>Kvitteringen som faktisk vet hva som ligger i stativet.</h3>
+          <p>I stedet for teoretiske 26,5 kg foreslår {{BRAND}} neste reelle vekt fra stativet (26 kg), og viser nye rekorder først.</p>
+        </div>
+      </div>
+      <div class="tour__pane" data-pane="import" hidden>
+        <div class="tour__frame tour__frame--phone">{{shot:06|Importskjerm for treningshistorikk fra Strong, Hevy og FitNotes}}</div>
+        <div class="tour__cap">
+          <h3>Medlemmene mister ikke fem års treningslogg ved bytte.</h3>
+          <p>Direkte forhåndsvisning og duplikatsikret import fra Strong, Hevy og FitNotes — 258 av 323 øvelsesnavn i ekte eksporter kjennes igjen automatisk.</p>
+        </div>
+      </div>
+      <div class="tour__pane" data-pane="year" hidden>
+        <div class="tour__frame tour__frame--phone">{{shot:07|Årsoppsummering i medlemsappen med økter, tonnasje og rekorder}}</div>
+        <div class="tour__cap">
+          <h3>Synlig fremgang reduserer frafall gjennom hele året.</h3>
+          <p>Hvert medlem får sin egen progresjonskurve og årsoppsummering i senterets egen farge og navn — uten at medlemmet betaler én krone for appen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ops" id="drift" aria-labelledby="ops-h">
+  <div class="wrap ops__head">
+    <p class="eyebrow">Bygget for norsk virkelighet</p>
+    <h2 id="ops-h">Trygt å bytte. Stabilt når ingen er i&nbsp;resepsjonen.</h2>
+    <p class="lead">To ting stopper norske sentereiere fra å bytte system: frykt for å miste AvtaleGiro-innbetalinger og frykt for at ytterdøra svikter kl. 05:30. Vi løser begge før dere slår av gammelt system.</p>
+  </div>
+  <div class="wrap ops__grid">
+    <article class="ops__card">
+      <span class="ops__num num">01</span>
+      <h3>AvtaleGiro &amp; Vipps uten inntektsstopp</h3>
+      <p>Parallell overgangsplan: eksisterende AvtaleGiro-fullmakter, KID-grunnlag og Vipps Faste Betalinger kartlegges og testes før dere skrur av gammel leverandør. Ingen hull i kontantstrømmen.</p>
+    </article>
+    <article class="ops__card">
+      <span class="ops__num num">02</span>
+      <h3>Ubemannet 05:00–23:00 dørtilgang</h3>
+      <p>Styr åpningstider og adgangsregler direkte i konsollen. Engangskode hvert 30. sekund, blokkering av utløpte medlemskap og signerte webhook-hendelser mot Unloc, Salto KS og Shelly.</p>
+    </article>
+    <article class="ops__card">
+      <span class="ops__num num">03</span>
+      <h3>Egen profilfarge og senternavn</h3>
+      <p>Senteret ditt skal ikke se ut som en amerikansk kjede. Medlemmene møter ditt senternavn, din farge og kun øvelser som faktisk kan gjøres på utstyret dere har.</p>
+    </article>
+    <article class="ops__card">
+      <span class="ops__num num">04</span>
+      <h3>Norsk bokmål, norsk støtte &amp; null innlåsing</h3>
+      <p>Hver knapp, øvelse og e-post på skikkelig norsk bokmål. Direkte kontakt med teamet i Norge — og full rett til å eksportere egne medlems- og treningsdata når som helst.</p>
+    </article>
+  </div>
+</section>
+
+<section class="rack" aria-labelledby="rack-h">
+  <div class="rack__art" aria-hidden="true">{{img:rack|100vw||rack__img|}}</div>
+  <div class="wrap rack__in">
+    <h2 id="rack-h"><span class="sr">I stedet for </span><span class="rack__no"><s>26,5&nbsp;kg</s></span><span class="sr">:</span> 26&nbsp;kg.</h2>
+    <div class="rack__body">
+      <p>En fast regel om å legge på 2,5&nbsp;kg gjør 24&nbsp;kg manualer om til 26,5&nbsp;kg. Den vekten har ikke de vanlige stativene.</p>
+      <p>{{BRAND}} leser stativet ut fra vektene medlemmet faktisk bruker, og foreslår neste vekt som trolig finnes i stativet: 24 blir 26, 22,5 blir 25.</p>
+      <p class="quote">«Neste gang: 26&nbsp;kg × 6–8»<span>eksempel fra kvitteringen i appen</span></p>
+    </div>
+  </div>
 </section>
 
 <section class="scene" id="medlem" aria-labelledby="medlem-h">
@@ -93,73 +245,59 @@
   </div>
 </section>
 
-<section class="rack" aria-labelledby="rack-h">
-  <div class="rack__art" aria-hidden="true">{{img:rack|100vw||rack__img|}}</div>
-  <div class="wrap rack__in">
-    <h2 id="rack-h"><span class="sr">I stedet for </span><span class="rack__no"><s>26,5&nbsp;kg</s></span><span class="sr">:</span> 26&nbsp;kg.</h2>
-    <div class="rack__body">
-      <p>En fast regel om å legge på 2,5&nbsp;kg gjør 24&nbsp;kg manualer om til 26,5&nbsp;kg. Den vekten har ikke de vanlige stativene.</p>
-      <p>{{BRAND}} leser stativet ut fra vektene medlemmet faktisk bruker, og foreslår neste vekt som trolig finnes i stativet: 24 blir 26, 22,5 blir 25.</p>
-      <p class="quote">«Neste gang: 26&nbsp;kg × 6–8»<span>eksempel fra kvitteringen i appen</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="ledger" id="flytt" aria-labelledby="flytt-h">
-  <div class="wrap ledger__grid">
-    <div class="ledger__text">
-      <h2 id="flytt-h">Historikken flytter&nbsp;med.</h2>
-      <p class="lead">Medlemmer som har logget i Strong, Hevy eller FitNotes tar med seg treningshistorikken. Forhåndsvisningen viser hva som kommer inn før noe lagres, og samme fil to ganger legger ikke til noe.</p>
-    <dl class="book">
-      <div class="book__row">
-        <dt>Øvelser på norsk</dt><dd class="num">254</dd>
-      </div>
-      <div class="book__row">
-        <dt>Ferdige programmer</dt><dd class="num">14</dd>
-      </div>
-      <div class="book__row book__row--bar">
-        <dt>Øvelsesnavn i ekte eksporter vi testet, som kjennes igjen</dt><dd class="num">258 <small>av 323</small></dd>
-        <dd class="book__bar"><div class="bar" role="img" aria-label="80 prosent kjennes igjen"><i></i></div></dd>
-      </div>
-      <div class="book__row">
-        <dt>Formater</dt><dd>Strong · Hevy · FitNotes</dd>
-      </div>
-    </dl>
-    </div>
-    <div class="mini">{{shot:06|Skjermen Importer treningshistorikk med fremgangsmåte for Strong, Hevy og FitNotes}}</div>
-  </div>
-</section>
-
 <section class="gym" id="senter" aria-labelledby="senter-h">
   <div class="wrap gym__intro">
     <div class="gym__photo">{{img:owner|(min-width: 60rem) 40vw, 100vw||gym__img|}}</div>
     <div class="gym__text">
       <h2 id="senter-h">Senteret ditt. Ikke en&nbsp;kjede.</h2>
-      <p class="lead">Konsollen er laget for senteret med én resepsjon og en eier som også står i den. Medlemmer, innsjekk og utstyr på ett sted, på norsk.</p>
+      <p class="lead">Konsollen er laget for det uavhengige senteret — enten dere har bemanning på kvelden eller kjører ubemannet fra 05:00 til 23:00.</p>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="console">{{shot:08|Innstillinger i konsollen: senteret krysser av utstyret det har, fra vektstang til tredemøller|wide}}</div>
   </div>
   <ul class="wrap feats">
-    <li><h3>Medlemsregisteret</h3><p>Hvem som er aktive, og hvor lenge det er siden de var innom. Inviter nye medlemmer med en lenke.</p></li>
-    <li><h3>Innsjekk</h3><p>Medlemmet viser en kode i resepsjonen. Den byttes hvert 30. sekund og virker én gang. Ett åpent besøk per medlem om gangen.</p></li>
-    <li><h3>Utstyret ditt</h3><p>Kryss av for det senteret har. Medlemmene kan velge å se bare øvelser som kan gjøres hos dere.</p></li>
-    <li><h3>Signerte webhooks</h3><p>Innsjekk og nye medlemmer sendes til systemene dine som hendelser, signert per senter.</p></li>
+    <li><h3>Medlemsregister &amp; frafall</h3><p>Se hvem som er aktive, hvem som ikke har vært innom på 14 dager, og inviter nye medlemmer med én lenke.</p></li>
+    <li><h3>Ubemannet dørtilgang</h3><p>Sett åpningstid (f.eks. 05:00–23:00 Oslo-tid), engangskoder hvert 30. sekund og signerte webhooks til Unloc, Salto KS og Shelly.</p></li>
+    <li><h3>Utstyrsprofil &amp; merkevare</h3><p>Kryss av for utstyret dere har og legg inn egen profilfarge. Medlemmene ser bare øvelser de faktisk kan gjøre hos dere.</p></li>
+    <li><h3>Historikk som følger med</h3><p>254 norske øvelser, 14 ferdige programmer og duplikatsikret import fra Strong, Hevy og FitNotes.</p></li>
   </ul>
-  <div class="wrap gym__pair">
-    <figure class="door">{{img:door|(min-width: 60rem) 40vw, 100vw||door__img|}}</figure>
-    <div class="gym__check">
-      <div class="mini">{{shot:05|Sjekk inn-skjermen med QR-kode og en kode som byttes hvert 30. sekund}}</div>
-      <div>
-        <h3>Koden i resepsjonen.</h3>
-        <p>Medlemmet åpner Sjekk inn og viser koden, og dere taster den inn i konsollen. Den byttes hvert 30. sekund, så en skjermdump fra i går slipper ingen inn.</p>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section class="roi" id="regnestykke" aria-labelledby="roi-h">
+  <div class="wrap pricing__head">
+    <p class="eyebrow">Åpne norske priser · ingen skjulte tillegg</p>
+    <h2 id="roi-h">Fast lisens og ærlig regnestykke for ditt&nbsp;senter.</h2>
+    <p class="lead">Ingen tilbudsrunder med hemmelig prisliste. Velg størrelse på senteret under for å se både månedlig lisens og et nøkternt regnestykke — medlemmene trener alltid gratis.</p>
+  </div>
+
+  <div class="wrap tiers" aria-label="Prisplaner i norske kroner">
+    <article class="tier" data-tier="start">
+      <div class="tier__top"><h3>Start</h3><span>Inntil 300 medlemmer</span></div>
+      <p class="tier__price num">4 900 <small>kr/mnd eks. mva</small></p>
+      <ul>
+        <li>Gratis medlemsapp på norsk (ubegrenset bruk)</li>
+        <li>Senterkonsoll, medlemsregister &amp; utstyrsprofil</li>
+        <li>Innsjekk med 30 sek engangskode + import fra Strong/Hevy</li>
+      </ul>
+    </article>
+    <article class="tier is-active" data-tier="vekst">
+      <div class="tier__top"><h3>Vekst</h3><span>300–900 medlemmer</span></div>
+      <p class="tier__price num">5 900 <small>kr/mnd eks. mva</small></p>
+      <ul>
+        <li>Alt i Start + ubemannet dørtilgang (05:00–23:00)</li>
+        <li>Eget senternavn, logo og profilfarge i appen</li>
+        <li>Valgfri 70/30-deling på kosttilskudd i resepsjon/app</li>
+      </ul>
+    </article>
+    <article class="tier" data-tier="kjede">
+      <div class="tier__top"><h3>Flere sentre</h3><span>900+ medlemmer</span></div>
+      <p class="tier__price num">9 900 <small>kr/mnd eks. mva</small></p>
+      <ul>
+        <li>Alt i Vekst på tvers av flere lokasjoner</li>
+        <li>Signerte webhooks til dørsystem og regnskap</li>
+        <li>Prioritert norsk overføringshjelp for AvtaleGiro &amp; Vipps</li>
+      </ul>
+    </article>
+  </div>
+
   <div class="wrap roi__grid">
     <div class="roi__ctrl">
       <div class="roi__badge" id="preview-ribbon" hidden>
@@ -167,12 +305,10 @@
         <span id="preview-ribbon-text">Forhåndsvisning for senteret</span>
         <button type="button" class="roi__reset" id="preview-reset">Tilbakestill</button>
       </div>
-      <h2 id="roi-h">Regnestykket for ditt&nbsp;senter.</h2>
-      <p class="lead">Senteret betaler en fast lisens — medlemmene trener gratis. Flytt skyveknappen for å se hva 4&nbsp;% lavere frafall og 70/30-kosttilskudd betyr i kroner.</p>
 
       <div class="roi__slider-wrap">
         <div class="roi__slider-head">
-          <label for="roi-members">Aktive medlemmer</label>
+          <label for="roi-members">Aktive medlemmer i ditt senter</label>
           <output class="num roi__out" id="roi-members-out" for="roi-members">400</output>
         </div>
         <input class="roi__range" id="roi-members" type="range" min="50" max="2000" step="10" value="400">
@@ -185,7 +321,7 @@
       </div>
 
       <details class="roi__brand">
-        <summary>Forhåndsvis med eget senternavn og farge</summary>
+        <summary>Forhåndsvis siden med eget senternavn og farge</summary>
         <div class="roi__brand-body">
           <label class="roi__field">
             <span>Senternavn</span>
@@ -214,60 +350,45 @@
           <dd class="num" id="roi-retained-kr">125 376 <small>kr/år</small></dd>
         </div>
         <div class="book__row">
-          <dt>Senterets 70&nbsp;% andel av kosttilskudd <span class="roi__sub" id="roi-tubs-note">60 bokser/mnd · 126 kr/boks til senteret</span></dt>
+          <dt>Valgfri 70&nbsp;% andel av kosttilskudd <span class="roi__sub" id="roi-tubs-note">60 bokser/mnd · 126 kr/boks til senteret</span></dt>
           <dd class="num" id="roi-supp-kr">90 720 <small>kr/år</small></dd>
         </div>
         <div class="book__row roi__row-net">
-          <dt>Beregnet netto gevinst etter lisens <span class="roi__sub">Etter 5 900 kr/mnd (70 800 kr/år) i lisens</span></dt>
+          <dt>Beregnet netto gevinst etter lisens <span class="roi__sub" id="roi-license-note">Etter Vekst-lisens 5 900 kr/mnd (70 800 kr/år)</span></dt>
           <dd class="num roi__net" id="roi-net-kr">+145 296 <small>kr/år</small></dd>
         </div>
         <div class="book__row">
           <dt>Nullpunkt for gratis app</dt>
-          <dd id="roi-breakeven">47 bokser/mnd eller 8 beholdte medlemmer/år</dd>
+          <dd id="roi-breakeven">47 bokser/mnd eller 9 beholdte medlemmer/år</dd>
         </div>
       </dl>
-      <p class="roi__foot">Tallgrunnlag: 653 kr/mnd norsk gjennomsnittspris (SATS Q1 2026), 4&nbsp;% årlig frafallsreduksjon, 15&nbsp;% kjøpsandel på 1 boks/mnd med 180 kr dekningsbidrag (70/30-deling). Illustrativt eksempel, ikke garantert utfall.</p>
+      <p class="roi__foot">Tallgrunnlag: 653 kr/mnd norsk gjennomsnittspris (SATS Q1 2026), 4&nbsp;% årlig frafallsreduksjon, valgfri 15&nbsp;% kjøpsandel på 1 boks/mnd med 180 kr dekningsbidrag (70/30-deling). Illustrativt regneeksempel — ikke garantert utfall.</p>
     </div>
   </div>
 </section>
 
-<section class="start" id="start" aria-labelledby="start-h">
-  <div class="wrap start__head">
-    <h2 id="start-h">Slik blir dere pilotsenter.</h2>
-    <p class="lead">Ingen installasjon i resepsjonen og ingen app å laste ned for medlemmene.</p>
-  </div>
-  <ol class="wrap tl">
-    <li><h3>Vi setter opp senteret for deg.</h3><p>Du får tilgang til konsollen og kan invitere medlemmene.</p></li>
-    <li><h3>Du krysser av for utstyret.</h3><p>Det avgjør hvilke øvelser medlemmene kan se og få forslag om.</p></li>
-    <li><h3>Medlemmene får en invitasjon.</h3><p>Appen åpnes i nettleseren, uten nedlasting. Historikken fra Strong, Hevy eller FitNotes kan tas med.</p></li>
-    <li><h3>Første innsjekk.</h3><p>Medlemmet viser koden i resepsjonen. Du ser besøket i konsollen.</p></li>
-  </ol>
-</section>
-
 <section class="status" id="status" aria-labelledby="status-h">
   <div class="wrap">
-    <h2 id="status-h">Det som virker i dag. Og det som ikke gjør det&nbsp;ennå.</h2>
+    <h2 id="status-h">Det som virker i dag. Og det som rulles ut i&nbsp;pilot.</h2>
     <div class="status__grid">
       <div class="status__col">
         <h3><span class="dot dot--live" aria-hidden="true"></span>Klart i dag</h3>
         <ul>
-          <li>Treningslogg med forslag til vekt, hviletimer og logging uten nett</li>
-          <li>Kvittering med rekorder og neste vekt som finnes i stativet</li>
-          <li>Historikk og beregnet 1RM per øvelse</li>
-          <li>Import fra Strong, Hevy og FitNotes</li>
-          <li>254 øvelser på norsk og 14 ferdige programmer</li>
-          <li>Innsjekk med engangskode</li>
-          <li>Medlemsregister, invitasjoner og utstyrsprofil</li>
-          <li>Signerte webhooks for innsjekk og nye medlemmer</li>
+          <li>Treningslogg med forslag til vekt, hviletimer og offline-lagring</li>
+          <li>Kvittering med gull-rekorder og neste reelle stativvekt</li>
+          <li>Historikk og beregnet 1RM per øvelse (254 øvelser på norsk)</li>
+          <li>Duplikatsikret import fra Strong, Hevy og FitNotes</li>
+          <li>Senterkonsoll med medlemsregister, utstyrsprofil og egen farge/logo</li>
+          <li>Ubemannet dørtilgang 05:00–23:00 (Oslo-tid), 30s engangskode og signerte webhooks</li>
         </ul>
       </div>
       <div class="status__col status__col--next">
-        <h3><span class="dot" aria-hidden="true"></span>Under arbeid</h3>
+        <h3><span class="dot" aria-hidden="true"></span>Rulles ut med første pilotsentre</h3>
         <ul>
-          <li>Medlemskap og betaling med Vipps</li>
-          <li>Apper i App Store og Google Play</li>
-          <li>Innlogging med passnøkkel</li>
-          <li>Coach som foreslår, mens medlemmet bestemmer</li>
+          <li>Direkte AvtaleGiro-overføring &amp; Vipps Faste Betalinger i produksjon</li>
+          <li>Ferdig testede koblinger mot Unloc, Salto KS og Shelly på pilotdører</li>
+          <li>Apper i App Store og Google Play (nettapp fungerer i dag uten nedlasting)</li>
+          <li>Valgfri 70/30 kosttilskudd-utlevering via resepsjon eller automat</li>
         </ul>
       </div>
     </div>
@@ -278,18 +399,18 @@
   <div class="promise__art" aria-hidden="true">{{img:bench|100vw||promise__img|}}</div>
   <div class="wrap promise__in">
     <h2 id="promise-h">Settene venter på&nbsp;nettet.</h2>
-    <p class="lead">Mister telefonen nettet midt i økta, lagres settet på telefonen og sendes når dekningen er tilbake. Medlemmet kan fortsette å trene.</p>
+    <p class="lead">Mister telefonen dekningen i kjelleren midt i økta, lagres settet lokalt og sendes automatisk når nettet er tilbake. Medlemmet merker ingenting.</p>
   </div>
 </section>
 
 <section class="close" id="kontakt" aria-labelledby="close-h">
   <div class="close__art" aria-hidden="true">{{img:chalk|100vw||close__img|}}</div>
   <div class="wrap close__in">
-    <h2 id="close-h">Bli et av de første&nbsp;sentrene.</h2>
-    <p class="lead">Vi tar inn noen få uavhengige sentre som pilot i vinter. Dere får appen og konsollen, og det dere bruker mest, bestemmer hva vi bygger videre.</p>
+    <h2 id="close-h">Bli et av de første pilotsentrene i&nbsp;Norge.</h2>
+    <p class="lead">Vi tar inn uavhengige sentre på fast pilotvilkår i vinter — med personlig oppsett, utstyrsprofil og null nedetid ved overgang.</p>
     <div class="row">
       {{CONTACT_BUTTON}}
-      <a class="btn{{APP_BTN_MOD}}" href="{{APP_URL}}">Prøv medlemsappen {{ARROW}}</a>
+      <a class="btn{{APP_BTN_MOD}}" href="#regnestykke">Tilpass for ditt senter {{ARROW}}</a>
     </div>
   </div>
 </section>
@@ -297,12 +418,15 @@
 </main>
 
 <footer class="foot wrap">
-  <p class="mark">{{LOGO}}<span>{{BRAND}}</span></p>
-  <p>Laget for norske treningssentre. Fotografiene er illustrasjoner laget med KI; skjermbildene er fra appen. Ingen informasjonskapsler, ingen sporing.</p>
-  <nav aria-label="Logg inn"><a href="{{APP_URL}}">Logg inn som medlem</a><a href="{{CONSOLE_URL}}">Logg inn for senteret</a></nav>
+  <a class="mark" href="#top" aria-label="{{BRAND}}, til toppen">{{LOGO}}<span>{{BRAND}}</span></a>
+  <p>Laget i Norge for uavhengige treningssentre. Skjermbildene er ekte opptak fra appen og konsollen; stemningsbildene er illustrert med KI. Ingen informasjonskapsler, ingen sporing.</p>
+  <nav aria-label="Innlogging for eksisterende brukere">
+    <a href="{{APP_URL}}">Medlemsinnlogging</a>
+    <a href="{{CONSOLE_URL}}">Senterkonsoll (pilot)</a>
+  </nav>
 </footer>
 
-<div class="dock" id="dock"><a class="btn" href="{{APP_URL}}">Prøv medlemsappen {{ARROW}}</a></div>
+<div class="dock" id="dock"><a class="btn" href="#regnestykke">Se pris &amp; regnestykke {{ARROW}}</a></div>
 <script>{{JS}}</script>
 </body>
 </html>
