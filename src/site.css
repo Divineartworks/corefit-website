@@ -232,14 +232,31 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,summ
 .roi__swatches{display:flex;flex-wrap:wrap;gap:.65rem}
 .swatch{width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid var(--hair);cursor:pointer;transition:transform .2s,border-color .2s}
 .swatch[data-color="#FF6B35"]{background:#FF6B35}
+.swatch[data-color="#E3562D"]{background:#E3562D}
 .swatch[data-color="#D4AF37"]{background:#D4AF37}
+.swatch[data-color="#F59E0B"]{background:#F59E0B}
 .swatch[data-color="#22C55E"]{background:#22C55E}
+.swatch[data-color="#10B981"]{background:#10B981}
 .swatch[data-color="#38BDF8"]{background:#38BDF8}
+.swatch[data-color="#0EA5E9"]{background:#0EA5E9}
+.swatch[data-color="#6366F1"]{background:#6366F1}
 .swatch[data-color="#E37B92"]{background:#E37B92}
+html[data-accent="#E3562D"]{--ember:#E3562D;--ember-soft:#F0734F}
 html[data-accent="#D4AF37"]{--ember:#D4AF37;--ember-soft:#E5C558}
+html[data-accent="#F59E0B"]{--ember:#F59E0B;--ember-soft:#FBBF24}
 html[data-accent="#22C55E"]{--ember:#22C55E;--ember-soft:#4ADE80}
+html[data-accent="#10B981"]{--ember:#10B981;--ember-soft:#34D399}
 html[data-accent="#38BDF8"]{--ember:#38BDF8;--ember-soft:#7DD3FC}
+html[data-accent="#0EA5E9"]{--ember:#0EA5E9;--ember-soft:#38BDF8}
+html[data-accent="#6366F1"]{--ember:#6366F1;--ember-soft:#818CF8}
 html[data-accent="#E37B92"]{--ember:#E37B92;--ember-soft:#F09CAE}
+.roi__mva{display:flex;align-items:center;gap:.85rem;width:100%;min-height:3rem;padding:.75rem 1rem;border-radius:14px;border:1px solid var(--hair);background:var(--hollow);font:500 .9rem/1.4 var(--body);color:var(--ink-2);text-align:left;cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.roi__mva:hover{border-color:var(--ctl)}
+.roi__mva[aria-checked="true"]{border-color:var(--ember)}
+.roi__mva-pill{flex:none;position:relative;width:2.5rem;height:1.45rem;border-radius:99px;background:var(--raised);transition:background .2s var(--ease)}
+.roi__mva-pill::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--ink);transition:transform .2s var(--ease)}
+.roi__mva[aria-checked="true"] .roi__mva-pill{background:var(--ember)}
+.roi__mva[aria-checked="true"] .roi__mva-pill::after{transform:translateX(1.05rem);background:var(--abyss)}
 .swatch.is-on{border-color:var(--ink);transform:scale(1.06)}
 .roi__brand-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
 .roi__copied{font-size:.875rem;color:var(--ok)}

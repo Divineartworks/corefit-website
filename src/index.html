@@ -320,6 +320,11 @@
         </div>
       </div>
 
+      <button type="button" role="switch" aria-checked="true" id="roi-mva-unrec" class="roi__mva">
+        <span class="roi__mva-pill" aria-hidden="true"></span>
+        <span>Mva-unntatt treningssenter (regn med 25&nbsp;% ikke-fradragsberettiget mva på lisens, jf. mval.&nbsp;§&nbsp;3-8)</span>
+      </button>
+
       <details class="roi__brand">
         <summary>Forhåndsvis siden med eget senternavn og farge</summary>
         <div class="roi__brand-body">
@@ -329,9 +334,14 @@
           </label>
           <div class="roi__swatches" role="group" aria-label="Velg profilfarge">
             <button type="button" class="swatch is-on" data-color="#FF6B35" aria-label="Ember oransje"></button>
+            <button type="button" class="swatch" data-color="#E3562D" aria-label="Terrakotta oransje"></button>
             <button type="button" class="swatch" data-color="#D4AF37" aria-label="Gull"></button>
+            <button type="button" class="swatch" data-color="#F59E0B" aria-label="Rav"></button>
             <button type="button" class="swatch" data-color="#22C55E" aria-label="Grønn"></button>
+            <button type="button" class="swatch" data-color="#10B981" aria-label="Smaragd"></button>
             <button type="button" class="swatch" data-color="#38BDF8" aria-label="Isblå"></button>
+            <button type="button" class="swatch" data-color="#0EA5E9" aria-label="Himmelblå"></button>
+            <button type="button" class="swatch" data-color="#6366F1" aria-label="Indigo"></button>
             <button type="button" class="swatch" data-color="#E37B92" aria-label="Korall"></button>
           </div>
           <div class="roi__brand-actions">
@@ -354,15 +364,15 @@
           <dd class="num" id="roi-supp-kr">90 720 <small>kr/år</small></dd>
         </div>
         <div class="book__row roi__row-net">
-          <dt>Beregnet netto gevinst etter lisens <span class="roi__sub" id="roi-license-note">Etter Vekst-lisens 5 900 kr/mnd (70 800 kr/år)</span></dt>
-          <dd class="num roi__net" id="roi-net-kr">+145 296 <small>kr/år</small></dd>
+          <dt>Beregnet netto gevinst etter lisens <span class="roi__sub" id="roi-license-note">Etter Vekst-lisens 5 900 kr/mnd eks. mva (7 375 kr/mnd · 88 500 kr/år inkl. mva)</span></dt>
+          <dd class="num roi__net" id="roi-net-kr">+127 596 <small>kr/år</small></dd>
         </div>
         <div class="book__row">
           <dt>Nullpunkt for gratis app</dt>
-          <dd id="roi-breakeven">47 bokser/mnd eller 9 beholdte medlemmer/år</dd>
+          <dd id="roi-breakeven">59 bokser/mnd eller 12 beholdte medlemmer/år</dd>
         </div>
       </dl>
-      <p class="roi__foot">Tallgrunnlag: 653 kr/mnd norsk gjennomsnittspris (SATS Q1 2026), 4&nbsp;% årlig frafallsreduksjon, valgfri 15&nbsp;% kjøpsandel på 1 boks/mnd med 180 kr dekningsbidrag (70/30-deling). Illustrativt regneeksempel — ikke garantert utfall.</p>
+      <p class="roi__foot">Tallgrunnlag: 653 kr/mnd norsk gjennomsnittspris (SATS Q1 2026), 4&nbsp;% årlig frafallsreduksjon, valgfri 15&nbsp;% kjøpsandel på 1 boks/mnd med 180 kr dekningsbidrag (70/30-deling). Fordi treningsmedlemskap er mva-unntatt (mval.&nbsp;§&nbsp;3-8), får sentre normalt ikke fradrag for inngående mva på programvarelisensen — avkrysningsboksen over regner derfor med reell kontantkostnad inkl. 25&nbsp;% mva som standard. Illustrativt regneeksempel — ikke garantert utfall.</p>
     </div>
   </div>
 </section>
@@ -409,6 +419,7 @@
     <h2 id="close-h">Bli et av de første pilotsentrene i&nbsp;Norge.</h2>
     <p class="lead">Vi tar inn uavhengige sentre på fast pilotvilkår i vinter — med personlig oppsett, utstyrsprofil og null nedetid ved overgang.</p>
     <div class="pilot" id="pilot-skjema" aria-label="Pilot-oppsett for ditt senter">
+      <input type="hidden" id="pilot-aff" value="">
       <div class="pilot__grid">
         <label class="pilot__field">
           <span>Senternavn</span>
