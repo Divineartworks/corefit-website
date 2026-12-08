@@ -164,6 +164,11 @@ def main() -> int:
         "4 900",
         'href="#produkt"',
         'id="pilot-skjema"',
+        'id="pilot-aff"',
+        'id="roi-mva-unrec"',
+        "mval.",
+        'data-accent="#E3562D"',
+        'data-accent="#6366F1"',
         "min-height:2.75rem",
     ]
     missing_guards = [s for s in required_snippets if s not in page]
