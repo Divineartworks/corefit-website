@@ -14,7 +14,8 @@
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:5rem;scrollbar-color:var(--raised) var(--abyss);background:var(--abyss)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:5.5rem;scrollbar-color:var(--raised) var(--abyss);background:var(--abyss)}
+section[id],#pilot-skjema{scroll-margin-top:5.5rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--abyss);color:var(--ink);font:400 1.03rem/1.58 var(--body);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased;caret-color:var(--ember);overflow-x:clip}
 ::selection{background:var(--ember);color:var(--abyss)}

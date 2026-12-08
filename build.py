@@ -188,6 +188,7 @@ def main() -> int:
     (DIST / "_headers").write_text(
         "/*\n"
         f"  Content-Security-Policy: {csp}\n"
+        "  X-Frame-Options: DENY\n"
         "  X-Content-Type-Options: nosniff\n"
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n"

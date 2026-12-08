@@ -84,12 +84,15 @@
     el.appendChild(sm);
   }
 
+  var activeMembers = 400;
+
   function includeUnrecoverableMva() {
     return !mvaToggle || mvaToggle.getAttribute("aria-checked") !== "false";
   }
 
   function computeRoi(rawMembers) {
     var members = Math.max(50, Math.min(2000, Math.round(Number(rawMembers) || 400)));
+    activeMembers = members;
     var tierKey = members <= 300 ? "start" : (members <= 900 ? "vekst" : "kjede");
     var tierLabel = tierKey === "start" ? "Start-lisens" : (tierKey === "vekst" ? "Vekst-lisens" : "Flere sentre-lisens");
     var saasExMva = tierKey === "start" ? 4900 : (tierKey === "vekst" ? 5900 : 9900);
@@ -142,7 +145,7 @@
     mvaToggle.addEventListener("click", function () {
       var next = mvaToggle.getAttribute("aria-checked") === "false";
       mvaToggle.setAttribute("aria-checked", next ? "true" : "false");
-      computeRoi(slider ? slider.value : 400);
+      computeRoi(activeMembers);
       syncPilotSummary();
     });
   }
@@ -239,12 +242,14 @@
   });
   if (btnApply) {
     btnApply.addEventListener("click", function () {
-      applyPreview(gymInput ? gymInput.value : "", activeColor, slider ? slider.value : 400);
+      applyPreview(gymInput ? gymInput.value : "", activeColor, activeMembers);
+      syncPilotSummary();
     });
   }
   if (btnReset) {
     btnReset.addEventListener("click", function () {
       applyPreview("", "#FF6B35", 400);
+      syncPilotSummary();
       if (history && history.replaceState) {
         history.replaceState(null, "", location.pathname + location.hash);
       }
@@ -256,7 +261,7 @@
       var q = new URLSearchParams();
       if (nameVal) q.set("gym", nameVal);
       if (activeColor && activeColor !== "#FF6B35") q.set("color", activeColor);
-      if (slider) q.set("members", slider.value);
+      q.set("members", String(activeMembers));
       if (activeAff) q.set("aff", activeAff);
       var url = location.origin + location.pathname + (q.toString() ? "?" + q.toString() : "") + "#regnestykke";
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -281,7 +286,7 @@
 
   function syncPilotSummary() {
     if (!pilotSummary) return;
-    var m = slider ? Math.max(50, Math.min(2000, parseInt(slider.value, 10) || 400)) : 400;
+    var m = activeMembers;
     var exMva = m <= 300 ? 4900 : (m <= 900 ? 5900 : 9900);
     var mvaOn = includeUnrecoverableMva();
     var license = mvaOn
@@ -302,7 +307,7 @@
     pilotCopyBtn.addEventListener("click", function () {
       var gymName = (pilotGym && pilotGym.value.trim()) || (gymInput && gymInput.value.trim()) || activeGym || "Uavhengig treningssenter";
       var orgVal = pilotOrg ? pilotOrg.value.trim() : "";
-      var m = slider ? slider.value : "400";
+      var m = String(activeMembers);
       var q = new URLSearchParams();
       if (gymName && gymName !== "Uavhengig treningssenter") q.set("gym", gymName);
       if (activeColor && activeColor !== "#FF6B35") q.set("color", activeColor);
@@ -334,8 +339,8 @@
   if (pilotDemoBtn) {
     pilotDemoBtn.addEventListener("click", function () {
       var gymName = (pilotGym && pilotGym.value.trim()) || (gymInput && gymInput.value.trim()) || "Ditt senter";
-      var m = slider ? slider.value : 400;
-      applyPreview(gymName, activeColor, m);
+      applyPreview(gymName, activeColor, activeMembers);
+      syncPilotSummary();
       var tour = document.getElementById("produkt");
       if (tour && tour.scrollIntoView) tour.scrollIntoView({ behavior: "smooth" });
       if (pilotStatus) pilotStatus.textContent = "Forh\u00e5ndsvisning aktivert for " + gymName + ".";
