@@ -35,8 +35,8 @@ CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 ARROW = ('<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" '
          'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 # A plate-loaded bar seen end-on: the ledger's one mark.
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6B35"/>'
-        '<path d="M8.5 11.5v9M12.5 8v16M19.5 8v16M23.5 11.5v9M12.5 16h7" stroke="#0A0A0C" stroke-width="2.6" '
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#121316"/>'
+        '<path d="M8.5 11.5v9M12.5 8v16M19.5 8v16M23.5 11.5v9M12.5 16h7" stroke="#F6F3EC" stroke-width="2.6" '
         'stroke-linecap="round"/></svg>')
 
 FONTS = [  # (file, family, weight, preload)
@@ -95,11 +95,11 @@ def picture(made, size, sizes, alt, cls, eager) -> str:
     avif = ", ".join(f"img/{a} {wd}w" for wd, a, _ in made)
     webp = ", ".join(f"img/{b} {wd}w" for wd, _, b in made)
     mid = made[min(1, len(made) - 1)][2]
-    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    load = 'loading="eager" fetchpriority="high" decoding="sync"' if eager else 'loading="lazy" decoding="async"'
     return (f'<picture><source type="image/avif" srcset="{avif}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{webp}" sizes="{sizes}">'
             f'<img src="img/{mid}" width="{w}" height="{h}" alt="{html.escape(alt)}" class="{cls}" '
-            f'{load} decoding="async"></picture>')
+            f'{load}></picture>')
 
 
 def photo(match: re.Match, preloads: list[str]) -> str:
@@ -170,6 +170,11 @@ def main() -> int:
         'data-accent="#E3562D"',
         'data-accent="#6366F1"',
         "min-height:2.75rem",
+        'step="1"',
+        "scroll-margin-top",
+        "nordic-hero",
+        "unmanned-door",
+        "reception-shelf",
     ]
     missing_guards = [s for s in required_snippets if s not in page]
     if missing_guards:
@@ -177,7 +182,7 @@ def main() -> int:
         return 1
     (DIST / "index.html").write_text(page, encoding="utf-8")
     (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
-    hero = Image.open(ASSETS / "photos" / "hero.jpg").convert("RGB")
+    hero = Image.open(ASSETS / "photos" / "nordic-hero.jpg").convert("RGB")
     ow = round(hero.height * 1200 / 630)
     left_x = max(0, min(hero.width - ow, round(hero.width * 0.62 - ow / 2)))
     hero.crop((left_x, 0, left_x + ow, hero.height)).resize((1200, 630), Image.LANCZOS).save(DIST / "og.jpg", quality=82)

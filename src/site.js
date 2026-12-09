@@ -1,31 +1,13 @@
 (function () {
   var d = document, h = d.documentElement;
   h.classList.add("js");
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var sda = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
   var io = "IntersectionObserver" in window;
 
   var top = d.getElementById("top");
   if (top) {
-    var solid = function () { top.classList.toggle("is-solid", scrollY > 60); };
+    var solid = function () { top.classList.toggle("is-solid", scrollY > 40); };
     addEventListener("scroll", solid, { passive: true });
     solid();
-  }
-
-  if (!sda || reduce) {
-    h.classList.add("no-sda");
-    var screens = d.querySelectorAll(".screen");
-    if (io && screens.length) {
-      var steps = d.querySelectorAll(".step");
-      var so = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var n = Array.prototype.indexOf.call(steps, e.target);
-          screens.forEach(function (s, i) { s.classList.toggle("on", i <= n); });
-        });
-      }, { rootMargin: "-45% 0px -45% 0px" });
-      steps.forEach(function (s) { so.observe(s); });
-    }
   }
 
   var dock = d.getElementById("dock"), cta = d.getElementById("hero-cta"), end = d.getElementById("kontakt");
@@ -38,8 +20,8 @@
     dx.observe(cta); dx.observe(end);
   }
 
-  // Zero-login interactive product tour switcher
-  var tourTabs = d.querySelectorAll(".tour__tab[data-tour]");
+  // Zero-login interactive product studio tabs
+  var tourTabs = d.querySelectorAll(".studio__tab[data-tour]");
   var tourPanes = d.querySelectorAll(".tour__pane[data-pane]");
   tourTabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
@@ -57,7 +39,7 @@
     });
   });
 
-  // Transparent NOK tier + Gym Revenue OS ROI calculator + ?gym=&color=&members= branded preview mode
+  // Transparent NOK tier + Gym Revenue OS ROI calculator + live Hero/Page Brand Rebrander
   var slider = d.getElementById("roi-members");
   var out = d.getElementById("roi-members-out");
   var elRetNote = d.getElementById("roi-retained-note");
@@ -70,6 +52,9 @@
   var mvaToggle = d.getElementById("roi-mva-unrec");
   var presets = d.querySelectorAll(".chip[data-members]");
   var tierCards = d.querySelectorAll(".tier[data-tier]");
+  var liveGymEls = d.querySelectorAll("[data-live-gym]");
+  var liveGymShortEls = d.querySelectorAll("[data-live-gym-short]");
+  var liveMemberEls = d.querySelectorAll("[data-live-members]");
 
   function fmtNok(n) {
     var s = String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
@@ -111,6 +96,7 @@
 
     if (slider) slider.value = String(members);
     if (out) out.textContent = fmtNok(members);
+    liveMemberEls.forEach(function (el) { el.textContent = fmtNok(members); });
     if (elRetNote) elRetNote.textContent = retainedMembers + " medlemmer/\u00e5r \u00b7 " + arpm + " kr/mnd snitt";
     setAmount(elRetKr, fmtNok(retainedAnnual), "kr/\u00e5r");
     if (elTubsNote) elTubsNote.textContent = monthlyTubs + " bokser/mnd \u00b7 " + gymGpPerTub + " kr/boks til senteret";
@@ -136,9 +122,9 @@
   }
 
   if (slider) {
-    slider.addEventListener("input", function () { computeRoi(slider.value); });
+    slider.addEventListener("input", function () { computeRoi(slider.value); syncPilotSummary(); });
     presets.forEach(function (btn) {
-      btn.addEventListener("click", function () { computeRoi(btn.getAttribute("data-members")); });
+      btn.addEventListener("click", function () { computeRoi(btn.getAttribute("data-members")); syncPilotSummary(); });
     });
   }
   if (mvaToggle) {
@@ -150,7 +136,6 @@
     });
   }
 
-  // Strict SHA-256 CSP-safe branded preview mode (?gym=<Name>&color=<#RRGGBB>&members=<N>&aff=<Code>)
   var activeColor = "#FF6B35";
   var activeGym = "";
   var activeAff = "";
@@ -158,13 +143,13 @@
   var ribbonText = d.getElementById("preview-ribbon-text");
   var roiHeading = d.getElementById("roi-h");
   var gymInput = d.getElementById("preview-gym-input");
+  var heroGymInput = d.getElementById("hero-gym-input");
   var swatches = d.querySelectorAll(".swatch[data-color]");
   var btnApply = d.getElementById("preview-apply");
   var btnReset = d.getElementById("preview-reset");
   var btnCopy = d.getElementById("preview-copy");
   var elCopied = d.getElementById("preview-copied");
 
-  // Curated WCAG-checked tokens matching src/site.css html[data-accent="..."] (zero inline CSS).
   var curatedSwatches = [
     { hex: "#FF6B35", r: 255, g: 107, b: 53 },
     { hex: "#E3562D", r: 227, g: 86, b: 45 },
@@ -187,17 +172,13 @@
     var r = parseInt(upper.slice(1, 3), 16);
     var g = parseInt(upper.slice(3, 5), 16);
     var b = parseInt(upper.slice(5, 7), 16);
-    var best = "#FF6B35";
-    var bestDist = Infinity;
+    var best = "#FF6B35", bestDist = Infinity;
     for (var j = 0; j < curatedSwatches.length; j++) {
       var sw = curatedSwatches[j];
       var rm = (r + sw.r) / 2;
       var dr = r - sw.r, dg = g - sw.g, db = b - sw.b;
       var dist = (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = sw.hex;
-      }
+      if (dist < bestDist) { bestDist = dist; best = sw.hex; }
     }
     return best;
   }
@@ -222,6 +203,12 @@
       sw.classList.toggle("is-on", sw.getAttribute("data-color") === cleanColor);
     });
     if (gymInput && gymInput.value !== cleanGym) gymInput.value = cleanGym;
+    if (heroGymInput && heroGymInput.value !== cleanGym) heroGymInput.value = cleanGym;
+
+    var displayFull = cleanGym || "Nordisk Styrke \u00b7 Stavanger";
+    var displayShort = cleanGym || "Nordisk Styrke";
+    liveGymEls.forEach(function (el) { el.textContent = displayFull; });
+    liveGymShortEls.forEach(function (el) { el.textContent = displayShort; });
 
     if (cleanGym) {
       if (ribbon) ribbon.hidden = false;
@@ -236,10 +223,24 @@
 
   swatches.forEach(function (sw) {
     sw.addEventListener("click", function () {
-      activeColor = sw.getAttribute("data-color") || "#FF6B35";
-      swatches.forEach(function (s) { s.classList.toggle("is-on", s === sw); });
+      var col = sw.getAttribute("data-color") || "#FF6B35";
+      applyPreview(activeGym || (heroGymInput ? heroGymInput.value : "") || (gymInput ? gymInput.value : ""), col, activeMembers);
+      syncPilotSummary();
     });
   });
+
+  if (heroGymInput) {
+    heroGymInput.addEventListener("input", function () {
+      applyPreview(heroGymInput.value, activeColor, activeMembers);
+      syncPilotSummary();
+    });
+  }
+  if (gymInput) {
+    gymInput.addEventListener("input", function () {
+      applyPreview(gymInput.value, activeColor, activeMembers);
+      syncPilotSummary();
+    });
+  }
   if (btnApply) {
     btnApply.addEventListener("click", function () {
       applyPreview(gymInput ? gymInput.value : "", activeColor, activeMembers);
@@ -276,13 +277,13 @@
     });
   }
 
-  var pilotGym = document.getElementById("pilot-gym");
-  var pilotOrg = document.getElementById("pilot-org");
-  var pilotAff = document.getElementById("pilot-aff");
-  var pilotSummary = document.getElementById("pilot-summary");
-  var pilotCopyBtn = document.getElementById("pilot-copy-btn");
-  var pilotDemoBtn = document.getElementById("pilot-demo-btn");
-  var pilotStatus = document.getElementById("pilot-status");
+  var pilotGym = d.getElementById("pilot-gym");
+  var pilotOrg = d.getElementById("pilot-org");
+  var pilotAff = d.getElementById("pilot-aff");
+  var pilotSummary = d.getElementById("pilot-summary");
+  var pilotCopyBtn = d.getElementById("pilot-copy-btn");
+  var pilotDemoBtn = d.getElementById("pilot-demo-btn");
+  var pilotStatus = d.getElementById("pilot-status");
 
   function syncPilotSummary() {
     if (!pilotSummary) return;
@@ -297,12 +298,6 @@
     pilotSummary.textContent = "Valgt st\u00f8rrelse: " + fmtNok(m) + " medlemmer \u00b7 veiledende lisens " + license + (netText ? " \u00b7 estimert nettoeffekt " + netText : "") + affNote + ".";
   }
 
-  if (slider) {
-    slider.addEventListener("input", syncPilotSummary);
-    presets.forEach(function (btn) {
-      btn.addEventListener("click", syncPilotSummary);
-    });
-  }
   if (pilotCopyBtn) {
     pilotCopyBtn.addEventListener("click", function () {
       var gymName = (pilotGym && pilotGym.value.trim()) || (gymInput && gymInput.value.trim()) || activeGym || "Uavhengig treningssenter";
@@ -341,8 +336,8 @@
       var gymName = (pilotGym && pilotGym.value.trim()) || (gymInput && gymInput.value.trim()) || "Ditt senter";
       applyPreview(gymName, activeColor, activeMembers);
       syncPilotSummary();
-      var tour = document.getElementById("produkt");
-      if (tour && tour.scrollIntoView) tour.scrollIntoView({ behavior: "smooth" });
+      var topEl = d.getElementById("top");
+      if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ behavior: "smooth" });
       if (pilotStatus) pilotStatus.textContent = "Forh\u00e5ndsvisning aktivert for " + gymName + ".";
     });
   }
