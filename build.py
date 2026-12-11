@@ -178,6 +178,8 @@ def main() -> int:
         'id="hero-unlock-btn"',
         'id="hero-logset-btn"',
         "data-equip-sim",
+        'data-tour-sim="checkin"',
+        'data-tour-sim="workout"',
         "lockedtfin.app/q/NOR-STR-2026-DRAFT",
     ]
     missing_guards = [s for s in required_snippets if s not in page]

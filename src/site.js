@@ -459,5 +459,109 @@
     });
   }
 
+  // Round 3 interactive Band 2 mini-screens (live 30s OTP door check-in, barbell plate math, 26 kg rack step, CSV import)
+  var otpEl = d.getElementById("tour-otp-code");
+  var otpTtlEl = d.getElementById("tour-otp-ttl");
+  var tourOpenBtn = d.getElementById("tour-door-open");
+  var tourRotBtn = d.getElementById("tour-otp-rotate");
+  var tourDoorMsg = d.getElementById("tour-door-msg");
+  var otpPool = ["992M-HXXW", "418K-NTRV", "735P-QFJM", "209B-WLCX"];
+  var otpIdx = 0;
+  var otpSec = 28;
+  function rotateOtp() {
+    otpIdx = (otpIdx + 1) % otpPool.length;
+    otpSec = 30;
+    if (otpEl) otpEl.textContent = otpPool[otpIdx];
+    if (otpTtlEl) otpTtlEl.textContent = "Ny kode om 30 sek \u00b7 Anti-passback aktiv";
+  }
+  if (otpEl && otpTtlEl) {
+    setInterval(function () {
+      otpSec -= 1;
+      if (otpSec <= 0) { rotateOtp(); return; }
+      otpTtlEl.textContent = "Ny kode om " + otpSec + " sek \u00b7 Anti-passback aktiv";
+    }, 1000);
+  }
+  if (tourRotBtn) tourRotBtn.addEventListener("click", rotateOtp);
+  if (tourOpenBtn) {
+    tourOpenBtn.addEventListener("click", function () {
+      tourOpenBtn.classList.add("is-done");
+      tourOpenBtn.textContent = "D\u00f8r \u00e5pnet (Salto KS) \u2713";
+      if (tourDoorMsg) tourDoorMsg.textContent = "Signert hendelse logget i konsollen for " + (activeGym || "Nordisk Styrke") + ".";
+      setTimeout(function () {
+        tourOpenBtn.classList.remove("is-done");
+        tourOpenBtn.textContent = "\u00c5pne ytterd\u00f8r n\u00e5";
+      }, 2200);
+    });
+  }
+
+  var barBtns = d.querySelectorAll(".mini-chip[data-bar-kg]");
+  var barTotal = d.getElementById("tour-bar-total");
+  var barPlates = d.getElementById("tour-bar-plates");
+  var tourLogBtn = d.getElementById("tour-log-btn");
+  var tourLogMsg = d.getElementById("tour-log-msg");
+  var plateMap = { "60": "Per side: 20 kg", "80": "Per side: 20 kg + 10 kg", "100": "Per side: 20 kg + 20 kg", "120": "Per side: 25 kg + 25 kg" };
+  barBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var kg = btn.getAttribute("data-bar-kg");
+      barBtns.forEach(function (b) { b.classList.toggle("is-on", b === btn); });
+      if (barTotal) barTotal.textContent = kg + " kg \u00d7 5";
+      if (barPlates) barPlates.textContent = plateMap[kg] || "Per side: 20 kg";
+    });
+  });
+  if (tourLogBtn) {
+    tourLogBtn.addEventListener("click", function () {
+      tourLogBtn.classList.add("is-done");
+      tourLogBtn.textContent = "Sett logget \u00b7 Ny gull-PR \u2713";
+      if (tourLogMsg) tourLogMsg.textContent = "Hviletimer 02:30 startet \u00b7 Lagret lokalt (offline-sikret).";
+      setTimeout(function () {
+        tourLogBtn.classList.remove("is-done");
+        tourLogBtn.textContent = "Logg sett \u00b7 start hvile";
+      }, 2200);
+    });
+  }
+
+  var rackBtns = d.querySelectorAll(".mini-chip[data-rack-cur]");
+  var rackBad = d.getElementById("tour-rack-bad");
+  var rackGood = d.getElementById("tour-rack-good");
+  var rackNote = d.getElementById("tour-rack-note");
+  var rackMap = {
+    "20": ["22,5 kg", "22 kg", "20 \u2192 22 kg (2 kg steg i manualstativet)"],
+    "22.5": ["25,0 kg", "25 kg", "22,5 \u2192 25 kg (2,5 kg steg i stativet)"],
+    "24": ["26,5 kg", "26 kg", "L\u00e6rt fra senterets 2 kg manualstativ"],
+    "28": ["30,5 kg", "30 kg", "28 \u2192 30 kg (unng\u00e5r fiktive 30,5 kg)"]
+  };
+  rackBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-rack-cur");
+      rackBtns.forEach(function (b) { b.classList.toggle("is-on", b === btn); });
+      var entry = rackMap[k];
+      if (entry) {
+        if (rackBad) rackBad.textContent = entry[0];
+        if (rackGood) rackGood.textContent = entry[1];
+        if (rackNote) rackNote.textContent = entry[2];
+      }
+    });
+  });
+
+  var impBtns = d.querySelectorAll(".mini-chip[data-imp-src]");
+  var impSub = d.getElementById("tour-imp-sub");
+  var impMatch = d.getElementById("tour-imp-match");
+  var impMap = {
+    "strong": ["Strong eksport \u00b7 412 \u00f8kter funnet", "258 / 323 \u00f8velser"],
+    "hevy": ["Hevy CSV \u00b7 318 \u00f8kter funnet", "264 / 310 \u00f8velser"],
+    "fitnotes": ["FitNotes CSV \u00b7 520 \u00f8kter funnet", "241 / 285 \u00f8velser"]
+  };
+  impBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-imp-src");
+      impBtns.forEach(function (b) { b.classList.toggle("is-on", b === btn); });
+      var entry = impMap[k];
+      if (entry) {
+        if (impSub) impSub.textContent = entry[0];
+        if (impMatch) impMatch.textContent = entry[1];
+      }
+    });
+  });
+
   syncPilotSummary();
 })();

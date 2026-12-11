@@ -186,7 +186,22 @@
 
     <div class="studio__stage">
       <div class="tour__pane is-on" data-pane="checkin">
-        <div class="studio__device studio__device--phone">{{shot:05|Sjekk inn-skjermen med QR-kode og engangskode som byttes hvert 30. sekund||eager}}</div>
+        <div class="mini-phone" data-tour-sim="checkin" aria-label="Interaktiv forhåndsvisning av 30 sekunders dørinnsjekk">
+          <div class="mini-phone__bar">
+            <span class="mini-phone__gym" data-live-gym-short>Nordisk Styrke</span>
+            <span class="mini-phone__pill">05:00–23:00</span>
+          </div>
+          <div class="mini-phone__qrbox">
+            <div class="mini-phone__qrgrid" aria-hidden="true"></div>
+            <strong class="mini-phone__otp num" id="tour-otp-code">992M-HXXW</strong>
+            <span class="mini-phone__ttl num" id="tour-otp-ttl">Ny kode om 28 sek · Anti-passback aktiv</span>
+          </div>
+          <div class="mini-phone__actions">
+            <button type="button" class="mini-btn" id="tour-door-open">Åpne ytterdør nå</button>
+            <button type="button" class="mini-btn mini-btn--ghost" id="tour-otp-rotate">Ny kode</button>
+          </div>
+          <p class="mini-phone__status" id="tour-door-msg">Klar · Signert webhook mot Unloc / Salto KS</p>
+        </div>
         <div class="studio__cap">
           <span class="studio__kicker">Ubemannet kl. 05:30</span>
           <h3>Rask innsjekk uten krangel med låsen.</h3>
@@ -200,7 +215,25 @@
       </div>
 
       <div class="tour__pane" data-pane="workout" hidden>
-        <div class="studio__device studio__device--phone">{{shot:02|Aktiv treningsøkt med markløft, foreslått vekt, hviletimer og ny rekord i gull||eager}}</div>
+        <div class="mini-phone" data-tour-sim="workout" aria-label="Interaktiv skivekalkulator og settlogging">
+          <div class="mini-phone__bar">
+            <span class="mini-phone__gym" data-live-gym-short>Nordisk Styrke</span>
+            <span class="mini-phone__pill">Markløft · Sett 3/4</span>
+          </div>
+          <div class="mini-phone__weight">
+            <span class="mini-phone__sub">Foreslått arbeidsvekt (20 kg olympisk stang)</span>
+            <strong class="num" id="tour-bar-total">100 kg × 5</strong>
+            <span class="mini-phone__plates num" id="tour-bar-plates">Per side: 20 kg + 20 kg</span>
+          </div>
+          <div class="mini-phone__chips" role="group" aria-label="Velg vekt på stangen">
+            <button type="button" class="mini-chip" data-bar-kg="60">60 kg</button>
+            <button type="button" class="mini-chip" data-bar-kg="80">80 kg</button>
+            <button type="button" class="mini-chip is-on" data-bar-kg="100">100 kg</button>
+            <button type="button" class="mini-chip" data-bar-kg="120">120 kg</button>
+          </div>
+          <button type="button" class="mini-btn" id="tour-log-btn">Logg sett · start hvile</button>
+          <p class="mini-phone__status" id="tour-log-msg">Offline-sikret · lagres lokalt ved kjellerdekning</p>
+        </div>
         <div class="studio__cap">
           <span class="studio__kicker">På gulvet med kritt</span>
           <h3>Neste vekt står der allerede.</h3>
@@ -214,7 +247,24 @@
       </div>
 
       <div class="tour__pane" data-pane="receipt" hidden>
-        <div class="studio__device studio__device--phone">{{shot:03|Kvittering etter økt med nye rekorder, totalvolum og neste vektforslag||eager}}</div>
+        <div class="mini-phone" data-tour-sim="receipt" aria-label="Interaktiv kvittering og stativtrinn-kalkulator">
+          <div class="mini-phone__bar">
+            <span class="mini-phone__gym" data-live-gym-short>Nordisk Styrke</span>
+            <span class="mini-phone__pill">Økt fullført</span>
+          </div>
+          <div class="mini-phone__weight">
+            <span class="mini-phone__sub">Neste reelle manual i stativet</span>
+            <strong class="num"><s class="mini-phone__strike" id="tour-rack-bad">26,5 kg</s> <span id="tour-rack-good">26 kg</span></strong>
+            <span class="mini-phone__plates" id="tour-rack-note">Lært fra senterets 2 kg manualstativ</span>
+          </div>
+          <div class="mini-phone__chips" role="group" aria-label="Velg forrige manualvekt">
+            <button type="button" class="mini-chip" data-rack-cur="20">20 kg</button>
+            <button type="button" class="mini-chip" data-rack-cur="22.5">22,5 kg</button>
+            <button type="button" class="mini-chip is-on" data-rack-cur="24">24 kg</button>
+            <button type="button" class="mini-chip" data-rack-cur="28">28 kg</button>
+          </div>
+          <p class="mini-phone__status" id="tour-rack-summary">Totalvolum +6 % · 1 ny gull-PR lagret i profilen</p>
+        </div>
         <div class="studio__cap">
           <span class="studio__kicker">Etter siste sett</span>
           <h3>Kvitteringen som vet hva som ligger i stativet.</h3>
@@ -228,7 +278,23 @@
       </div>
 
       <div class="tour__pane" data-pane="import" hidden>
-        <div class="studio__device studio__device--phone">{{shot:06|Importskjerm for treningshistorikk fra Strong, Hevy og FitNotes||eager}}</div>
+        <div class="mini-phone" data-tour-sim="import" aria-label="Interaktiv forhåndsvisning av treningsimport">
+          <div class="mini-phone__bar">
+            <span class="mini-phone__gym" data-live-gym-short>Nordisk Styrke</span>
+            <span class="mini-phone__pill">CSV · 30 sek</span>
+          </div>
+          <div class="mini-phone__chips" role="group" aria-label="Velg kildeapp for import">
+            <button type="button" class="mini-chip is-on" data-imp-src="strong">Strong</button>
+            <button type="button" class="mini-chip" data-imp-src="hevy">Hevy</button>
+            <button type="button" class="mini-chip" data-imp-src="fitnotes">FitNotes</button>
+          </div>
+          <div class="mini-phone__weight">
+            <span class="mini-phone__sub" id="tour-imp-sub">Strong eksport · 412 økter funnet</span>
+            <strong class="num" id="tour-imp-match">258 / 323 øvelser</strong>
+            <span class="mini-phone__plates" id="tour-imp-dedup">Duplikatsikret · 0 tapte rekorder</span>
+          </div>
+          <p class="mini-phone__status">Gratis for alle medlemmer — full GDPR Art. 20-eksport</p>
+        </div>
         <div class="studio__cap">
           <span class="studio__kicker">Null friksjon ved bytte</span>
           <h3>Medlemmene tar med fem års logg på 30 sekunder.</h3>
