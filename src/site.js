@@ -364,5 +364,100 @@
   } else {
     computeRoi(400);
   }
+  // Round 2 interactive hero simulators (live Salto/Unloc door unlock + 26 kg set log & rest timer + equipment filter)
+  var unlockBtn = d.getElementById("hero-unlock-btn");
+  var doorFeed = d.getElementById("hero-door-feed");
+  var doorPill = d.getElementById("hero-door-status");
+  var checkinsEl = d.getElementById("hero-checkins-count");
+  var checkins = 186;
+  if (unlockBtn && doorFeed) {
+    unlockBtn.addEventListener("click", function () {
+      checkins += 1;
+      if (checkinsEl) checkinsEl.textContent = String(checkins);
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, "0");
+      var mm = String(now.getMinutes()).padStart(2, "0");
+      var li = d.createElement("li");
+      var gymLabel = activeGym || "Eiertest";
+      var sp = d.createElement("span"); sp.className = "num"; sp.textContent = hh + ":" + mm;
+      var b = d.createElement("b"); b.textContent = gymLabel + " (test)";
+      var em = d.createElement("em"); em.textContent = "30s engangskode \u00b7 Salto KS";
+      var i = d.createElement("i"); i.className = "ok"; i.textContent = "\u00c5pnet";
+      li.appendChild(sp); li.appendChild(b); li.appendChild(em); li.appendChild(i);
+      doorFeed.insertBefore(li, doorFeed.firstChild);
+      while (doorFeed.children.length > 3) doorFeed.removeChild(doorFeed.lastChild);
+      if (doorPill) {
+        doorPill.classList.add("is-pulse");
+        setTimeout(function () { doorPill.classList.remove("is-pulse"); }, 900);
+      }
+      unlockBtn.textContent = "D\u00f8r \u00e5pnet \u2713";
+      setTimeout(function () { unlockBtn.textContent = "Test d\u00f8r\u00e5pning"; }, 1800);
+    });
+  }
+
+  var logSetBtn = d.getElementById("hero-logset-btn");
+  var setBadge = d.getElementById("hero-set-badge");
+  var restTimerEl = d.getElementById("hero-rest-timer");
+  var restHandle = null;
+  if (logSetBtn) {
+    logSetBtn.addEventListener("click", function () {
+      if (restHandle) clearInterval(restHandle);
+      logSetBtn.classList.add("is-done");
+      logSetBtn.textContent = "Logget \u00b7 26 kg \u2713";
+      if (setBadge) {
+        setBadge.textContent = "Ny rekord \u00b7 +2 kg fra 24 kg";
+        setBadge.classList.add("is-good");
+      }
+      var secs = 165;
+      var renderRest = function () {
+        if (!restTimerEl) return;
+        var m = String(Math.floor(secs / 60)).padStart(2, "0");
+        var s = String(secs % 60).padStart(2, "0");
+        restTimerEl.textContent = "Hvile " + m + ":" + s + " \u00b7 Offline sikret";
+      };
+      renderRest();
+      restHandle = setInterval(function () {
+        secs -= 1;
+        if (secs <= 0) {
+          clearInterval(restHandle);
+          restHandle = null;
+          if (restTimerEl) restTimerEl.textContent = "Klar for neste sett \u00b7 26 kg";
+          logSetBtn.classList.remove("is-done");
+          logSetBtn.textContent = "Logg sett 26 kg";
+          return;
+        }
+        renderRest();
+      }, 1000);
+    });
+  }
+
+  var equipPills = d.querySelectorAll(".equip-pill[data-equip-ex]");
+  var equipCountEl = d.getElementById("equip-ex-count");
+  var equipRackEl = d.getElementById("equip-rack-note");
+  var equipSyncEl = d.getElementById("equip-sync-state");
+  if (equipPills.length && equipCountEl) {
+    var recalcEquip = function () {
+      var total = 0;
+      var hasRack = false;
+      equipPills.forEach(function (btn) {
+        if (btn.classList.contains("is-on")) {
+          total += Number(btn.getAttribute("data-equip-ex") || 0);
+          if (btn.getAttribute("data-equip-rack") === "1") hasRack = true;
+        }
+      });
+      equipCountEl.textContent = String(total);
+      if (equipRackEl) equipRackEl.textContent = hasRack ? "Stativtrinn: 24 \u2192 26 kg" : "Kun stang / kroppsvekt";
+      if (equipSyncEl) equipSyncEl.textContent = "Oppdatert \u00b7 " + total + " \u00f8velser";
+    };
+    equipPills.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = !btn.classList.contains("is-on");
+        btn.classList.toggle("is-on", next);
+        btn.setAttribute("aria-pressed", next ? "true" : "false");
+        recalcEquip();
+      });
+    });
+  }
+
   syncPilotSummary();
 })();

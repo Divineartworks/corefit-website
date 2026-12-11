@@ -79,7 +79,10 @@
               <span class="console-mock__mark" aria-hidden="true"></span>
               <strong data-live-gym>Nordisk Styrke · Stavanger</strong>
             </div>
-            <span class="console-mock__pill"><span class="dot dot--live" aria-hidden="true"></span>Dør 05:00–23:00 · Åpen</span>
+            <div class="console-mock__controls">
+              <span class="console-mock__pill" id="hero-door-status"><span class="dot dot--live" aria-hidden="true"></span>Dør 05:00–23:00 · Åpen</span>
+              <button type="button" class="sim-btn" id="hero-unlock-btn">Test døråpning</button>
+            </div>
           </div>
           <div class="console-mock__kpis">
             <div>
@@ -89,7 +92,7 @@
             </div>
             <div>
               <span>Innsjekk i dag</span>
-              <strong class="num">186</strong>
+              <strong class="num" id="hero-checkins-count">186</strong>
               <small>Unloc · Salto · Shelly</small>
             </div>
             <div>
@@ -98,14 +101,14 @@
               <small>Klar for oppfølging</small>
             </div>
           </div>
-          <ul class="console-mock__feed" aria-label="Siste hendelser fra dørsystemet">
+          <ul class="console-mock__feed" id="hero-door-feed" aria-label="Siste hendelser fra dørsystemet" aria-live="polite">
             <li><span class="num">05:32</span><b>Maja Solberg</b><em>30s engangskode · Salto KS</em><i class="ok">Åpnet</i></li>
             <li><span class="num">05:44</span><b>Henrik Bakke</b><em>QR-innsjekk · Unloc</em><i class="ok">Åpnet</i></li>
             <li><span class="num">06:08</span><b>Utløpt medlemskap</b><em>Avvist automatisk</em><i class="warn">Sperret</i></li>
           </ul>
         </div>
 
-        <!-- Cleanly paired live Member Card (zero overlap collision) -->
+        <!-- Cleanly paired live Member Card (interactive 26 kg set log + rest timer) -->
         <div class="member-mock">
           <div class="member-mock__head">
             <span data-live-gym-short>Nordisk Styrke</span>
@@ -113,14 +116,13 @@
           </div>
           <div class="member-mock__body">
             <div class="member-mock__lift">
-              <span class="member-mock__tag">Aktiv økt · Markløft</span>
-              <strong class="num">100 kg × 5</strong>
-              <span class="member-mock__pr">Ny rekord · +5 kg mot sist</span>
+              <span class="member-mock__tag">Aktiv økt · Skråbenk manualer</span>
+              <strong class="num" id="hero-set-weight">26 kg × 8</strong>
+              <span class="member-mock__pr" id="hero-set-badge">Neste reelle vekt i stativet</span>
             </div>
-            <div class="member-mock__next">
-              <span>Neste i stativet</span>
-              <strong class="num">26 kg</strong>
-              <small>Hvile 02:45 · Offline sikret</small>
+            <div class="member-mock__action">
+              <button type="button" class="sim-btn sim-btn--light" id="hero-logset-btn">Logg sett 26 kg</button>
+              <small class="num" id="hero-rest-timer">Hvile 02:45 · Offline sikret</small>
             </div>
           </div>
         </div>
@@ -240,11 +242,31 @@
       </div>
 
       <div class="tour__pane" data-pane="console" hidden>
-        <div class="studio__device studio__device--wide">{{shot:08|Senterkonsollen i CoreFit med utstyrsoversikt og medlemsdrift|wide|eager}}</div>
+        <div class="equip-sim" data-equip-sim aria-label="Interaktiv utstyrsprofil for senterkonsollen">
+          <div class="equip-sim__top">
+            <div>
+              <span class="equip-sim__eyebrow">Utstyrsprofil · <b data-live-gym-short>Nordisk Styrke</b></span>
+              <strong class="equip-sim__count num"><span id="equip-ex-count">254</span> aktive øvelser i appen</strong>
+            </div>
+            <span class="equip-sim__rack num" id="equip-rack-note">Stativtrinn: 24 → 26 kg</span>
+          </div>
+          <p class="equip-sim__hint">Trykk for å slå utstyr av eller på — medlemsappen filtrerer seg umiddelbart:</p>
+          <div class="equip-sim__grid" role="group" aria-label="Velg utstyr på gulvet">
+            <button type="button" class="equip-pill is-on" aria-pressed="true" data-equip-ex="78" data-equip-rack="1">Manualstativ 2–50 kg (2 kg steg)</button>
+            <button type="button" class="equip-pill is-on" aria-pressed="true" data-equip-ex="64">Knebøystativ &amp; olympisk stang</button>
+            <button type="button" class="equip-pill is-on" aria-pressed="true" data-equip-ex="52">Kabeltårn &amp; nedtrekk</button>
+            <button type="button" class="equip-pill is-on" aria-pressed="true" data-equip-ex="38">Beinpress &amp; plate-loaded</button>
+            <button type="button" class="equip-pill is-on" aria-pressed="true" data-equip-ex="22">Kardio · mølle &amp; SkiErg</button>
+          </div>
+          <div class="equip-sim__foot">
+            <span>Synkronisert til medlemsapp</span>
+            <strong class="num" id="equip-sync-state">Live · 0 ms</strong>
+          </div>
+        </div>
         <div class="studio__cap">
           <span class="studio__kicker">Senterkonsoll · Utstyr &amp; profil</span>
           <h3>Tilpasset akkurat det som står i ditt lokale.</h3>
-          <p>Kryss av for stenger, stativer, kabelmaskiner og kondisjon én gang. Alle programmer og øvelser i medlemsappen tilpasses automatisk til utstyret på deres gulv.</p>
+          <p>Slå av og på stenger, stativer, kabelmaskiner og kondisjon én gang. Alle programmer og øvelser i medlemsappen tilpasses automatisk til utstyret på deres gulv.</p>
           <ul class="studio__list">
             <li>Eget senternavn, logo og profilfarge i hele appen</li>
             <li>14-dagers frafallsoversikt og én-klikk invitasjonslenke</li>
@@ -344,12 +366,12 @@
 <section class="shelf" aria-labelledby="shelf-h">
   <div class="wrap editorial-row">
     <figure class="editorial-media">
-      {{img:reception-shelf|(min-width: 60rem) 46vw, 100vw|Skandinavisk resepsjonsdisk i lys eik og kalkstein med rene kosttilskuddsbokser i dagslys|editorial-media__img|eager}}
+      {{img:reception-shelf|(min-width: 60rem) 46vw, 100vw|Norillium kosttilskuddsbokser (01 Styrke, 02 Hydrering, 03 Protein) med norsk merking og batch-QR på en skandinavisk resepsjonsdisk i lys eik og kalkstein|editorial-media__img|eager}}
     </figure>
     <div class="shelf__copy">
       <p class="eyebrow">Valgfritt tillegg · 0 kr bindende varelager</p>
       <h2 id="shelf-h">La resepsjonen finansiere programvaren — helt&nbsp;valgfritt.</h2>
-      <p class="lead">Ønsker senteret ekstra inntekt på toppen av medlemskontingenten, kan medlemmene forhåndsbestille forseglet kreatin, elektrolytter og protein i appen og hente ved skranken.</p>
+      <p class="lead">Ønsker senteret ekstra inntekt på toppen av medlemskontingenten, kan medlemmene forhåndsbestille forseglet kreatin, elektrolytter og protein i appen og hente ved skranken — med norsk batch-QR og 5-punkts lab-sporbarhet.</p>
       <dl class="shelf__facts">
         <div>
           <dt>Dekningsbidrag til senteret</dt>
@@ -364,6 +386,7 @@
           <dd>15 % MVA · batch- &amp; utløpssperre</dd>
         </div>
       </dl>
+      <p class="shelf__link-wrap"><a class="btn btn--ghost btn--sm" href="https://lockedtfin.app/q/NOR-STR-2026-DRAFT" target="_blank" rel="noopener">Se eksempel på live batch-analyse (COA) {{ARROW}}</a></p>
     </div>
   </div>
 </section>

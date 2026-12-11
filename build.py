@@ -175,10 +175,17 @@ def main() -> int:
         "nordic-hero",
         "unmanned-door",
         "reception-shelf",
+        'id="hero-unlock-btn"',
+        'id="hero-logset-btn"',
+        "data-equip-sim",
+        "lockedtfin.app/q/NOR-STR-2026-DRAFT",
     ]
     missing_guards = [s for s in required_snippets if s not in page]
     if missing_guards:
         print("defect-class guard failed, missing:", missing_guards, file=sys.stderr)
+        return 1
+    if "08-console-equipment" in page:
+        print("defect-class guard failed: legacy 08-console-equipment checkbox screenshot forbidden", file=sys.stderr)
         return 1
     (DIST / "index.html").write_text(page, encoding="utf-8")
     (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
