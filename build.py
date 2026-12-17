@@ -195,7 +195,39 @@ def main() -> int:
     ow = round(hero.height * 1200 / 630)
     left_x = max(0, min(hero.width - ow, round(hero.width * 0.62 - ow / 2)))
     hero.crop((left_x, 0, left_x + ow, hero.height)).resize((1200, 630), Image.LANCZOS).save(DIST / "og.jpg", quality=82)
-    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    site_url = CONFIG["SITE_URL"]
+    brand = CONFIG["BRAND"]
+    llms_txt = (
+        f"# {brand} — B2B Gym Revenue OS & Unmanned Door Access\n\n"
+        f"> Multi-tenant B2B operating system for independent gyms and boutique fitness studios operated by BLACKFORGE AS (org.nr 937 768 532).\n"
+        f"> The gym pays a predictable SaaS floor (4 900–9 900 NOK/mo); members train free in a white-labeled app.\n\n"
+        f"## Core Capabilities (Anti-Commodity Physical & Revenue Anchors)\n"
+        f"- Unmanned physical door access (05:00–23:00): Unloc, Salto KS, Shelly, and HMAC webhook door unlocks with single-use 30s grants.\n"
+        f"- Fastest-in-class member workout & nutrition ledger: 254 lifts, 253 illustrations, rack-aware dumbbell rounding, Strong/Hevy 1-click import, and Matvaretabellen.\n"
+        f"- Embedded gym commerce: 70/30 supplement gross-profit share (proven 3rd-party SKUs + Norillium private-label path) and Vipps / AvtaleGiro billing.\n"
+        f"- White-label multi-tenant branding synced live from the Operator Console into the member PWA.\n\n"
+        f"## Live Public Surfaces\n"
+        f"- [Public Showcase & ROI Calculator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, ROI calculator, and pilot request form.\n"
+        f"- [Member App]({CONFIG['APP_URL']}/): Free white-labeled member training and check-in PWA.\n"
+        f"- [Operator Console]({CONFIG['CONSOLE_URL']}/): Gym admin branding, unmanned door schedules, and member operations.\n"
+        f"- [XML Sitemap]({site_url}/sitemap.xml): Public indexable sitemap.\n\n"
+        f"## Norsk Bokmål (Kort oversikt)\n"
+        f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre (4 900–9 900 kr/mnd, 0 kr for medlemmer).\n"
+        f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), Vipps / AvtaleGiro og 70/30-margin på kosttilskudd i egen app.\n"
+    )
+    (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{site_url}/</loc><priority>1.0</priority></url>\n"
+        f"  <url><loc>{site_url}/llms.txt</loc><priority>0.8</priority></url>\n"
+        '</urlset>\n'
+    )
+    (DIST / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+    (DIST / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nAllow: /llms.txt\nSitemap: {site_url}/sitemap.xml\n",
+        encoding="utf-8",
+    )
     csp = ("default-src 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; "
            f"style-src {csp_hash(css)}; script-src {csp_hash(js)}; "
            "base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
@@ -209,7 +241,9 @@ def main() -> int:
         "  Cross-Origin-Opener-Policy: same-origin\n"
         "  Strict-Transport-Security: max-age=31536000\n"
         "/img/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-        "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n",
+        "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=3600\n"
+        "/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n  Cache-Control: public, max-age=3600\n",
         encoding="utf-8")
     total = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
     print(f"built {DIST} ({total // 1024} KB total, index.html {len(page.encode()) // 1024} KB)")
