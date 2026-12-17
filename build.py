@@ -197,23 +197,36 @@ def main() -> int:
     hero.crop((left_x, 0, left_x + ow, hero.height)).resize((1200, 630), Image.LANCZOS).save(DIST / "og.jpg", quality=82)
     site_url = CONFIG["SITE_URL"]
     brand = CONFIG["BRAND"]
+    is_pages_preview = site_url.endswith(".pages.dev")
+    if is_pages_preview:
+        surface_block = (
+            f"## Deployment Status (Pre-Rebrand Staging Preview)\n"
+            f"- This Cloudflare Pages preview hosts the Norway (`NO`) pilot showcase ahead of custom global Gym OS domain cutover (`BLACKFORGE AS` does not operate `corefit.no`).\n"
+            f"- [Staging Showcase & ROI Simulator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, and ROI calculator.\n"
+            f"- Member PWA & Operator Console URLs are provisioned per tenant on custom domains at pilot onboarding (staging preview hosts withheld from public production directory).\n"
+            f"- [XML Sitemap]({site_url}/sitemap.xml): Public preview sitemap.\n\n"
+        )
+    else:
+        surface_block = (
+            f"## Live Public Surfaces\n"
+            f"- [Public Showcase & ROI Calculator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, ROI calculator, and pilot request form.\n"
+            f"- [Member App]({CONFIG['APP_URL']}/): Free white-labeled member training and check-in PWA.\n"
+            f"- [Operator Console]({CONFIG['CONSOLE_URL']}/): Gym admin branding, unmanned door schedules, and member operations.\n"
+            f"- [XML Sitemap]({site_url}/sitemap.xml): Public indexable sitemap.\n\n"
+        )
     llms_txt = (
-        f"# {brand} — B2B Gym Revenue OS & Unmanned Door Access\n\n"
-        f"> Multi-tenant B2B operating system for independent gyms and boutique fitness studios operated by BLACKFORGE AS (org.nr 937 768 532).\n"
-        f"> The gym pays a predictable SaaS floor (4 900–9 900 NOK/mo); members train free in a white-labeled app.\n\n"
+        f"# {brand} — Global Multi-Tenant B2B Gym Revenue OS & Unmanned Door Access\n\n"
+        f"> English-first global multi-tenant operating system for independent gyms and boutique fitness studios, with Norway (`NO`) as the first localized `CountryPack`. Operated by BLACKFORGE AS (org.nr 937 768 532; VAT/MVA not yet registered below statutory threshold).\n"
+        f"> The gym pays a predictable SaaS floor (4 900–9 900 NOK/mo in the Norway pack); members train free in a white-labeled app.\n\n"
         f"## Core Capabilities (Anti-Commodity Physical & Revenue Anchors)\n"
         f"- Unmanned physical door access (05:00–23:00): Unloc, Salto KS, Shelly, and HMAC webhook door unlocks with single-use 30s grants.\n"
-        f"- Fastest-in-class member workout & nutrition ledger: 254 lifts, 253 illustrations, rack-aware dumbbell rounding, Strong/Hevy 1-click import, and Matvaretabellen.\n"
-        f"- Embedded gym commerce: 70/30 supplement gross-profit share (proven 3rd-party SKUs + Norillium private-label path) and Vipps / AvtaleGiro billing.\n"
+        f"- Fastest-in-class member workout & nutrition ledger: 254 lifts, 253 illustrations, rack-aware dumbbell rounding, 10-minute Strong/Hevy/CSV member migration with dry-run preview & 1-click atomic undo, and localized nutrition tables.\n"
+        f"- Embedded gym commerce: 70/30 supplement gross-profit share (proven 3rd-party SKUs + private-label path) and local recurring billing rails (Vipps / AvtaleGiro in Norway `CountryPack`).\n"
         f"- White-label multi-tenant branding synced live from the Operator Console into the member PWA.\n\n"
-        f"## Live Public Surfaces\n"
-        f"- [Public Showcase & ROI Calculator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, ROI calculator, and pilot request form.\n"
-        f"- [Member App]({CONFIG['APP_URL']}/): Free white-labeled member training and check-in PWA.\n"
-        f"- [Operator Console]({CONFIG['CONSOLE_URL']}/): Gym admin branding, unmanned door schedules, and member operations.\n"
-        f"- [XML Sitemap]({site_url}/sitemap.xml): Public indexable sitemap.\n\n"
-        f"## Norsk Bokmål (Kort oversikt)\n"
-        f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre (4 900–9 900 kr/mnd, 0 kr for medlemmer).\n"
-        f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), Vipps / AvtaleGiro og 70/30-margin på kosttilskudd i egen app.\n"
+        f"{surface_block}"
+        f"## Norsk Bokmål (Kort oversikt — Norway CountryPack)\n"
+        f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre (4 900–9 900 kr/mnd eks. MVA, 0 kr for medlemmer).\n"
+        f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), 10-minutters medlemsimport med 1-klikks angring, Vipps / AvtaleGiro og 70/30-margin på kosttilskudd i egen app.\n"
     )
     (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
     sitemap_xml = (
