@@ -11,10 +11,8 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:title" content="{{BRAND}} – appen medlemmene faktisk trener i">
 <meta property="og:description" content="Norsk senterkonsoll, ubemannet dørtilgang 05:00–23:00 og gratis medlemsapp for uavhengige treningssentre. Fra 4 900 kr/mnd.">
-<meta property="og:image" content="{{SITE_URL}}/og.jpg">
+{{HEAD_META_URLS}}
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:url" content="{{SITE_URL}}/">
-<link rel="canonical" href="{{SITE_URL}}/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 {{PRELOADS}}
 <style>{{CSS}}</style>
@@ -22,6 +20,7 @@
 <body>
 <a class="skip" href="#innhold">Hopp til innholdet</a>
 
+{{STAGING_BANNER}}
 <header class="top" id="top">
   <div class="wrap top__in">
     <a class="mark" href="#top" aria-label="{{BRAND}}, til toppen">{{LOGO}}<span>{{BRAND}}</span></a>
@@ -32,7 +31,7 @@
       <a href="#kontakt">Pilot</a>
     </nav>
     <div class="top__actions">
-      <a class="top__login" href="{{CONSOLE_URL}}">Logg inn</a>
+      {{TOP_LOGIN_LINK}}
       <a class="btn btn--sm" href="#regnestykke">Pris fra 4 900 kr</a>
     </div>
   </div>
@@ -452,7 +451,8 @@
           <dd>15 % MVA · batch- &amp; utløpssperre</dd>
         </div>
       </dl>
-      <p class="shelf__link-wrap"><a class="btn btn--ghost btn--sm" href="https://lockedtfin.app/q/NOR-STR-2026-DRAFT" target="_blank" rel="noopener">Se eksempel på live batch-analyse (COA) {{ARROW}}</a></p>
+      <p class="shelf__link-wrap"><a class="btn btn--ghost btn--sm" href="#pilot">Be om batch-COA i piloten {{ARROW}}</a></p>
+      <p class="shelf__note">Private Pilot Preview — Custom domain, live batch-QR &amp; console access provisioned on pilot activation.</p>
     </div>
   </div>
 </section>
@@ -602,10 +602,11 @@
       </div>
     </div>
 
+    <div id="pilot" class="pilot-anchor">
     <div class="pilot" id="pilot-skjema" aria-label="Pilot-oppsett for ditt senter">
-      <p class="eyebrow">Fast pilotvilkår i Norge</p>
+      <p class="eyebrow">Private Pilot Preview · Fast pilotvilkår i Norge</p>
       <h2 id="close-h">Klargjør en uforpliktende pilot for ditt&nbsp;senter.</h2>
-      <p class="pilot__lead">Personlig oppsett, utstyrsprofil og null nedetid ved overgang. Fyll inn senternavn for å kopiere et ferdig oppsett eller åpne skreddersydd forhåndsvisning.</p>
+      <p class="pilot__lead">Private Pilot Preview — Custom domain &amp; console access provisioned on pilot activation. Personlig oppsett, utstyrsprofil og null nedetid ved overgang. Fyll inn senternavn for å kopiere et ferdig oppsett eller åpne skreddersydd forhåndsvisning.</p>
       <input type="hidden" id="pilot-aff" value="">
       <div class="pilot__grid">
         <label class="pilot__field">
@@ -625,6 +626,7 @@
       </div>
       <p class="pilot__status" id="pilot-status" role="status" aria-live="polite"></p>
     </div>
+    </div>
   </div>
 </section>
 
@@ -634,11 +636,11 @@
   <div class="wrap foot__in">
     <div class="foot__brand">
       <a class="mark" href="#top" aria-label="{{BRAND}}, til toppen">{{LOGO}}<span>{{BRAND}}</span></a>
+      {{FOOT_DISCLOSURE}}
       <p>Bygget i Norge for uavhengige treningssentre. Skjermbildene i produktturen er ekte opptak fra appen og konsollen; arkitekturbildene er illustrert med KI. Ingen informasjonskapsler, ingen sporing.</p>
     </div>
-    <nav class="foot__nav" aria-label="Innlogging for eksisterende brukere">
-      <a href="{{APP_URL}}">Medlemsapp (logg inn)</a>
-      <a href="{{CONSOLE_URL}}">Senterkonsoll (drift)</a>
+    <nav class="foot__nav" aria-label="Pilot-forhåndsvisning og dokumentasjon">
+      {{FOOT_NAV_LINKS}}
     </nav>
   </div>
 </footer>
