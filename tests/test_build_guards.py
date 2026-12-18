@@ -50,6 +50,13 @@ def test_default_staging_build_clean_and_compliant() -> None:
         assert token not in index_html.lower(), f"unexpected {token!r} in dist/index.html"
         assert token not in llms_txt.lower(), f"unexpected {token!r} in dist/llms.txt"
 
+    # Pure Norwegian Bokmål on Norwegian kr/mnd lines in llms.txt (no mixed-language English parenthetical)
+    norwegian_price_lines = [line for line in llms_txt.splitlines() if "kr/mnd" in line.lower()]
+    assert norwegian_price_lines, "expected Norwegian kr/mnd pricing bullet in dist/llms.txt"
+    for line in norwegian_price_lines:
+        assert "not mva-registered" not in line.lower(), f"mixed-language MVA text in Norwegian line: {line!r}"
+    assert "(0 % MVA — BLACKFORGE AS er ikke MVA-registrert)" in llms_txt
+
     # Visible pre-rebrand staging disclosure and honest #pilot CTAs
     assert "Pre-rebrand staging preview" in index_html
     assert "BLACKFORGE AS org.nr 937 768 532" in index_html
@@ -106,3 +113,15 @@ def test_custom_domain_build_renders_production_links_without_staging_bar() -> N
     assert "pages.dev" not in index_html.lower()
     # Rebuild default staging dist so workspace dist stays on default staging preview
     assert _run_build().returncode == 0
+
+
+def test_guard_catches_mixed_language_mva_in_norwegian_llms_line(tmp_path: Path) -> None:
+    clean_html = "<html><body>Pre-rebrand staging preview 937 768 532</body></html>"
+    mixed_llms = (
+        "# CoreFit\n"
+        "- Norsk senterkonsoll: 4 900–9 900 kr/mnd (0% MVA — not MVA-registered), 0 kr for medlemmer.\n"
+    )
+    (tmp_path / "index.html").write_text(clean_html, encoding="utf-8")
+    (tmp_path / "llms.txt").write_text(mixed_llms, encoding="utf-8")
+    errs = build.check_dist_guards(tmp_path, is_pages_preview=True, inline_js="var ok = 1;")
+    assert any("not MVA-registered" in e and "kr/mnd" in e for e in errs), errs

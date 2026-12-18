@@ -207,6 +207,13 @@ def check_dist_guards(
         if token in llms_lower:
             errors.append(f"raw staging/draft leak {token!r} forbidden in dist/llms.txt")
 
+    for line in llms_text.splitlines():
+        line_lower = line.lower()
+        if "kr/mnd" in line_lower and "not mva-registered" in line_lower:
+            errors.append(
+                "mixed-language English 'not MVA-registered' forbidden inside Norwegian 'kr/mnd' line in dist/llms.txt"
+            )
+
     js_targets: list[tuple[str, str]] = []
     if site_js_path.is_file():
         js_targets.append(("dist/site.js", site_js_path.read_text(encoding="utf-8")))
@@ -387,7 +394,7 @@ def main() -> int:
         f"- White-label multi-tenant branding synced live from the Operator Console into the member PWA.\n\n"
         f"{surface_block}"
         f"## Norsk Bokmål (Kort oversikt — Norway CountryPack)\n"
-        f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre: 4 900–9 900 kr/mnd (0% MVA — not MVA-registered), 0 kr for medlemmer.\n"
+        f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre: 4 900–9 900 kr/mnd (0 % MVA — BLACKFORGE AS er ikke MVA-registrert), 0 kr for medlemmer.\n"
         f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), 10-minutters medlemsimport med 1-klikks angring, Vipps / AvtaleGiro og 70/30-margin på kosttilskudd i egen app.\n"
     )
     (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
