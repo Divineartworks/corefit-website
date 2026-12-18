@@ -189,6 +189,10 @@ def main() -> int:
     if "08-console-equipment" in page:
         print("defect-class guard failed: legacy 08-console-equipment checkbox screenshot forbidden", file=sys.stderr)
         return 1
+    for forbidden_vat in ("eks. mva", "ex mva", "ex. mva"):
+        if forbidden_vat in page.lower():
+            print(f"defect-class guard failed: non-MVA entity must not advertise {forbidden_vat!r} in page", file=sys.stderr)
+            return 1
     (DIST / "index.html").write_text(page, encoding="utf-8")
     (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     hero = Image.open(ASSETS / "photos" / "nordic-hero.jpg").convert("RGB")
@@ -225,9 +229,13 @@ def main() -> int:
         f"- White-label multi-tenant branding synced live from the Operator Console into the member PWA.\n\n"
         f"{surface_block}"
         f"## Norsk Bokmål (Kort oversikt — Norway CountryPack)\n"
-        f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre (4 900–9 900 kr/mnd eks. MVA, 0 kr for medlemmer).\n"
+        f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre: 4 900–9 900 kr/mnd (0% MVA — not MVA-registered), 0 kr for medlemmer.\n"
         f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), 10-minutters medlemsimport med 1-klikks angring, Vipps / AvtaleGiro og 70/30-margin på kosttilskudd i egen app.\n"
     )
+    for forbidden_vat in ("eks. mva", "ex mva", "ex. mva"):
+        if forbidden_vat in llms_txt.lower():
+            print(f"defect-class guard failed: non-MVA entity must not advertise {forbidden_vat!r} in llms.txt", file=sys.stderr)
+            return 1
     (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
