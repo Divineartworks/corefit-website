@@ -80,9 +80,9 @@
     activeMembers = members;
     var tierKey = members <= 300 ? "start" : (members <= 900 ? "vekst" : "kjede");
     var tierLabel = tierKey === "start" ? "Start-lisens" : (tierKey === "vekst" ? "Vekst-lisens" : "Flere sentre-lisens");
-    var saasExMva = tierKey === "start" ? 4900 : (tierKey === "vekst" ? 5900 : 9900);
+    var saasBaseNok = tierKey === "start" ? 4900 : (tierKey === "vekst" ? 5900 : 9900);
     var mvaOn = includeUnrecoverableMva();
-    var saasCashMonthly = mvaOn ? Math.round(saasExMva * 1.25) : saasExMva;
+    var saasCashMonthly = mvaOn ? Math.round(saasBaseNok * 1.25) : saasBaseNok;
     var saasCashAnnual = saasCashMonthly * 12;
     var arpm = 653;
     var retainedMembers = Math.round(members * 0.04);
@@ -103,8 +103,8 @@
     setAmount(elSuppKr, fmtNok(suppAnnual), "kr/\u00e5r");
     if (elLicNote) {
       elLicNote.textContent = mvaOn
-        ? "Etter " + tierLabel + " " + fmtNok(saasExMva) + " kr/mnd eks. mva (" + fmtNok(saasCashMonthly) + " kr/mnd \u00b7 " + fmtNok(saasCashAnnual) + " kr/\u00e5r inkl. mva)"
-        : "Etter " + tierLabel + " " + fmtNok(saasExMva) + " kr/mnd eks. mva (" + fmtNok(saasCashAnnual) + " kr/\u00e5r)";
+        ? "Etter " + tierLabel + " " + fmtNok(saasBaseNok) + " kr/mnd (" + fmtNok(saasCashMonthly) + " kr/mnd \u00b7 " + fmtNok(saasCashAnnual) + " kr/\u00e5r inkl. 25 % simulert MVA)"
+        : "Etter " + tierLabel + " " + fmtNok(saasBaseNok) + " kr/mnd (0 % MVA \u00b7 " + fmtNok(saasCashAnnual) + " kr/\u00e5r)";
     }
     if (elNetKr) {
       elNetKr.classList.toggle("is-neg", netAnnual < 0);
@@ -288,11 +288,11 @@
   function syncPilotSummary() {
     if (!pilotSummary) return;
     var m = activeMembers;
-    var exMva = m <= 300 ? 4900 : (m <= 900 ? 5900 : 9900);
+    var baseNok = m <= 300 ? 4900 : (m <= 900 ? 5900 : 9900);
     var mvaOn = includeUnrecoverableMva();
     var license = mvaOn
-      ? fmtNok(exMva) + " kr/mnd eks. mva (" + fmtNok(Math.round(exMva * 1.25)) + " kr inkl. mva)"
-      : fmtNok(exMva) + " kr/mnd eks. mva";
+      ? fmtNok(baseNok) + " kr/mnd (" + fmtNok(Math.round(baseNok * 1.25)) + " kr inkl. 25 % simulert MVA)"
+      : fmtNok(baseNok) + " kr/mnd (0 % MVA \u2014 ikke MVA-registrert)";
     var netText = elNetKr ? elNetKr.textContent.trim() : "";
     var affNote = activeAff ? " \u00b7 selgerkode " + activeAff : "";
     pilotSummary.textContent = "Valgt st\u00f8rrelse: " + fmtNok(m) + " medlemmer \u00b7 veiledende lisens " + license + (netText ? " \u00b7 estimert nettoeffekt " + netText : "") + affNote + ".";
@@ -313,7 +313,7 @@
         "CoreFit pilotforesp\u00f8rsel",
         "Senter: " + gymName + (orgVal ? " (" + orgVal + ")" : ""),
         "Medlemmer: " + m,
-        "Mva-grunnlag: " + (includeUnrecoverableMva() ? "Mva-unntatt senter (inkl. 25 % mva, mval. \u00a7 3-8)" : "Eks. mva (fullt mva-fradrag)"),
+        "Mva-grunnlag: " + (includeUnrecoverableMva() ? "Fremtidig 25 % ikke-fradragsberettiget mva simulert (mval. \u00a7 3-8)" : "0 % MVA (BLACKFORGE AS ikke MVA-registrert enn\u00e5, mval. \u00a7 2-1)"),
         "Estimert nettoeffekt: " + (elNetKr ? elNetKr.textContent.trim() : "se regnestykke"),
         "Skreddersydd forh\u00e5ndsvisning: " + demoUrl
       ];
