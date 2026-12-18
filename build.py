@@ -24,13 +24,48 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 SRC, ASSETS, DIST = ROOT / "src", ROOT / "assets", ROOT / "dist"
 
-CONFIG = {
-    "BRAND": os.environ.get("BRAND", "CoreFit"),
-    "APP_URL": os.environ.get("APP_URL", "https://corefit-app.pages.dev"),
-    "CONSOLE_URL": os.environ.get("CONSOLE_URL", "https://corefit-console.pages.dev"),
-    "SITE_URL": os.environ.get("SITE_URL", "https://corefit-web.pages.dev").rstrip("/"),
-}
+def load_config() -> dict[str, str]:
+    return {
+        "BRAND": os.environ.get("BRAND", "CoreFit"),
+        "APP_URL": os.environ.get("APP_URL", "https://corefit-app.pages.dev"),
+        "CONSOLE_URL": os.environ.get("CONSOLE_URL", "https://corefit-console.pages.dev"),
+        "SITE_URL": os.environ.get("SITE_URL", "https://corefit-web.pages.dev").rstrip("/"),
+    }
+
+
+CONFIG = load_config()
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
+
+FORBIDDEN_VAT_TOKENS = (
+    "eks. mva",
+    "eks mva",
+    "ex mva",
+    "ex. mva",
+    "ex. vat",
+    "ex vat",
+    "pluss mva",
+    "+ mva",
+    "937 768 532 mva",
+    "no937768532mva",
+)
+
+FORBIDDEN_HTML_LEAKS = (
+    "corefit-console.pages.dev",
+    "corefit-app.pages.dev",
+    "pages.dev",
+    "-draft",
+)
+
+FORBIDDEN_LLMS_LEAKS = (
+    "corefit-console.pages.dev",
+    "corefit-app.pages.dev",
+    "-draft",
+)
+
+
+def is_staging_host(url: str) -> bool:
+    u = (url or "").strip().lower()
+    return (not u) or (".pages.dev" in u) or ("pages.dev" in u)
 
 ARROW = ('<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" '
          'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -133,6 +168,69 @@ def csp_hash(text: str) -> str:
     return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode()).digest()).decode() + "'"
 
 
+def check_dist_guards(
+    dist_dir: Path,
+    *,
+    is_pages_preview: bool = True,
+    inline_js: str | None = None,
+) -> list[str]:
+    """Verify rendered dist/index.html, dist/llms.txt, and site.js (dist or inline)
+    against non-MVA and raw staging/draft leak defect classes."""
+    errors: list[str] = []
+    index_path = dist_dir / "index.html"
+    llms_path = dist_dir / "llms.txt"
+    site_js_path = dist_dir / "site.js"
+
+    if not index_path.is_file():
+        errors.append(f"missing rendered artifact: {index_path}")
+        return errors
+    if not llms_path.is_file():
+        errors.append(f"missing rendered artifact: {llms_path}")
+        return errors
+
+    index_text = index_path.read_text(encoding="utf-8")
+    index_lower = index_text.lower()
+    llms_text = llms_path.read_text(encoding="utf-8")
+    llms_lower = llms_text.lower()
+
+    for token in FORBIDDEN_VAT_TOKENS:
+        if token in index_lower:
+            errors.append(f"non-MVA entity must not advertise {token!r} in dist/index.html")
+        if token in llms_lower:
+            errors.append(f"non-MVA entity must not advertise {token!r} in dist/llms.txt")
+
+    for token in FORBIDDEN_HTML_LEAKS:
+        if token in index_lower:
+            errors.append(f"raw staging/draft leak {token!r} forbidden in dist/index.html")
+
+    for token in FORBIDDEN_LLMS_LEAKS:
+        if token in llms_lower:
+            errors.append(f"raw staging/draft leak {token!r} forbidden in dist/llms.txt")
+
+    js_targets: list[tuple[str, str]] = []
+    if site_js_path.is_file():
+        js_targets.append(("dist/site.js", site_js_path.read_text(encoding="utf-8")))
+    if inline_js is not None:
+        js_targets.append(("src/site.js", inline_js))
+
+    for label, js_body in js_targets:
+        js_lower = js_body.lower()
+        for token in FORBIDDEN_VAT_TOKENS:
+            if token in js_lower:
+                errors.append(f"non-MVA entity must not advertise {token!r} in {label}")
+        for token in FORBIDDEN_HTML_LEAKS:
+            if token in js_lower:
+                errors.append(f"raw staging/draft leak {token!r} forbidden in {label}")
+
+    if is_pages_preview:
+        if "pre-rebrand staging preview" not in index_lower:
+            errors.append("staging preview build must display pre-rebrand staging notice in dist/index.html")
+        if "937 768 532" not in index_text:
+            errors.append("staging preview build must disclose BLACKFORGE AS org.nr 937 768 532 in dist/index.html")
+
+    return errors
+
+
 def main() -> int:
     DIST.mkdir(exist_ok=True)
     for child in DIST.iterdir():  # empty it in place: a preview server may hold the folder open
@@ -145,10 +243,74 @@ def main() -> int:
     page = (SRC / "index.html").read_text(encoding="utf-8")
     page = re.sub(r"\{\{img:([^}]*)\}\}", lambda m: photo(m, preloads), page)
     page = re.sub(r"\{\{shot:([^}]*)\}\}", shot, page)
-    contact = (f'<a class="btn" href="mailto:{html.escape(CONTACT_EMAIL)}">Ta kontakt {ARROW}</a>'
-               if CONTACT_EMAIL else "")
-    values = {**CONFIG, "LOGO": LOGO, "ARROW": ARROW, "CONTACT_BUTTON": contact,
-              "APP_BTN_MOD": " btn--ghost" if CONTACT_EMAIL else "", "PRELOADS": "\n".join(preloads)}
+    cfg = load_config()
+    contact_email = os.environ.get("CONTACT_EMAIL", "").strip()
+    site_url = cfg["SITE_URL"]
+    brand = cfg["BRAND"]
+    app_url = cfg["APP_URL"]
+    console_url = cfg["CONSOLE_URL"]
+    is_pages_preview = is_staging_host(site_url)
+    withhold_surface_hosts = is_pages_preview or is_staging_host(app_url) or is_staging_host(console_url)
+
+    contact = (f'<a class="btn" href="mailto:{html.escape(contact_email)}">Ta kontakt {ARROW}</a>'
+               if contact_email else "")
+    if is_pages_preview:
+        head_meta_urls = '<meta property="og:image" content="og.jpg">'
+        staging_banner = (
+            '<div class="staging-bar" role="note" aria-label="Pre-rebrand staging preview">'
+            '<div class="wrap staging-bar__in">'
+            '<span class="dot dot--live" aria-hidden="true"></span>'
+            f'<p><strong>Pre-rebrand staging preview</strong> · {html.escape(brand)} Gym OS (working title) · Non-MVA BLACKFORGE AS org.nr 937 768 532</p>'
+            '</div></div>'
+        )
+        foot_disclosure = (
+            f'<p class="foot__disclosure">Pre-rebrand staging preview · {html.escape(brand)} Gym OS '
+            '(working title; BLACKFORGE AS does not operate corefit.no) · Non-MVA BLACKFORGE AS org.nr 937 768 532. '
+            'Private Pilot Preview — Custom domain &amp; console access provisioned on pilot activation.</p>'
+        )
+    else:
+        head_meta_urls = (
+            f'<meta property="og:image" content="{html.escape(site_url)}/og.jpg">\n'
+            f'<meta property="og:url" content="{html.escape(site_url)}/">\n'
+            f'<link rel="canonical" href="{html.escape(site_url)}/">'
+        )
+        staging_banner = ""
+        foot_disclosure = (
+            '<p class="foot__disclosure">Operated by BLACKFORGE AS '
+            '(org.nr 937 768 532 · 0&nbsp;% MVA inntil MVA-registrering).</p>'
+        )
+
+    if withhold_surface_hosts:
+        top_login_link = (
+            '<a class="top__login" href="#pilot" '
+            'title="Private Pilot Preview — Custom domain &amp; console access provisioned on pilot activation">'
+            'Pilot-tilgang</a>'
+        )
+        foot_nav_links = (
+            '<a href="#produkt">Interaktiv produkttur</a>\n'
+            '      <a href="#pilot">Pilot-tilgang (konsoll &amp; app)</a>\n'
+            '      <a href="llms.txt">llms.txt</a>'
+        )
+    else:
+        top_login_link = f'<a class="top__login" href="{html.escape(console_url)}">Logg inn</a>'
+        foot_nav_links = (
+            f'<a href="{html.escape(app_url)}">Medlemsapp (logg inn)</a>\n'
+            f'      <a href="{html.escape(console_url)}">Senterkonsoll (drift)</a>'
+        )
+
+    values = {
+        **cfg,
+        "LOGO": LOGO,
+        "ARROW": ARROW,
+        "CONTACT_BUTTON": contact,
+        "APP_BTN_MOD": " btn--ghost" if contact_email else "",
+        "PRELOADS": "\n".join(preloads),
+        "HEAD_META_URLS": head_meta_urls,
+        "STAGING_BANNER": staging_banner,
+        "TOP_LOGIN_LINK": top_login_link,
+        "FOOT_NAV_LINKS": foot_nav_links,
+        "FOOT_DISCLOSURE": foot_disclosure,
+    }
     for k, v in values.items():
         page = page.replace("{{" + k + "}}", v)
     page = page.replace("{{CSS}}", css).replace("{{JS}}", js)
@@ -180,7 +342,9 @@ def main() -> int:
         "data-equip-sim",
         'data-tour-sim="checkin"',
         'data-tour-sim="workout"',
-        "lockedtfin.app/q/NOR-STR-2026-DRAFT",
+        'href="#pilot"',
+        'id="pilot"',
+        "Private Pilot Preview",
     ]
     missing_guards = [s for s in required_snippets if s not in page]
     if missing_guards:
@@ -189,19 +353,13 @@ def main() -> int:
     if "08-console-equipment" in page:
         print("defect-class guard failed: legacy 08-console-equipment checkbox screenshot forbidden", file=sys.stderr)
         return 1
-    for forbidden_vat in ("eks. mva", "ex mva", "ex. mva"):
-        if forbidden_vat in page.lower():
-            print(f"defect-class guard failed: non-MVA entity must not advertise {forbidden_vat!r} in page", file=sys.stderr)
-            return 1
     (DIST / "index.html").write_text(page, encoding="utf-8")
     (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     hero = Image.open(ASSETS / "photos" / "nordic-hero.jpg").convert("RGB")
     ow = round(hero.height * 1200 / 630)
     left_x = max(0, min(hero.width - ow, round(hero.width * 0.62 - ow / 2)))
     hero.crop((left_x, 0, left_x + ow, hero.height)).resize((1200, 630), Image.LANCZOS).save(DIST / "og.jpg", quality=82)
-    site_url = CONFIG["SITE_URL"]
-    brand = CONFIG["BRAND"]
-    is_pages_preview = site_url.endswith(".pages.dev")
+    # site_url, brand, is_pages_preview computed above from load_config()
     if is_pages_preview:
         surface_block = (
             f"## Deployment Status (Pre-Rebrand Staging Preview)\n"
@@ -214,8 +372,8 @@ def main() -> int:
         surface_block = (
             f"## Live Public Surfaces\n"
             f"- [Public Showcase & ROI Calculator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, ROI calculator, and pilot request form.\n"
-            f"- [Member App]({CONFIG['APP_URL']}/): Free white-labeled member training and check-in PWA.\n"
-            f"- [Operator Console]({CONFIG['CONSOLE_URL']}/): Gym admin branding, unmanned door schedules, and member operations.\n"
+            f"- [Member App]({app_url}/): Free white-labeled member training and check-in PWA.\n"
+            f"- [Operator Console]({console_url}/): Gym admin branding, unmanned door schedules, and member operations.\n"
             f"- [XML Sitemap]({site_url}/sitemap.xml): Public indexable sitemap.\n\n"
         )
     llms_txt = (
@@ -232,11 +390,12 @@ def main() -> int:
         f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre: 4 900–9 900 kr/mnd (0% MVA — not MVA-registered), 0 kr for medlemmer.\n"
         f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), 10-minutters medlemsimport med 1-klikks angring, Vipps / AvtaleGiro og 70/30-margin på kosttilskudd i egen app.\n"
     )
-    for forbidden_vat in ("eks. mva", "ex mva", "ex. mva"):
-        if forbidden_vat in llms_txt.lower():
-            print(f"defect-class guard failed: non-MVA entity must not advertise {forbidden_vat!r} in llms.txt", file=sys.stderr)
-            return 1
     (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
+    guard_errors = check_dist_guards(DIST, is_pages_preview=is_pages_preview, inline_js=js)
+    if guard_errors:
+        for err in guard_errors:
+            print(f"defect-class guard failed: {err}", file=sys.stderr)
+        return 1
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

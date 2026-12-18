@@ -27,3 +27,6 @@ claude_desktop_config.json
 codex*.json
 # Local security reports
 .security-reports/
+
+__pycache__/
+.pytest_cache/

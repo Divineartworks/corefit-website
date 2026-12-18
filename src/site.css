@@ -40,7 +40,7 @@ html[data-accent="#E37B92"]{--accent:#BE3E5B;--accent-ink:#FFFFFF;--accent-soft:
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--stone);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body{margin:0;background:var(--stone);color:var(--ink);font-size:1rem;line-height:1.58;overflow-x:clip}
-section[id]{scroll-margin-top:5.5rem}
+section[id],#pilot,#pilot-skjema{scroll-margin-top:5.5rem}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
@@ -70,6 +70,12 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 .btn--sm{min-height:2.75rem;padding:.55rem 1.08rem;font-size:.86rem}
 .btn--ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
 .btn--ghost:hover{background:var(--obsidian);color:var(--ink-dark);border-color:var(--obsidian)}
+
+/* Pre-rebrand staging notice */
+.staging-bar{background:var(--obsidian);color:var(--ink-dark-2);border-bottom:1px solid var(--rule-dark);font-size:.76rem;line-height:1.45}
+.staging-bar__in{display:flex;align-items:center;gap:.55rem;padding:.5rem 0}
+.staging-bar p{margin:0;min-width:0}
+.staging-bar strong{color:var(--ink-dark);font-weight:700}
 
 /* Header */
 .top{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transition:background .2s ease}
@@ -250,6 +256,8 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 .shelf__facts dt{font-size:.9rem;color:var(--ink-2)}
 .shelf__facts dd{margin:0;font-weight:700;font-size:.98rem;color:var(--ink)}
 .shelf__link-wrap{margin:1.35rem 0 0}
+.shelf__link-wrap .btn{max-width:100%;white-space:normal;text-align:center}
+.shelf__note{margin:.6rem 0 0;font-size:.8rem;line-height:1.5;color:var(--ink-2);max-width:48ch}
 
 /* Band 6: Pricing & Live MVA/ROI Ledger */
 .roi{padding:clamp(4.2rem,7.5vw,6.2rem) 0;background:var(--stone)}
@@ -329,8 +337,9 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 /* Footer */
 .foot{background:var(--stone);border-top:1px solid var(--rule);padding:2.4rem 0 5rem}
 .foot__in{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;flex-wrap:wrap}
-.foot__brand{max-width:44ch}
-.foot__brand p{margin:.7rem 0 0;font-size:.82rem;color:var(--ink-3);line-height:1.55}
+.foot__brand{max-width:52ch}
+.foot__brand p{margin:.7rem 0 0;font-size:.82rem;color:var(--ink-2);line-height:1.55}
+.foot__brand .foot__disclosure{margin:.65rem 0 0;font-size:.79rem;color:var(--ink);font-weight:500;line-height:1.52}
 .foot__nav{display:flex;gap:1rem;flex-wrap:wrap}
 .foot__nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--rule-strong);font-size:.86rem;font-weight:600;color:var(--ink)}
 .foot__nav a:hover{background:var(--obsidian);color:var(--ink-dark);border-color:var(--obsidian)}
