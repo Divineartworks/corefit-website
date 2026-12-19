@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +28,12 @@ def _run_build(env_overrides: dict[str, str] | None = None) -> subprocess.Comple
         text=True,
         check=False,
     )
+
+
+def _strip_script_and_style(html_text: str) -> str:
+    text = re.sub(r"<script\b[^>]*>.*?</script>", "", html_text, flags=re.S | re.I)
+    text = re.sub(r"<style\b[^>]*>.*?</style>", "", text, flags=re.S | re.I)
+    return text
 
 
 def test_default_staging_build_clean_and_compliant() -> None:
@@ -59,16 +66,101 @@ def test_default_staging_build_clean_and_compliant() -> None:
 
     # Visible pre-rebrand staging disclosure and honest #pilot CTAs
     assert "Pre-rebrand staging preview" in index_html
-    assert "BLACKFORGE AS org.nr 937 768 532" in index_html
+    assert "937 768 532" in index_html
     assert "Private Pilot Preview" in index_html
     assert 'href="#pilot"' in index_html
     assert 'id="pilot"' in index_html
     assert build.check_dist_guards(dist, is_pages_preview=True, inline_js=(ROOT / "src" / "site.js").read_text(encoding="utf-8")) == []
 
 
+def test_default_html_is_english_with_zero_norwegian_leaks() -> None:
+    res = _run_build()
+    assert res.returncode == 0, res.stderr
+
+    dist = ROOT / "dist"
+    raw_html = (dist / "index.html").read_text(encoding="utf-8")
+    static_html = _strip_script_and_style(raw_html)
+    static_lower = static_html.lower()
+
+    assert '<html lang="en">' in static_lower
+    assert '<meta property="og:locale" content="en_us">' in static_lower
+    assert "the app your members actually train" in static_lower
+    assert "0% vat/mva — blackforge as (org. no. 937 768 532) is not vat-registered" in static_lower
+    assert 'data-lang="en"' in static_html
+    assert 'data-lang="nb"' in static_html
+
+    # Ensure no stray Norwegian prose remains in the default English static HTML
+    # (CountryPack proper nouns like AvtaleGiro, Vipps, mval., and Norwegian nav label "Norsk Bokmål" aria-label are allowed.)
+    forbidden_nb_prose = (
+        "hopp til innholdet",
+        "hovedmeny",
+        "logg inn",
+        "gratis medlemsapp",
+        "norsk senterkonsoll",
+        "ubemannet d\u00f8rtilgang",
+        "test med ditt senternavn",
+        "pris & regnestykke",
+        "f\u00f8r dere booker",
+        "ingen informasjonskapsler",
+        "er ikke mva-registrert",
+        "pilot-tilgang",
+        "kopier ferdig pilot-oppsett",
+        "skr\u00e5benk manualer",
+        "skjermbildene i produktturen",
+    )
+    for phrase in forbidden_nb_prose:
+        assert phrase not in static_lower, f"Norwegian leak {phrase!r} found in default English index.html"
+
+
+def test_nb_i18n_dictionary_covers_all_html_keys_and_non_mva_disclosure() -> None:
+    res = _run_build()
+    assert res.returncode == 0, res.stderr
+
+    static_html = _strip_script_and_style((ROOT / "dist" / "index.html").read_text(encoding="utf-8"))
+    js = (ROOT / "src" / "site.js").read_text(encoding="utf-8")
+
+    # Every data-i18n* attribute in rendered HTML must exist in its corresponding NB_* map in site.js
+    attr_to_map = {
+        "data-i18n": "NB_TEXT",
+        "data-i18n-ph": "NB_PH",
+        "data-i18n-aria": "NB_ARIA",
+        "data-i18n-title": "NB_TITLE",
+    }
+    for attr, map_name in attr_to_map.items():
+        m = re.search(rf"var\s+{map_name}\s*=\s*\{{(.*?)\n  \}};", js, flags=re.S)
+        assert m, f"missing {map_name} in src/site.js"
+        map_keys = set(re.findall(r"^\s*([a-zA-Z0-9_]+)\s*:", m.group(1), flags=re.M))
+        html_keys = set(re.findall(rf'{attr}="([^"]+)"', static_html))
+        missing = sorted(html_keys - map_keys)
+        assert not missing, f"missing {map_name} keys for {attr}: {missing}"
+
+    assert "0 % MVA" in js
+    assert "ikke MVA-registrert" in js
+    assert "Appen medlemmene faktisk trener" in js
+
+
+def test_mobile_inputs_and_lang_switcher_meet_sizing_floor() -> None:
+    css = (ROOT / "src" / "site.css").read_text(encoding="utf-8")
+
+    assert 'input:not([type="range"]),select,textarea{font-size:1rem}' in css
+    for selector in (".hero__brand-row input{", ".roi__field input{", ".pilot__field input{"):
+        idx = css.find(selector)
+        assert idx != -1, f"missing CSS rule {selector}"
+        block = css[idx : css.find("}", idx)]
+        assert "font-size:1rem" in block, f"expected font-size:1rem in {selector}: {block}"
+        assert "font-size:.9" not in block, f"sub-16px font-size found in {selector}: {block}"
+
+    # Language switcher buttons must be >= 44px (2.75rem) tap targets
+    assert ".lang-switch a{" in css
+    sw_idx = css.find(".lang-switch a{")
+    sw_block = css[sw_idx : css.find("}", sw_idx)]
+    assert "min-width:2.75rem" in sw_block
+    assert "min-height:2.75rem" in sw_block
+
+
 @pytest.mark.parametrize("bad_token", build.FORBIDDEN_VAT_TOKENS)
 def test_guard_catches_vat_regression_in_index_llms_and_site_js(tmp_path: Path, bad_token: str) -> None:
-    clean_html = "<html><body>Pre-rebrand staging preview 937 768 532</body></html>"
+    clean_html = '<html lang="en"><body>Pre-rebrand staging preview 937 768 532</body></html>'
     clean_llms = "# CoreFit\nBLACKFORGE AS (org.nr 937 768 532; 0% MVA)"
     clean_js = "console.log('ok');"
 
@@ -91,10 +183,17 @@ def test_guard_catches_vat_regression_in_index_llms_and_site_js(tmp_path: Path, 
 @pytest.mark.parametrize("leak", ("corefit-console.pages.dev", "corefit-app.pages.dev", "https://lockedtfin.app/q/NOR-STR-2026-DRAFT"))
 def test_guard_catches_staging_and_draft_leaks(tmp_path: Path, leak: str) -> None:
     clean_llms = "# CoreFit\nBLACKFORGE AS (org.nr 937 768 532; 0% MVA)"
-    (tmp_path / "index.html").write_text(f"<html><body>Pre-rebrand staging preview 937 768 532 <a href='{leak}'>x</a></body></html>", encoding="utf-8")
+    (tmp_path / "index.html").write_text(f'<html lang="en"><body>Pre-rebrand staging preview 937 768 532 <a href="{leak}">x</a></body></html>', encoding="utf-8")
     (tmp_path / "llms.txt").write_text(clean_llms, encoding="utf-8")
     errs = build.check_dist_guards(tmp_path, is_pages_preview=True, inline_js="var ok = 1;")
     assert errs, f"expected guard failure for {leak}"
+
+
+def test_guard_catches_non_english_default_html(tmp_path: Path) -> None:
+    (tmp_path / "index.html").write_text('<html lang="nb"><body>Pre-rebrand staging preview 937 768 532</body></html>', encoding="utf-8")
+    (tmp_path / "llms.txt").write_text("# CoreFit\nBLACKFORGE AS (org.nr 937 768 532; 0% MVA)", encoding="utf-8")
+    errs = build.check_dist_guards(tmp_path, is_pages_preview=True, inline_js="var ok = 1;")
+    assert any('lang="en"' in e for e in errs), errs
 
 
 def test_custom_domain_build_renders_production_links_without_staging_bar() -> None:
@@ -116,7 +215,7 @@ def test_custom_domain_build_renders_production_links_without_staging_bar() -> N
 
 
 def test_guard_catches_mixed_language_mva_in_norwegian_llms_line(tmp_path: Path) -> None:
-    clean_html = "<html><body>Pre-rebrand staging preview 937 768 532</body></html>"
+    clean_html = '<html lang="en"><body>Pre-rebrand staging preview 937 768 532</body></html>'
     mixed_llms = (
         "# CoreFit\n"
         "- Norsk senterkonsoll: 4 900–9 900 kr/mnd (0% MVA — not MVA-registered), 0 kr for medlemmer.\n"

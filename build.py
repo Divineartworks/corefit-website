@@ -80,7 +80,7 @@ FONTS = [  # (file, family, weight, preload)
     ("Inter-Regular.ttf", "Inter", 400, True),
     ("Inter-SemiBold.ttf", "Inter", 600, False),
 ]
-UNICODES = "U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2192,U+2212"
+UNICODES = "U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+20AC,U+2192,U+2212"
 
 PHOTO_WIDTHS = (640, 960, 1280, 1920, 2560)
 PHONE_WIDTHS = (390, 780)
@@ -156,7 +156,7 @@ def shot(match: re.Match) -> str:
     found = sorted((ASSETS / "screens").glob(f"{key}-*.png"))
     if not found:
         MISSING.append(key)
-        return f'<div class="missing" role="img" aria-label="{html.escape(alt)}">skjerm {key} mangler</div>'
+        return f'<div class="missing" role="img" aria-label="{html.escape(alt)}">screen {key} missing</div>'
     im = Image.open(found[0]).convert("RGB")
     wide = kind == "wide"
     made, size = encode(im, "shot-" + found[0].stem, WIDE_WIDTHS if wide else PHONE_WIDTHS)
@@ -233,7 +233,10 @@ def check_dist_guards(
         if "pre-rebrand staging preview" not in index_lower:
             errors.append("staging preview build must display pre-rebrand staging notice in dist/index.html")
         if "937 768 532" not in index_text:
-            errors.append("staging preview build must disclose BLACKFORGE AS org.nr 937 768 532 in dist/index.html")
+            errors.append("staging preview build must disclose BLACKFORGE AS org. no. 937 768 532 in dist/index.html")
+
+    if '<html lang="en">' not in index_lower:
+        errors.append("default dist/index.html must declare <html lang=\"en\">")
 
     return errors
 
@@ -259,7 +262,7 @@ def main() -> int:
     is_pages_preview = is_staging_host(site_url)
     withhold_surface_hosts = is_pages_preview or is_staging_host(app_url) or is_staging_host(console_url)
 
-    contact = (f'<a class="btn" href="mailto:{html.escape(contact_email)}">Ta kontakt {ARROW}</a>'
+    contact = (f'<a class="btn" href="mailto:{html.escape(contact_email)}"><span data-i18n="contact_btn">Get in touch</span> {ARROW}</a>'
                if contact_email else "")
     if is_pages_preview:
         head_meta_urls = '<meta property="og:image" content="og.jpg">'
@@ -267,12 +270,13 @@ def main() -> int:
             '<div class="staging-bar" role="note" aria-label="Pre-rebrand staging preview">'
             '<div class="wrap staging-bar__in">'
             '<span class="dot dot--live" aria-hidden="true"></span>'
-            f'<p><strong>Pre-rebrand staging preview</strong> · {html.escape(brand)} Gym OS (working title) · Non-MVA BLACKFORGE AS org.nr 937 768 532</p>'
+            f'<p><strong data-i18n="staging_strong">Pre-rebrand staging preview</strong> · '
+            f'<span data-i18n="staging_rest">{html.escape(brand)} Gym OS (working title) · 0% VAT/MVA — BLACKFORGE AS (org. no. 937 768 532) is not VAT-registered</span></p>'
             '</div></div>'
         )
         foot_disclosure = (
-            f'<p class="foot__disclosure">Pre-rebrand staging preview · {html.escape(brand)} Gym OS '
-            '(working title; BLACKFORGE AS does not operate corefit.no) · Non-MVA BLACKFORGE AS org.nr 937 768 532. '
+            f'<p class="foot__disclosure" data-i18n="foot_disclosure">Pre-rebrand staging preview · {html.escape(brand)} Gym OS '
+            '(working title; BLACKFORGE AS does not operate corefit.no) · 0% VAT/MVA — BLACKFORGE AS (org. no. 937 768 532) is not VAT-registered. '
             'Private Pilot Preview — Custom domain &amp; console access provisioned on pilot activation.</p>'
         )
     else:
@@ -283,26 +287,27 @@ def main() -> int:
         )
         staging_banner = ""
         foot_disclosure = (
-            '<p class="foot__disclosure">Operated by BLACKFORGE AS '
-            '(org.nr 937 768 532 · 0&nbsp;% MVA inntil MVA-registrering).</p>'
+            '<p class="foot__disclosure" data-i18n="foot_disclosure_prod">Operated by BLACKFORGE AS '
+            '(org. no. 937 768 532 · 0%&nbsp;VAT/MVA — not VAT-registered until statutory threshold).</p>'
         )
 
     if withhold_surface_hosts:
         top_login_link = (
             '<a class="top__login" href="#pilot" '
-            'title="Private Pilot Preview — Custom domain &amp; console access provisioned on pilot activation">'
-            'Pilot-tilgang</a>'
+            'title="Private Pilot Preview — Custom domain &amp; console access provisioned on pilot activation" '
+            'data-i18n="top_pilot_link" data-i18n-title="top_pilot_title">'
+            'Pilot access</a>'
         )
         foot_nav_links = (
-            '<a href="#produkt">Interaktiv produkttur</a>\n'
-            '      <a href="#pilot">Pilot-tilgang (konsoll &amp; app)</a>\n'
+            '<a href="#produkt" data-i18n="foot_tour">Interactive product tour</a>\n'
+            '      <a href="#pilot" data-i18n="foot_pilot">Pilot access (console &amp; app)</a>\n'
             '      <a href="llms.txt">llms.txt</a>'
         )
     else:
-        top_login_link = f'<a class="top__login" href="{html.escape(console_url)}">Logg inn</a>'
+        top_login_link = f'<a class="top__login" href="{html.escape(console_url)}" data-i18n="top_login">Log in</a>'
         foot_nav_links = (
-            f'<a href="{html.escape(app_url)}">Medlemsapp (logg inn)</a>\n'
-            f'      <a href="{html.escape(console_url)}">Senterkonsoll (drift)</a>'
+            f'<a href="{html.escape(app_url)}" data-i18n="foot_app">Member app (log in)</a>\n'
+            f'      <a href="{html.escape(console_url)}" data-i18n="foot_console">Operator console (ops)</a>'
         )
 
     values = {
@@ -325,11 +330,15 @@ def main() -> int:
     if left:
         print("unfilled placeholders:", left, file=sys.stderr)
         return 1
-    # Structural defect-class guards (Gate 0 & Norwegian B2B truth contract)
+    # Structural defect-class guards (Gate 0, global English default & B2B truth contract)
     required_snippets = [
+        '<html lang="en">',
+        'data-lang="en"',
+        'data-lang="nb"',
         "05:00–23:00",
         "AvtaleGiro",
         "Vipps",
+        "4,900",
         "4 900",
         'href="#produkt"',
         'id="pilot-skjema"',
@@ -339,6 +348,7 @@ def main() -> int:
         'data-accent="#E3562D"',
         'data-accent="#6366F1"',
         "min-height:2.75rem",
+        "font-size:1rem",
         'step="1"',
         "scroll-margin-top",
         "nordic-hero",
