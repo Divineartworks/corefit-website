@@ -49,7 +49,7 @@
     feed_ok: "\u00c5pnet",
     feed_warn: "Sperret",
     member_free: "Medlemsapp \u00b7 Gratis",
-    member_tag: "Aktiv \u00f8kt \u00b7 Skr\u00e5benk manualer",
+    member_tag: "Skr\u00e5benk manualer",
     member_badge: "Neste reelle vekt i stativet",
     member_log_btn: "Logg sett 26 kg",
     member_rest_init: "Hvile 02:45 \u00b7 Offline sikret",
