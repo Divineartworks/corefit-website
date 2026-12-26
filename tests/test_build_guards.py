@@ -263,3 +263,8 @@ def test_og_image_fills_1200x630_without_black_padding_bars() -> None:
     for side, pixels in edges.items():
         avg = sum(sum(p) for p in pixels) / (len(pixels) * 3)
         assert avg > 8.0, f"og.jpg {side} edge looks black-padded (avg={avg:.2f})"
+
+
+def test_norwegian_non_nok_currency_units_use_mnd_and_aar() -> None:
+    js = (ROOT / "src" / "site.js").read_text(encoding="utf-8")
+    assert 'isNb ? [cur.code + "/mnd", cur.code + "/år", cur.code]' in js

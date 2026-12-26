@@ -366,7 +366,7 @@
   }
   function unitPair(cur, isNb) {
     if (cur.code === "NOK") return isNb ? ["kr/mnd", "kr/år", "kr"] : ["NOK/mo", "NOK/yr", "NOK"];
-    return [cur.code + "/mo", cur.code + "/yr", cur.code];
+    return isNb ? [cur.code + "/mnd", cur.code + "/år", cur.code] : [cur.code + "/mo", cur.code + "/yr", cur.code];
   }
   var presets = d.querySelectorAll(".chip[data-members]");
   var tierCards = d.querySelectorAll(".tier[data-tier]");
