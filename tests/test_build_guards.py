@@ -244,3 +244,22 @@ def test_guard_catches_mixed_language_mva_in_norwegian_llms_line(tmp_path: Path)
     (tmp_path / "llms.txt").write_text(mixed_llms, encoding="utf-8")
     errs = build.check_dist_guards(tmp_path, is_pages_preview=True, inline_js="var ok = 1;")
     assert any("not MVA-registered" in e and "kr/mnd" in e for e in errs), errs
+
+
+def test_og_image_fills_1200x630_without_black_padding_bars() -> None:
+    from PIL import Image
+
+    og_path = ROOT / "dist" / "og.jpg"
+    if not og_path.exists():
+        assert _run_build().returncode == 0
+    im = Image.open(og_path).convert("RGB")
+    assert im.size == (1200, 630)
+    edges = {
+        "left": [im.getpixel((4, y)) for y in range(20, 610, 40)],
+        "right": [im.getpixel((1195, y)) for y in range(20, 610, 40)],
+        "top": [im.getpixel((x, 4)) for x in range(20, 1180, 60)],
+        "bottom": [im.getpixel((x, 625)) for x in range(20, 1180, 60)],
+    }
+    for side, pixels in edges.items():
+        avg = sum(sum(p) for p in pixels) / (len(pixels) * 3)
+        assert avg > 8.0, f"og.jpg {side} edge looks black-padded (avg={avg:.2f})"

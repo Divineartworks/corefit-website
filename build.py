@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from fontTools import subset
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 SRC, ASSETS, DIST = ROOT / "src", ROOT / "assets", ROOT / "dist"
@@ -424,9 +424,12 @@ def main() -> int:
     mark.resize((180, 180), Image.Resampling.LANCZOS).save(DIST / "apple-touch-icon.png", optimize=True)
     mark.save(DIST / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
     hero = Image.open(ASSETS / "photos" / "nordic-hero.jpg").convert("RGB")
-    ow = round(hero.height * 1200 / 630)
-    left_x = max(0, min(hero.width - ow, round(hero.width * 0.62 - ow / 2)))
-    hero.crop((left_x, 0, left_x + ow, hero.height)).resize((1200, 630), Image.LANCZOS).save(DIST / "og.jpg", quality=82)
+    ImageOps.fit(
+        hero,
+        (1200, 630),
+        method=Image.Resampling.LANCZOS,
+        centering=(0.56, 0.56),
+    ).save(DIST / "og.jpg", quality=84)
     # site_url, brand, is_pages_preview computed above from load_config()
     if is_pages_preview:
         surface_block = (
