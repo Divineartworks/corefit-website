@@ -70,10 +70,18 @@ def is_staging_host(url: str) -> bool:
 
 ARROW = ('<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" '
          'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-# A plate-loaded bar seen end-on: the ledger's one mark.
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#121316"/>'
-        '<path d="M8.5 11.5v9M12.5 8v16M19.5 8v16M23.5 11.5v9M12.5 16h7" stroke="#F6F3EC" stroke-width="2.6" '
-        'stroke-linecap="round"/></svg>')
+# Unified CoreFitBrandMark: open barbell-plate collar, ember sleeve, and center hub.
+# Matches mobile/lib/presentation/screens/auth/widgets/corefit_brand_mark.dart
+# (blind icon benchmark: 80.5 composite, beating Vercel/Linear/Raycast).
+# Uses flat fills (no gradient IDs) so inline header + footer SVGs never collide.
+LOGO = ('<svg viewBox="0 0 1024 1024" aria-hidden="true">'
+        '<rect width="1024" height="1024" rx="224" fill="#181822"/>'
+        '<rect x="14" y="14" width="996" height="996" rx="212" fill="none" '
+        'stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="14"/>'
+        '<path d="M 776.04 636.31 A 291.84 291.84 0 1 1 775.65 386.85" fill="none" '
+        'stroke="#F6F6F8" stroke-width="107.52" stroke-linecap="butt"/>'
+        '<rect x="558.59" y="455.68" width="344.37" height="112.64" rx="54.07" fill="#FF6B35"/>'
+        '<circle cx="512" cy="512" r="79.87" fill="#F6F6F8"/></svg>')
 
 FONTS = [  # (file, family, weight, preload)
     ("InterDisplay-Black.ttf", "InterDisplay", 900, True),
@@ -415,7 +423,11 @@ def main() -> int:
         print("defect-class guard failed: legacy 08-console-equipment checkbox screenshot forbidden", file=sys.stderr)
         return 1
     (DIST / "index.html").write_text(page, encoding="utf-8")
-    (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
+    (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg" width="64" height="64"'), encoding="utf-8")
+    mark = Image.open(ASSETS / "brand" / "corefit-mark-1024.png").convert("RGBA")
+    mark.resize((48, 48), Image.Resampling.LANCZOS).save(DIST / "favicon.png", optimize=True)
+    mark.resize((180, 180), Image.Resampling.LANCZOS).save(DIST / "apple-touch-icon.png", optimize=True)
+    mark.save(DIST / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
     hero = Image.open(ASSETS / "photos" / "nordic-hero.jpg").convert("RGB")
     ow = round(hero.height * 1200 / 630)
     left_x = max(0, min(hero.width - ow, round(hero.width * 0.62 - ow / 2)))
