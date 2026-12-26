@@ -419,6 +419,43 @@ def main() -> int:
         return 1
     (DIST / "index.html").write_text(page, encoding="utf-8")
     (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg" width="64" height="64"'), encoding="utf-8")
+    not_found_css = (
+        "*,*::before,*::after{box-sizing:border-box}"
+        "html,body{margin:0;background:#111214;color:#F5F2EB;"
+        'font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+        "-webkit-font-smoothing:antialiased}"
+        "body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px}"
+        "main{width:100%;max-width:520px;background:#191B1F;border:1px solid rgba(245,242,235,.12);"
+        "border-radius:18px;padding:36px 32px}"
+        ".eyebrow{margin:0 0 12px;font-size:.75rem;font-weight:700;letter-spacing:.14em;"
+        "text-transform:uppercase;color:#FF7B4D}"
+        "h1{margin:0 0 12px;font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.1;letter-spacing:-.03em}"
+        "p{margin:0 0 24px;color:#B4B7C0;font-size:1rem;line-height:1.55}"
+        "a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;"
+        "border-radius:999px;background:#D94E1F;color:#FFFFFF;font-weight:600;font-size:.95rem;"
+        "text-decoration:none}"
+        "a:hover{background:#C24118}"
+        "a:focus-visible{outline:2px solid #F5F2EB;outline-offset:3px}"
+        ".meta{margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(245,242,235,.1);"
+        "font-size:.82rem;color:#8E929E}"
+    )
+    not_found_html = (
+        '<!doctype html>\n<html lang="en">\n<head>\n'
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        f"<title>Page not found — {html.escape(brand)}</title>\n"
+        '<meta name="robots" content="noindex">\n'
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+        f"<style>{not_found_css}</style>\n"
+        "</head>\n<body>\n<main>\n"
+        f'<p class="eyebrow">{html.escape(brand)} · 404</p>\n'
+        "<h1>This page isn&rsquo;t here.</h1>\n"
+        "<p>The link may be outdated or mistyped. Head back to the overview to explore the door console, member app, and calculator.</p>\n"
+        f'<a href="/">Back to {html.escape(brand)} &rarr;</a>\n'
+        '<p class="meta">BLACKFORGE AS · org. no. 937 768 532</p>\n'
+        "</main>\n</body>\n</html>\n"
+    )
+    (DIST / "404.html").write_text(not_found_html, encoding="utf-8")
     mark = Image.open(ASSETS / "brand" / "corefit-mark-1024.png").convert("RGBA")
     mark.resize((48, 48), Image.Resampling.LANCZOS).save(DIST / "favicon.png", optimize=True)
     mark.resize((180, 180), Image.Resampling.LANCZOS).save(DIST / "apple-touch-icon.png", optimize=True)
@@ -480,7 +517,7 @@ def main() -> int:
         encoding="utf-8",
     )
     csp = ("default-src 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; "
-           f"style-src {csp_hash(css)}; script-src {csp_hash(js)}; "
+           f"style-src {csp_hash(css)} {csp_hash(not_found_css)}; script-src {csp_hash(js)}; "
            "base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
     (DIST / "_headers").write_text(
         "/*\n"

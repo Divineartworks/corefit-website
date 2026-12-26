@@ -268,3 +268,25 @@ def test_og_image_fills_1200x630_without_black_padding_bars() -> None:
 def test_norwegian_non_nok_currency_units_use_mnd_and_aar() -> None:
     js = (ROOT / "src" / "site.js").read_text(encoding="utf-8")
     assert 'isNb ? [cur.code + "/mnd", cur.code + "/år", cur.code]' in js
+
+
+def test_404_page_built_with_root_links_and_csp_hash() -> None:
+    import base64
+    import hashlib
+    import re
+
+    p404 = ROOT / "dist" / "404.html"
+    headers = ROOT / "dist" / "_headers"
+    if not p404.exists() or not headers.exists():
+        assert _run_build().returncode == 0
+    html = p404.read_text(encoding="utf-8")
+    hdr = headers.read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex">' in html
+    assert 'href="/"' in html
+    assert 'href="/favicon.svg"' in html
+    assert "<script" not in html.lower()
+    m = re.search(r"<style>([\s\S]*?)</style>", html)
+    assert m is not None
+    digest = base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode("ascii")
+    assert f"'sha256-{digest}'" in hdr
+
