@@ -17,7 +17,9 @@
   var NB_TEXT = {
     skip_link: "Hopp til innholdet",
     staging_strong: "Forh\u00e5ndsvisning f\u00f8r navnebytte",
-    staging_rest: "CoreFit Gym OS (arbeidstittel) \u00b7 0 % MVA \u2014 BLACKFORGE AS (org.nr 937 768 532) er ikke MVA-registrert",
+    staging_rest: "CoreFit (arbeidstittel)",
+    hero_tab_door: "D\u00f8rkonsoll",
+    hero_tab_member: "Medlemsapp",
     nav_product: "Produktet",
     nav_unmanned: "Ubemannet",
     nav_pricing: "Pris & MVA",
@@ -27,9 +29,9 @@
     top_cta_long: "Pris fra 4 900 kr",
     top_cta_short: "Pris",
     contact_btn: "Ta kontakt",
-    hero_eyebrow: "Norsk senterdrift \u00b7 150\u20131\u00a0500 medlemmer",
+    hero_eyebrow: "Uavhengig senterplattform",
     hero_h1: "Appen medlemmene faktisk trener\u00a0i.",
-    hero_lead: "CoreFit gir deg norsk senterkonsoll, ubemannet 05:00\u201323:00 d\u00f8rtilgang og en gratis medlemsapp i ditt eget navn \u2014 med parallell overgang fra dagens AvtaleGiro og Vipps.",
+    hero_lead: "Ubemannet d\u00f8rtilgang, senterkonsoll og gratis medlemsapp \u2014 i ditt eget navn.",
     hero_cta_1: "Se konsoll & app",
     hero_cta_2: "Pris & regnestykke",
     hero_brand_label: "Test med ditt senternavn",
@@ -760,6 +762,27 @@
     });
   }
 
+  // Hero dual-mode preview switch (Door Console / Member App)
+  var heroTabDoor = d.getElementById("hero-tab-door");
+  var heroTabMember = d.getElementById("hero-tab-member");
+  var heroPaneDoor = d.getElementById("hero-pane-door");
+  var heroPaneMember = d.getElementById("hero-pane-member");
+  if (heroTabDoor && heroTabMember && heroPaneDoor && heroPaneMember) {
+    var setHeroPane = function (mode) {
+      var isDoor = mode === "door";
+      heroTabDoor.classList.toggle("is-on", isDoor);
+      heroTabDoor.setAttribute("aria-selected", isDoor ? "true" : "false");
+      heroTabMember.classList.toggle("is-on", !isDoor);
+      heroTabMember.setAttribute("aria-selected", isDoor ? "false" : "true");
+      heroPaneDoor.hidden = !isDoor;
+      heroPaneDoor.classList.toggle("is-on", isDoor);
+      heroPaneMember.hidden = isDoor;
+      heroPaneMember.classList.toggle("is-on", !isDoor);
+    };
+    heroTabDoor.addEventListener("click", function () { setHeroPane("door"); });
+    heroTabMember.addEventListener("click", function () { setHeroPane("member"); });
+  }
+
   // Round 2 interactive hero simulators
   var unlockBtn = d.getElementById("hero-unlock-btn");
   var doorFeed = d.getElementById("hero-door-feed");
@@ -778,9 +801,8 @@
       var gymLabel = activeGym || (isNb ? "Eiertest" : "Owner test");
       var sp = d.createElement("span"); sp.className = "num"; sp.textContent = hh + ":" + mm;
       var b = d.createElement("b"); b.textContent = gymLabel + " (test)";
-      var em = d.createElement("em"); em.textContent = isNb ? "30s engangskode \u00b7 Salto KS" : "30s one-time code \u00b7 Salto KS";
       var i = d.createElement("i"); i.className = "ok"; i.textContent = isNb ? "\u00c5pnet" : "Granted";
-      li.appendChild(sp); li.appendChild(b); li.appendChild(em); li.appendChild(i);
+      li.appendChild(sp); li.appendChild(b); li.appendChild(i);
       doorFeed.insertBefore(li, doorFeed.firstChild);
       while (doorFeed.children.length > 3) doorFeed.removeChild(doorFeed.lastChild);
       if (doorPill) {

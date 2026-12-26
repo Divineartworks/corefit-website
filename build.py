@@ -320,9 +320,8 @@ def main() -> int:
         staging_banner = (
             '<div class="staging-bar" role="note" aria-label="Pre-rebrand staging preview">'
             '<div class="wrap staging-bar__in">'
-            '<span class="dot dot--live" aria-hidden="true"></span>'
             f'<p><strong data-i18n="staging_strong">Pre-rebrand staging preview</strong> · '
-            f'<span data-i18n="staging_rest">{html.escape(brand)} Gym OS (working title) · 0% VAT/MVA — BLACKFORGE AS (org. no. 937 768 532) is not VAT-registered</span></p>'
+            f'<span data-i18n="staging_rest">{html.escape(brand)} (working title)</span></p>'
             '</div></div>'
         )
         foot_disclosure = (
