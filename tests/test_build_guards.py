@@ -210,8 +210,28 @@ def test_custom_domain_build_renders_production_links_without_staging_bar() -> N
     assert "class=\"staging-bar\"" not in index_html
     assert "Pre-rebrand staging preview" not in index_html
     assert "pages.dev" not in index_html.lower()
+    assert 'application/ld+json' in index_html
+    assert '"url":"https://gymos.example/"' in index_html
     # Rebuild default staging dist so workspace dist stays on default staging preview
     assert _run_build().returncode == 0
+
+
+def test_json_ld_is_valid_and_free_of_staging_or_vat_leaks() -> None:
+    import json
+
+    staging_tag = build.build_json_ld("CoreFit", "https://corefit-web.pages.dev", is_pages_preview=True)
+    assert "pages.dev" not in staging_tag.lower()
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', staging_tag, re.S)
+    assert m
+    data = json.loads(m.group(1))
+    assert data["@context"] == "https://schema.org"
+    types = {item["@type"] for item in data["@graph"]}
+    assert types == {"Organization", "SoftwareApplication"}
+    for tok in build.FORBIDDEN_VAT_TOKENS:
+        assert tok not in staging_tag.lower()
+
+    prod_tag = build.build_json_ld("CoreFit", "https://gymos.example", is_pages_preview=False)
+    assert '"url":"https://gymos.example/"' in prod_tag
 
 
 def test_guard_catches_mixed_language_mva_in_norwegian_llms_line(tmp_path: Path) -> None:
