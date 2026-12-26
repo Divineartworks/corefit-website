@@ -317,13 +317,9 @@ def main() -> int:
     json_ld = build_json_ld(brand, site_url, is_pages_preview=is_pages_preview)
     if is_pages_preview:
         head_meta_urls = f'<meta property="og:image" content="og.jpg">\n{json_ld}'
-        staging_banner = (
-            '<div class="staging-bar" role="note" aria-label="Pre-rebrand staging preview">'
-            '<div class="wrap staging-bar__in">'
-            f'<p><strong data-i18n="staging_strong">Pre-rebrand staging preview</strong> · '
-            f'<span data-i18n="staging_rest">{html.escape(brand)} (working title)</span></p>'
-            '</div></div>'
-        )
+        # Keep the full staging disclosure in the footer (foot_disclosure) so
+        # the opening header stays clean and uncluttered.
+        staging_banner = ""
         foot_disclosure = (
             f'<p class="foot__disclosure" data-i18n="foot_disclosure">Pre-rebrand staging preview · {html.escape(brand)} Gym OS '
             '(working title; BLACKFORGE AS does not operate corefit.no) · 0% VAT/MVA — BLACKFORGE AS (org. no. 937 768 532) is not VAT-registered. '
