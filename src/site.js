@@ -34,11 +34,13 @@
     hero_lead: "Ubemannet d\u00f8rtilgang, senterkonsoll og gratis medlemsapp \u2014 i ditt eget navn.",
     hero_cta_1: "Se konsoll & app",
     hero_cta_2: "Be om pilot",
+    hero_brand_chip: "Forh\u00e5ndsvis",
     hero_brand_label: "Test med ditt senternavn",
     hero_door_open: "D\u00f8r 05:00\u201323:00 \u00b7 \u00c5pen",
     hero_unlock_btn: "Test d\u00f8r\u00e5pning",
     kpi_members: "Aktive medlemmer",
     kpi_members_sub: "+14 siste 30 d",
+    deck_today: "I dag",
     kpi_checkins: "Innsjekk i dag",
     kpi_churn: "14d frafallsvarsel",
     kpi_churn_sub: "Klar for oppf\u00f8lging",
@@ -351,7 +353,7 @@
   var mvaToggle = d.getElementById("roi-mva-unrec");
   var currencyBtns = d.querySelectorAll(".chip[data-currency]");
   var fxNoteEl = d.getElementById("roi-fx-note");
-  var EN_FX_NOTE = "Showing Norway CountryPack (NOK) · switch to preview indicative USD / GBP / EUR equivalents";
+  var EN_FX_NOTE = "Norway pack (NOK) · switch for indicative equivalents";
   var activeCurrency = "NOK";
   var CURRENCIES = {
     NOK: { code: "NOK", tiers: [4900, 5900, 9900], arpm: 653, tub: 126, pre: "" },

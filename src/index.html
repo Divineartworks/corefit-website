@@ -44,115 +44,111 @@
 
 <main id="innhold">
 
-<!-- BAND 1: UNOBSTRUCTED FULL-BLEED STUDIO HERO + DOCKED HAIRLINE INTERACTIVE RAIL -->
+<!-- BAND 1: FULL-BLEED ARCHITECTURAL STUDIO + UNIFIED DOCKED WORKBENCH -->
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero__media" aria-hidden="true">{{img:nordic-hero|100vw|Architectural independent gym in morning sunlight with fluted oak wall, concrete floor, and barbell|hero__bg|eager}}</div>
   <div class="hero__scrim" aria-hidden="true"></div>
+
   <div class="wrap hero__body">
     <div class="hero__copy">
-      <p class="eyebrow eyebrow--dark"><span class="dot dot--ember" aria-hidden="true"></span><span data-i18n="hero_eyebrow">Independent Gym Operating System</span></p>
+      <p class="eyebrow eyebrow--dark" data-i18n="hero_eyebrow">Independent Gym Operating System</p>
       <h1 id="hero-h" data-i18n="hero_h1">The app your members actually train&nbsp;in.</h1>
+    </div>
+    <div class="hero__aside">
       <p class="lead lead--dark hero__lead" data-i18n="hero_lead">Unmanned door access, operator console, and a free member training app — in your gym's name.</p>
-
       <div class="hero__cta" id="hero-cta">
         <a class="btn btn--ember" href="#produkt"><span data-i18n="hero_cta_1">Explore live tour</span> {{ARROW}}</a>
       </div>
     </div>
-
-    <aside class="hero-device" aria-hidden="true">
-      <div class="hero-device__notch"></div>
-      <div class="hero-device__top">
-        <span class="hero-device__brand"><i class="console-mock__mark"></i><b data-live-gym-short>Nordic Strength</b></span>
-        <span class="num">05:32</span>
-      </div>
-
-      <div id="hero-screen-member" class="hero-device__screen">
-        <p class="hero-device__kicker" data-i18n="dev_kicker_member">Active workout · Offline</p>
-        <p class="hero-device__title" data-i18n="member_tag">Incline dumbbell press</p>
-        <div class="hero-device__metric">
-          <strong class="num" id="dev-set-weight">26 kg × 8</strong>
-          <span class="hero-device__badge" id="dev-set-badge" data-i18n="dev_pr">PR · +2 kg</span>
-        </div>
-        <div class="hero-device__timer">
-          <span data-i18n="dev_rest">Rest timer</span>
-          <b class="num" id="dev-rest-clock">02:45</b>
-        </div>
-        <div class="hero-device__bar"><span></span></div>
-        <div class="hero-device__rows">
-          <div><span data-i18n="dev_set_1">Set 1</span><b class="num">24 kg × 8</b></div>
-          <div><span data-i18n="dev_set_2">Set 2</span><b class="num" id="dev-set-2-val">26 kg × 8</b></div>
-          <div><span data-i18n="dev_door_row">Door 05:00–23:00</span><b class="ok" data-i18n="dev_open">Open</b></div>
-        </div>
-      </div>
-
-      <div id="hero-screen-door" class="hero-device__screen" hidden>
-        <p class="hero-device__kicker" data-i18n="dev_kicker_door">Unmanned door · 05:00–23:00</p>
-        <div class="hero-device__code">
-          <strong class="num">992M-HXXW</strong>
-          <span data-i18n="dev_pass_sub">Rotating 30s pass</span>
-        </div>
-        <div class="hero-device__kpi">
-          <div><span data-i18n="kpi_checkins">Check-ins</span><b class="num" id="dev-checkins-count">186</b></div>
-          <div><span data-i18n="kpi_members">Members</span><b class="num" data-live-members>400</b></div>
-        </div>
-        <div class="hero-device__rows">
-          <div><span>05:32 · Maja S.</span><b class="ok" data-i18n="feed_ok">Granted</b></div>
-          <div><span>05:44 · Henrik B.</span><b class="ok" data-i18n="feed_ok">Granted</b></div>
-          <div><span>06:08 · <span data-i18n="feed_3_b">Expired pass</span></span><b class="warn" data-i18n="feed_warn">Denied</b></div>
-        </div>
-      </div>
-    </aside>
   </div>
 
-  <div class="hero-rail" aria-label="Live preview of operator console, member app, and brand colors" data-i18n-aria="stage_aria">
-    <div class="wrap hero-rail__in">
-      <div class="hero-seg" role="tablist" aria-label="Hero preview mode">
-        <button type="button" role="tab" id="hero-tab-door" class="is-on" aria-selected="true" aria-controls="hero-pane-door" data-i18n="hero_tab_door">Door Console</button>
-        <button type="button" role="tab" id="hero-tab-member" aria-selected="false" aria-controls="hero-pane-member" data-i18n="hero_tab_member">Member App</button>
-      </div>
+  <div class="wrap hero-deck-wrap">
+    <div class="hero-deck" aria-label="Live preview of operator console, member app, and brand colors" data-i18n-aria="stage_aria">
+      <div class="hero-deck__head">
+        <div class="hero-seg" role="tablist" aria-label="Hero preview mode">
+          <button type="button" role="tab" id="hero-tab-member" class="is-on" aria-selected="true" aria-controls="hero-pane-member" data-i18n="hero_tab_member">Member App</button>
+          <button type="button" role="tab" id="hero-tab-door" aria-selected="false" aria-controls="hero-pane-door" data-i18n="hero_tab_door">Door Console</button>
+        </div>
 
-      <div id="hero-pane-door" class="hero-pane is-on" role="tabpanel" aria-labelledby="hero-tab-door">
-        <div class="hero-rail__id">
-          <span class="console-mock__mark" aria-hidden="true"></span>
-          <strong data-live-gym>Nordic Strength · Stavanger</strong>
-          <span class="console-mock__pill" id="hero-door-status"><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="hero_door_open">05:00–23:00 · Open</span></span>
-        </div>
-        <div class="hero-rail__stats">
-          <span><b class="num" data-live-members>400</b> <em data-i18n="kpi_members">Members</em></span>
-          <span><b class="num" id="hero-checkins-count">186</b> <em data-i18n="kpi_checkins">Check-ins</em></span>
-        </div>
-        <button type="button" class="sim-btn" id="hero-unlock-btn" data-i18n="hero_unlock_btn">Test door unlock</button>
-        <ul class="sr" id="hero-door-feed" aria-label="Latest door access events" data-i18n-aria="feed_aria" aria-live="polite">
-          <li><span class="num">05:32</span><b>Maja Solberg</b><i class="ok" data-i18n="feed_ok">Granted</i></li>
-          <li><span class="num">05:44</span><b>Henrik Bakke</b><i class="ok" data-i18n="feed_ok">Granted</i></li>
-          <li><span class="num">06:08</span><b data-i18n="feed_3_b">Expired pass</b><i class="warn" data-i18n="feed_warn">Denied</i></li>
-        </ul>
-      </div>
-
-      <div id="hero-pane-member" class="hero-pane" role="tabpanel" aria-labelledby="hero-tab-member" hidden>
-        <div class="hero-rail__id">
-          <span class="console-mock__mark" aria-hidden="true"></span>
-          <span class="member-mock__tag" data-i18n="member_tag">Incline dumbbell press</span>
-          <strong class="num" id="hero-set-weight">26 kg × 8</strong>
-          <span class="member-mock__pr sr" id="hero-set-badge" data-i18n="member_badge">Next real weight on the rack</span>
-        </div>
-        <div class="hero-rail__stats">
-          <small class="num" id="hero-rest-timer" data-i18n="member_rest_init">Rest 02:45 · Offline</small>
-        </div>
-        <button type="button" class="sim-btn" id="hero-logset-btn" data-i18n="member_log_btn">Log set 26 kg</button>
-      </div>
-
-      <div class="hero__brandbar" aria-label="Preview your own gym name and brand color" data-i18n-aria="hero_brand_aria">
-        <label class="sr" for="hero-gym-input" data-i18n="hero_brand_label">Preview your gym</label>
-        <div class="hero__brand-row">
-          <input type="text" id="hero-gym-input" maxlength="60" placeholder="Your gym name" data-i18n-ph="gym_ph" autocomplete="off">
-          <div class="hero__swatches" role="group" aria-label="Quick brand color picker" data-i18n-aria="swatch_quick_aria">
-            <button type="button" class="swatch is-on" data-color="#FF6B35" aria-label="Terracotta orange" data-i18n-aria="sw_orange"></button>
-            <button type="button" class="swatch" data-color="#E3562D" aria-label="Burnt copper" data-i18n-aria="sw_copper"></button>
-            <button type="button" class="swatch" data-color="#10B981" aria-label="Nordic emerald" data-i18n-aria="sw_emerald"></button>
-            <button type="button" class="swatch" data-color="#0EA5E9" aria-label="Fjord blue" data-i18n-aria="sw_fjord"></button>
-            <button type="button" class="swatch" data-color="#6366F1" aria-label="Indigo" data-i18n-aria="sw_indigo"></button>
+        <div class="hero__brandbar" aria-label="Preview your own gym name and brand color" data-i18n-aria="hero_brand_aria">
+          <label class="hero__brand-chip" for="hero-gym-input" data-i18n="hero_brand_chip">Preview</label>
+          <div class="hero__brand-row">
+            <input type="text" id="hero-gym-input" maxlength="60" placeholder="Your gym name" data-i18n-ph="gym_ph" autocomplete="off">
+            <div class="hero__swatches" role="group" aria-label="Quick brand color picker" data-i18n-aria="swatch_quick_aria">
+              <button type="button" class="swatch is-on" data-color="#FF6B35" aria-label="Terracotta orange" data-i18n-aria="sw_orange"></button>
+              <button type="button" class="swatch" data-color="#E3562D" aria-label="Burnt copper" data-i18n-aria="sw_copper"></button>
+              <button type="button" class="swatch" data-color="#10B981" aria-label="Nordic emerald" data-i18n-aria="sw_emerald"></button>
+              <button type="button" class="swatch" data-color="#0EA5E9" aria-label="Fjord blue" data-i18n-aria="sw_fjord"></button>
+              <button type="button" class="swatch" data-color="#6366F1" aria-label="Indigo" data-i18n-aria="sw_indigo"></button>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <div id="hero-pane-member" class="hero-pane is-on" role="tabpanel" aria-labelledby="hero-tab-member">
+        <div class="deck-bay deck-bay--wide">
+          <p class="deck-kicker" data-i18n="dev_kicker_member">Active workout · Offline</p>
+          <div class="deck-main-row">
+            <strong class="deck-title" data-i18n="member_tag">Incline dumbbell press</strong>
+            <span class="deck-badge" id="dev-set-badge" data-i18n="dev_pr">PR · +2 kg</span>
+          </div>
+          <div class="deck-sub-row">
+            <span class="num deck-metric" id="hero-set-weight">26 kg × 8</span>
+            <span class="deck-meta"><span data-i18n="dev_set_1">Set 1</span> · <b class="num">24 kg × 8</b></span>
+          </div>
+          <span class="sr" id="hero-set-badge" data-i18n="member_badge">Next real weight on the rack</span>
+        </div>
+
+        <div class="deck-bay">
+          <p class="deck-kicker" data-i18n="dev_rest">Rest timer</p>
+          <div class="deck-timer-val num" id="dev-rest-clock">02:45</div>
+          <div class="hero-device__bar"><span></span></div>
+          <small class="sr" id="hero-rest-timer" data-i18n="member_rest_init">Rest 02:45 · Offline</small>
+        </div>
+
+        <div class="deck-bay deck-bay--act">
+          <div class="deck-floor">
+            <span class="console-mock__mark" aria-hidden="true"></span>
+            <b data-live-gym-short>Nordic Strength</b>
+            <span class="deck-open"><span data-i18n="dev_door_row">Door 05:00–23:00</span> · <em class="ok" data-i18n="dev_open">Open</em></span>
+          </div>
+          <button type="button" class="sim-btn deck-btn" id="hero-logset-btn" data-i18n="member_log_btn">Log set 26 kg</button>
+        </div>
+      </div>
+
+      <div id="hero-pane-door" class="hero-pane" role="tabpanel" aria-labelledby="hero-tab-door" hidden>
+        <div class="deck-bay deck-bay--wide">
+          <p class="deck-kicker" data-i18n="dev_kicker_door">Unmanned door · 05:00–23:00</p>
+          <div class="deck-main-row">
+            <strong class="deck-title num deck-code">992M-HXXW</strong>
+            <span class="deck-meta" data-i18n="dev_pass_sub">Rotating 30s pass</span>
+          </div>
+          <div class="deck-sub-row deck-feed-line">
+            <span>05:32 · Maja S. <em class="ok" data-i18n="feed_ok">Granted</em></span>
+            <span>06:08 · <span data-i18n="feed_3_b">Expired pass</span> <em class="warn" data-i18n="feed_warn">Denied</em></span>
+          </div>
+          <ul class="sr" id="hero-door-feed" aria-label="Latest door access events" data-i18n-aria="feed_aria" aria-live="polite">
+            <li><span class="num">05:32</span><b>Maja Solberg</b><i class="ok" data-i18n="feed_ok">Granted</i></li>
+            <li><span class="num">05:44</span><b>Henrik Bakke</b><i class="ok" data-i18n="feed_ok">Granted</i></li>
+            <li><span class="num">06:08</span><b data-i18n="feed_3_b">Expired pass</b><i class="warn" data-i18n="feed_warn">Denied</i></li>
+          </ul>
+        </div>
+
+        <div class="deck-bay">
+          <p class="deck-kicker" data-i18n="deck_today">Today</p>
+          <div class="deck-kpi-pair">
+            <div><b class="num" id="dev-checkins-count">186</b><span class="sr" id="hero-checkins-count">186</span><em data-i18n="kpi_checkins">Check-ins</em></div>
+            <div><b class="num" data-live-members>400</b><em data-i18n="kpi_members">Members</em></div>
+          </div>
+        </div>
+
+        <div class="deck-bay deck-bay--act">
+          <div class="deck-floor">
+            <span class="console-mock__mark" aria-hidden="true"></span>
+            <b data-live-gym>Nordic Strength · Stavanger</b>
+            <span class="console-mock__pill" id="hero-door-status"><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="hero_door_open">05:00–23:00 · Open</span></span>
+          </div>
+          <button type="button" class="sim-btn deck-btn" id="hero-unlock-btn" data-i18n="hero_unlock_btn">Test door unlock</button>
         </div>
       </div>
     </div>
@@ -184,33 +180,32 @@
 <section class="studio" id="produkt" aria-labelledby="tour-h">
   <div class="wrap studio__head">
     <div>
-      <p class="eyebrow eyebrow--dark" data-i18n="studio_eyebrow">Real gym software · zero login wall</p>
+      <p class="eyebrow eyebrow--dark" data-i18n="studio_eyebrow">Interactive tour · zero login</p>
       <h2 id="tour-h" data-i18n="studio_h2">Try the console and app before booking a&nbsp;call.</h2>
     </div>
-    <p class="lead lead--dark" data-i18n="studio_lead">Switch tabs to test real workflows.</p>
   </div>
 
   <div class="wrap studio__shell">
     <div class="studio__tabs" role="tablist" aria-label="Choose a screen preview" data-i18n-aria="tabs_aria">
       <button type="button" class="studio__tab is-on" role="tab" aria-selected="true" data-tour="checkin">
-        <b data-i18n="tab_1_b">01 · Check-in &amp; door 05–23</b>
-        <span data-i18n="tab_1_s">30s rotating pass for Unloc, Salto KS &amp; Shelly</span>
+        <b data-i18n="tab_1_b">01 · Check-in &amp; door</b>
+        <span data-i18n="tab_1_s">30s pass · Unloc, Salto KS, Shelly</span>
       </button>
       <button type="button" class="studio__tab" role="tab" aria-selected="false" data-tour="workout">
-        <b data-i18n="tab_2_b">02 · Active strength session</b>
-        <span data-i18n="tab_2_s">Plate math, rest timer, and gold PR celebration</span>
+        <b data-i18n="tab_2_b">02 · Strength session</b>
+        <span data-i18n="tab_2_s">Plate math, rest timer, gold PR</span>
       </button>
       <button type="button" class="studio__tab" role="tab" aria-selected="false" data-tour="receipt">
-        <b data-i18n="tab_3_b">03 · Session receipt &amp; 26 kg</b>
-        <span data-i18n="tab_3_s">Next real dumbbell weight on your rack</span>
+        <b data-i18n="tab_3_b">03 · Receipt &amp; 26 kg</b>
+        <span data-i18n="tab_3_s">Matches your rack increments</span>
       </button>
       <button type="button" class="studio__tab" role="tab" aria-selected="false" data-tour="import">
         <b data-i18n="tab_4_b">04 · History import</b>
-        <span data-i18n="tab_4_s">Strong, Hevy &amp; FitNotes without losing logs</span>
+        <span data-i18n="tab_4_s">Strong, Hevy &amp; FitNotes CSV</span>
       </button>
       <button type="button" class="studio__tab" role="tab" aria-selected="false" data-tour="console">
-        <b data-i18n="tab_5_b">05 · Floor equipment profile</b>
-        <span data-i18n="tab_5_s">Members only see lifts for equipment you own</span>
+        <b data-i18n="tab_5_b">05 · Floor equipment</b>
+        <span data-i18n="tab_5_s">Filter lifts to steel you own</span>
       </button>
     </div>
 
@@ -482,8 +477,8 @@
           <dd data-i18n="shelf_f3_dd">15% food VAT · batch &amp; expiry lock</dd>
         </div>
       </dl>
-      <p class="shelf__link-wrap"><a class="btn btn--ghost btn--sm" href="#pilot"><span data-i18n="shelf_cta">Request batch COA in pilot</span> {{ARROW}}</a></p>
-      <p class="shelf__note" data-i18n="shelf_note">Private Pilot Preview — Custom domain, optional supplement SKUs &amp; console access provisioned on pilot activation.</p>
+      <p class="shelf__link-wrap"><a class="btn btn--ghost btn--sm" href="#pilot"><span data-i18n="shelf_cta">Request batch COA</span> {{ARROW}}</a></p>
+      <p class="shelf__note" data-i18n="shelf_note">Optional supplement SKUs activate on pilot launch.</p>
     </div>
   </div>
 </section>
@@ -491,9 +486,9 @@
 <!-- BAND 6: TRANSPARENT PRICING & LIVE VAT/MVA ROI CALCULATOR -->
 <section class="roi" id="regnestykke" aria-labelledby="roi-h">
   <div class="wrap roi__head">
-    <p class="eyebrow" data-i18n="roi_eyebrow">Transparent pricing · zero hidden fees</p>
-    <h2 id="roi-h" data-i18n="roi_h2">Flat license and honest ROI math for your&nbsp;gym.</h2>
-    <p class="lead" data-i18n="roi_lead">Clear Norway CountryPack tiers (~$450–$900/mo equiv.). 0% VAT/MVA — BLACKFORGE AS (org. no. 937 768 532) is not VAT-registered. Members always train free.</p>
+    <p class="eyebrow" data-i18n="roi_eyebrow">Pricing &amp; ROI</p>
+    <h2 id="roi-h" data-i18n="roi_h2">Flat license, honest ROI.</h2>
+    <p class="lead" data-i18n="roi_lead">Norway CountryPack (~$450–$900/mo). 0% VAT/MVA — BLACKFORGE AS (937 768 532) is not VAT-registered. Members train free.</p>
   </div>
 
   <div class="wrap roi__currency-row">
@@ -503,35 +498,35 @@
       <button type="button" class="chip" data-currency="GBP">GBP</button>
       <button type="button" class="chip" data-currency="EUR">EUR</button>
     </div>
-    <p class="roi__fx-note" id="roi-fx-note" data-i18n="roi_fx_note">Showing Norway CountryPack (NOK) · switch to preview indicative USD / GBP / EUR equivalents</p>
+    <p class="roi__fx-note" id="roi-fx-note" data-i18n="roi_fx_note">Norway pack (NOK) · switch for indicative equivalents</p>
   </div>
 
   <div class="wrap tiers" aria-label="License plans in NOK (Norway CountryPack)" data-i18n-aria="tiers_aria">
     <article class="tier" data-tier="start">
-      <div class="tier__top"><h3 data-i18n="t1_h">Start</h3><span data-i18n="t1_cap">Up to 300 members</span></div>
+      <div class="tier__top"><h3 data-i18n="t1_h">Start</h3><span data-i18n="t1_cap">Up to 300</span></div>
       <p class="tier__price num">4,900 <small data-i18n="tier_unit">NOK/mo (0% VAT/MVA)</small></p>
       <ul>
-        <li data-i18n="t1_l1">Free white-labeled member app (unlimited usage)</li>
-        <li data-i18n="t1_l2">Operator console, member roster &amp; equipment profile</li>
-        <li data-i18n="t1_l3">30s rotating check-in code + Strong/Hevy import</li>
+        <li data-i18n="t1_l1">Free white-label member app</li>
+        <li data-i18n="t1_l2">Console, roster &amp; equipment</li>
+        <li data-i18n="t1_l3">30s check-in + CSV import</li>
       </ul>
     </article>
     <article class="tier is-active" data-tier="vekst">
-      <div class="tier__top"><h3 data-i18n="t2_h">Growth</h3><span data-i18n="t2_cap">300–900 members</span></div>
+      <div class="tier__top"><h3 data-i18n="t2_h">Growth</h3><span data-i18n="t2_cap">300–900</span></div>
       <p class="tier__price num">5,900 <small data-i18n="tier_unit">NOK/mo (0% VAT/MVA)</small></p>
       <ul>
-        <li data-i18n="t2_l1">Everything in Start + unmanned door access (05:00–23:00)</li>
-        <li data-i18n="t2_l2">Your gym name, logo, and brand accent across the app</li>
-        <li data-i18n="t2_l3">Optional 70/30 supplement share in app &amp; reception</li>
+        <li data-i18n="t2_l1">Start + 05:00–23:00 door access</li>
+        <li data-i18n="t2_l2">Custom name, logo &amp; accent</li>
+        <li data-i18n="t2_l3">Optional 70/30 retail share</li>
       </ul>
     </article>
     <article class="tier" data-tier="kjede">
-      <div class="tier__top"><h3 data-i18n="t3_h">Multi-site</h3><span data-i18n="t3_cap">900+ members</span></div>
+      <div class="tier__top"><h3 data-i18n="t3_h">Multi-site</h3><span data-i18n="t3_cap">900+</span></div>
       <p class="tier__price num">9,900 <small data-i18n="tier_unit">NOK/mo (0% VAT/MVA)</small></p>
       <ul>
-        <li data-i18n="t3_l1">Everything in Growth across multiple locations</li>
-        <li data-i18n="t3_l2">Signed door webhooks + EHF/SAF-T exports (NO pack)</li>
-        <li data-i18n="t3_l3">Priority migration support for AvtaleGiro &amp; Vipps</li>
+        <li data-i18n="t3_l1">Growth across all sites</li>
+        <li data-i18n="t3_l2">Webhooks, EHF &amp; SAF-T (NO)</li>
+        <li data-i18n="t3_l3">Priority AvtaleGiro &amp; Vipps switch</li>
       </ul>
     </article>
   </div>
@@ -560,7 +555,7 @@
 
       <button type="button" role="switch" aria-checked="false" id="roi-mva-unrec" class="roi__mva">
         <span class="roi__mva-pill" aria-hidden="true"></span>
-        <span data-i18n="roi_mva_lbl">Model future 25% non-deductible VAT/MVA after registration (mval. § 3-8 — currently 0% VAT/MVA)</span>
+        <span data-i18n="roi_mva_lbl">Model future 25% VAT/MVA (mval. § 3-8)</span>
       </button>
 
       <!-- Always-visible Brand Previewer (no buried accordion) -->
@@ -609,7 +604,7 @@
           <dd id="roi-breakeven">47 tubs/mo or 10 retained members/yr</dd>
         </div>
       </dl>
-      <p class="roi__foot" data-i18n="roi_foot">Assumes 653 NOK/mo ARPM, 4% churn drop, optional 15% attach rate (180 NOK GP, 70/30 split). 0% VAT/MVA (mval. § 2-1). Toggle above models future 25% non-deductible VAT (mval. § 3-8). Illustrative only.</p>
+      <p class="roi__foot" data-i18n="roi_foot">653 NOK/mo ARPM, 4% churn drop, 15% attach (180 NOK GP, 70/30). 0% VAT/MVA (mval. § 2-1). Illustrative only.</p>
     </div>
   </div>
 </section>
@@ -645,9 +640,9 @@
 
     <div id="pilot" class="pilot-anchor">
     <div class="pilot" id="pilot-skjema" aria-label="Pilot setup for your gym" data-i18n-aria="pilot_aria">
-      <p class="eyebrow" data-i18n="pilot_eyebrow">Private Pilot Preview · Fixed pilot terms</p>
-      <h2 id="close-h" data-i18n="pilot_h2">Prepare a no-obligation pilot for your&nbsp;gym.</h2>
-      <p class="pilot__lead" data-i18n="pilot_lead">Private Pilot Preview — Custom domain &amp; console access provisioned on activation. Copy a brief or launch a branded demo.</p>
+      <p class="eyebrow" data-i18n="pilot_eyebrow">Private Pilot Preview</p>
+      <h2 id="close-h" data-i18n="pilot_h2">Prepare a pilot for your&nbsp;gym.</h2>
+      <p class="pilot__lead" data-i18n="pilot_lead">Custom domain &amp; console provisioned on activation. Copy a brief or preview below.</p>
       <input type="hidden" id="pilot-aff" value="">
       <div class="pilot__grid">
         <label class="pilot__field">
