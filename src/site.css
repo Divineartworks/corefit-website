@@ -100,10 +100,44 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 /* Hero: Full-Bleed Unobstructed Studio + Docked Hairline Interactive Rail */
 .hero{position:relative;min-height:calc(100svh - 4.1rem);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(3.6rem,6vw,5.2rem) 0 0;background:#0B0C0F;color:var(--ink-dark);overflow:hidden}
 .hero__media{position:absolute;inset:0;z-index:0}
-.hero__media picture,.hero__bg{width:100%;height:100%;object-fit:cover;object-position:62% 52%;filter:contrast(1.06) saturate(.92)}
+.hero__media picture,.hero__bg{width:100%;height:100%;object-fit:cover;object-position:50% 52%;filter:contrast(1.06) saturate(.92)}
 .hero__scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(96deg,rgba(11,12,15,.88) 0%,rgba(11,12,15,.38) 48%,rgba(11,12,15,.12) 100%),linear-gradient(180deg,rgba(11,12,15,.36) 0%,rgba(11,12,15,.04) 44%,rgba(11,12,15,.78) 76%,rgba(11,12,15,.98) 100%)}
-.hero__body{position:relative;z-index:2;padding-bottom:clamp(2.2rem,4vw,3.4rem)}
-.hero__copy{max-width:40rem}
+.hero__body{position:relative;z-index:2;padding-bottom:clamp(2.2rem,4vw,3.4rem);display:flex;align-items:flex-end;justify-content:space-between;gap:2.5rem}
+.hero__copy{max-width:38rem;flex:1 1 auto}
+.hero-device{display:none}
+@media (min-width: 62rem){
+  .hero-device{display:block;flex:0 0 17.2rem;padding:1.15rem 1.25rem 1.2rem;border-radius:30px;background:rgba(12,13,17,.96);border:1px solid rgba(255,255,255,.16);box-shadow:0 36px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.12);color:#F5F2EB}
+}
+.hero-device__notch{width:3.6rem;height:.3rem;border-radius:999px;background:rgba(255,255,255,.14);margin:0 auto .95rem}
+.hero-device__top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-bottom:.75rem;border-bottom:1px solid rgba(255,255,255,.08);font-size:.72rem;color:rgba(245,242,235,.68)}
+.hero-device__brand{display:inline-flex;align-items:center;gap:.45rem;min-width:0;color:#FFFFFF;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-device__brand b{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.hero-device__screen{padding-top:.95rem}
+.hero-device__screen[hidden]{display:none}
+.hero-device__kicker{margin:0;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,242,235,.54)}
+.hero-device__title{margin:.28rem 0 .7rem;font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF}
+.hero-device__metric{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:1rem}
+.hero-device__metric strong{font-size:1.25rem;letter-spacing:-0.03em;color:#FFFFFF}
+.hero-device__badge{font-size:.66rem;font-weight:600;padding:.18rem .5rem;border-radius:999px;color:#FDE68A;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.24);white-space:nowrap}
+.hero-device__badge.is-good{color:#86EFAC;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.28)}
+.hero-device__timer{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.hero-device__timer span{font-size:.7rem;color:rgba(245,242,235,.58)}
+.hero-device__timer b{font-size:2.05rem;line-height:1;letter-spacing:-0.04em;color:var(--accent)}
+.hero-device__bar{height:2px;border-radius:999px;background:rgba(255,255,255,.10);margin:.55rem 0 1rem;overflow:hidden}
+.hero-device__bar span{display:block;width:64%;height:100%;background:var(--accent)}
+.hero-device__code{padding:.9rem .75rem;margin:.55rem 0 .9rem;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);text-align:center}
+.hero-device__code strong{display:block;font-size:1.22rem;letter-spacing:.08em;color:#FFFFFF}
+.hero-device__code span{display:block;margin-top:.22rem;font-size:.66rem;color:rgba(245,242,235,.58)}
+.hero-device__kpi{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.85rem}
+.hero-device__kpi > div{padding:.55rem .65rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.hero-device__kpi span{display:block;font-size:.64rem;color:rgba(245,242,235,.54)}
+.hero-device__kpi b{display:block;margin-top:.12rem;font-size:1.05rem;color:#FFFFFF}
+.hero-device__rows{border-top:1px solid rgba(255,255,255,.08)}
+.hero-device__rows > div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.7rem;color:rgba(245,242,235,.72)}
+.hero-device__rows > div:last-child{border-bottom:0;padding-bottom:0}
+.hero-device__rows b{color:#FFFFFF;font-weight:600;white-space:nowrap}
+.hero-device__rows b.ok{color:#86EFAC}
+.hero-device__rows b.warn{color:#FCD34D}
 .hero__body h1{color:#FFFFFF;font-size:clamp(2.45rem,4.9vw,4.35rem);line-height:1.01;letter-spacing:-0.042em;text-wrap:balance}
 .hero__lead{max-width:38ch;margin:.95rem 0 0;font-size:clamp(1rem,1.2vw,1.1rem);color:rgba(255,255,255,.92)}
 .hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.15rem;margin-top:1.55rem}
@@ -115,7 +149,7 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 .btn--ghost-dark:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.55);color:#FFFFFF}
 
 /* Docked Architectural Hairline Rail */
-.hero-rail{position:relative;z-index:2;background:rgba(11,12,15,.88);backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);border-top:1px solid rgba(255,255,255,.10)}
+.hero-rail{position:relative;z-index:3;background:#0B0C0F;border-top:1px solid rgba(255,255,255,.12)}
 .hero-rail__in{min-height:5.3rem;padding:.95rem 0;display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;flex-wrap:wrap}
 .hero-pane{display:none}
 .hero-pane.is-on{display:flex;align-items:center;gap:.75rem 1rem;flex-wrap:wrap;flex:0 1 auto;min-width:0}

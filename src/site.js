@@ -53,6 +53,15 @@
     member_badge: "Neste reelle vekt i stativet",
     member_log_btn: "Logg sett 26 kg",
     member_rest_init: "Hvile 02:45 \u00b7 Offline sikret",
+    dev_kicker_member: "Aktiv \u00f8kt \u00b7 Offline",
+    dev_pr: "Rekord \u00b7 +2 kg",
+    dev_rest: "Hviletid",
+    dev_set_1: "Sett 1",
+    dev_set_2: "Sett 2",
+    dev_door_row: "D\u00f8r 05:00\u201323:00",
+    dev_open: "\u00c5pen",
+    dev_kicker_door: "Ubemannet d\u00f8r \u00b7 05:00\u201323:00",
+    dev_pass_sub: "Rullerende 30s kode",
     proof_1_dt: "Fast lisens \u00b7 gratis app",
     proof_1_dd: "Fra 4 900 kr/mnd",
     proof_2_dt: "Ubemannet drift",
@@ -767,9 +776,11 @@
   var heroTabMember = d.getElementById("hero-tab-member");
   var heroPaneDoor = d.getElementById("hero-pane-door");
   var heroPaneMember = d.getElementById("hero-pane-member");
-  if (heroTabDoor && heroTabMember && heroPaneDoor && heroPaneMember) {
-    var setHeroPane = function (mode) {
-      var isDoor = mode === "door";
+  var heroScreenDoor = d.getElementById("hero-screen-door");
+  var heroScreenMember = d.getElementById("hero-screen-member");
+  var setHeroPane = function (mode) {
+    var isDoor = mode === "door";
+    if (heroTabDoor && heroTabMember && heroPaneDoor && heroPaneMember) {
       heroTabDoor.classList.toggle("is-on", isDoor);
       heroTabDoor.setAttribute("aria-selected", isDoor ? "true" : "false");
       heroTabMember.classList.toggle("is-on", !isDoor);
@@ -778,9 +789,17 @@
       heroPaneDoor.classList.toggle("is-on", isDoor);
       heroPaneMember.hidden = isDoor;
       heroPaneMember.classList.toggle("is-on", !isDoor);
-    };
+    }
+    if (heroScreenDoor && heroScreenMember) {
+      heroScreenDoor.hidden = !isDoor;
+      heroScreenMember.hidden = isDoor;
+    }
+  };
+  if (heroTabDoor && heroTabMember) {
     heroTabDoor.addEventListener("click", function () { setHeroPane("door"); });
     heroTabMember.addEventListener("click", function () { setHeroPane("member"); });
+    // Default device preview to Member App to match the training-app headline
+    setHeroPane("member");
   }
 
   // Round 2 interactive hero simulators
@@ -788,12 +807,14 @@
   var doorFeed = d.getElementById("hero-door-feed");
   var doorPill = d.getElementById("hero-door-status");
   var checkinsEl = d.getElementById("hero-checkins-count");
+  var devCheckinsEl = d.getElementById("dev-checkins-count");
   var checkins = 186;
   if (unlockBtn && doorFeed) {
     unlockBtn.addEventListener("click", function () {
       var isNb = activeLang === "nb";
       checkins += 1;
       if (checkinsEl) checkinsEl.textContent = String(checkins);
+      if (devCheckinsEl) devCheckinsEl.textContent = String(checkins);
       var now = new Date();
       var hh = String(now.getHours()).padStart(2, "0");
       var mm = String(now.getMinutes()).padStart(2, "0");
@@ -819,6 +840,8 @@
   var logSetBtn = d.getElementById("hero-logset-btn");
   var setBadge = d.getElementById("hero-set-badge");
   var restTimerEl = d.getElementById("hero-rest-timer");
+  var devRestClock = d.getElementById("dev-rest-clock");
+  var devSetBadge = d.getElementById("dev-set-badge");
   var restHandle = null;
   if (logSetBtn) {
     logSetBtn.addEventListener("click", function () {
@@ -830,11 +853,16 @@
         setBadge.textContent = isNb ? "Ny rekord \u00b7 +2 kg fra 24 kg" : "New PR \u00b7 +2 kg from 24 kg";
         setBadge.classList.add("is-good");
       }
+      if (devSetBadge) {
+        devSetBadge.textContent = isNb ? "Logget \u2713" : "Logged \u2713";
+        devSetBadge.classList.add("is-good");
+      }
       var secs = 165;
       var renderRest = function () {
-        if (!restTimerEl) return;
         var m = String(Math.floor(secs / 60)).padStart(2, "0");
         var s = String(secs % 60).padStart(2, "0");
+        if (devRestClock) devRestClock.textContent = m + ":" + s;
+        if (!restTimerEl) return;
         restTimerEl.textContent = activeLang === "nb"
           ? "Hvile " + m + ":" + s + " \u00b7 Offline sikret"
           : "Rest " + m + ":" + s + " \u00b7 Offline ready";

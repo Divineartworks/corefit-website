@@ -58,6 +58,50 @@
         <a class="btn btn--ember" href="#produkt"><span data-i18n="hero_cta_1">Explore live tour</span> {{ARROW}}</a>
       </div>
     </div>
+
+    <aside class="hero-device" aria-hidden="true">
+      <div class="hero-device__notch"></div>
+      <div class="hero-device__top">
+        <span class="hero-device__brand"><i class="console-mock__mark"></i><b data-live-gym-short>Nordic Strength</b></span>
+        <span class="num">05:32</span>
+      </div>
+
+      <div id="hero-screen-member" class="hero-device__screen">
+        <p class="hero-device__kicker" data-i18n="dev_kicker_member">Active workout · Offline</p>
+        <p class="hero-device__title" data-i18n="member_tag">Incline dumbbell press</p>
+        <div class="hero-device__metric">
+          <strong class="num" id="dev-set-weight">26 kg × 8</strong>
+          <span class="hero-device__badge" id="dev-set-badge" data-i18n="dev_pr">PR · +2 kg</span>
+        </div>
+        <div class="hero-device__timer">
+          <span data-i18n="dev_rest">Rest timer</span>
+          <b class="num" id="dev-rest-clock">02:45</b>
+        </div>
+        <div class="hero-device__bar"><span></span></div>
+        <div class="hero-device__rows">
+          <div><span data-i18n="dev_set_1">Set 1</span><b class="num">24 kg × 8</b></div>
+          <div><span data-i18n="dev_set_2">Set 2</span><b class="num" id="dev-set-2-val">26 kg × 8</b></div>
+          <div><span data-i18n="dev_door_row">Door 05:00–23:00</span><b class="ok" data-i18n="dev_open">Open</b></div>
+        </div>
+      </div>
+
+      <div id="hero-screen-door" class="hero-device__screen" hidden>
+        <p class="hero-device__kicker" data-i18n="dev_kicker_door">Unmanned door · 05:00–23:00</p>
+        <div class="hero-device__code">
+          <strong class="num">992M-HXXW</strong>
+          <span data-i18n="dev_pass_sub">Rotating 30s pass</span>
+        </div>
+        <div class="hero-device__kpi">
+          <div><span data-i18n="kpi_checkins">Check-ins</span><b class="num" id="dev-checkins-count">186</b></div>
+          <div><span data-i18n="kpi_members">Members</span><b class="num" data-live-members>400</b></div>
+        </div>
+        <div class="hero-device__rows">
+          <div><span>05:32 · Maja S.</span><b class="ok" data-i18n="feed_ok">Granted</b></div>
+          <div><span>05:44 · Henrik B.</span><b class="ok" data-i18n="feed_ok">Granted</b></div>
+          <div><span>06:08 · <span data-i18n="feed_3_b">Expired pass</span></span><b class="warn" data-i18n="feed_warn">Denied</b></div>
+        </div>
+      </div>
+    </aside>
   </div>
 
   <div class="hero-rail" aria-label="Live preview of operator console, member app, and brand colors" data-i18n-aria="stage_aria">
@@ -87,10 +131,10 @@
 
       <div id="hero-pane-member" class="hero-pane" role="tabpanel" aria-labelledby="hero-tab-member" hidden>
         <div class="hero-rail__id">
-          <span data-live-gym-short>Nordic Strength</span>
+          <span class="console-mock__mark" aria-hidden="true"></span>
           <span class="member-mock__tag" data-i18n="member_tag">Incline dumbbell press</span>
           <strong class="num" id="hero-set-weight">26 kg × 8</strong>
-          <span class="member-mock__pr" id="hero-set-badge" data-i18n="member_badge">Next real weight on the rack</span>
+          <span class="member-mock__pr sr" id="hero-set-badge" data-i18n="member_badge">Next real weight on the rack</span>
         </div>
         <div class="hero-rail__stats">
           <small class="num" id="hero-rest-timer" data-i18n="member_rest_init">Rest 02:45 · Offline</small>
