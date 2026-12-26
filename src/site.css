@@ -394,3 +394,5 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
   html{scroll-behavior:auto}
   .btn,.dock,.top{transition:none}
 }
+.roi__currency-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-bottom:1.1rem}
+.roi__fx-note{margin:0;color:var(--ink-muted);font-size:.86rem}

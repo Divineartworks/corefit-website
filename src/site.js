@@ -186,6 +186,7 @@
     book_supp_dt: "Valgfri 70 % andel av kosttilskudd",
     book_net_dt: "Beregnet netto gevinst etter lisens",
     book_be_dt: "Nullpunkt for gratis app",
+    roi_fx_note: "Viser norsk pakke (NOK) · velg USD / GBP / EUR for veiledende omregning",
     roi_foot: "Tallgrunnlag: 653 kr/mnd norsk gjennomsnittspris (SATS Q1 2026), 4 % \u00e5rlig frafallsreduksjon, valgfri 15 % kj\u00f8psandel p\u00e5 1 boks/mnd med 180 kr dekningsbidrag (70/30-deling). 0 % MVA \u2014 BLACKFORGE AS er ikke MVA-registrert (org.nr 937 768 532) frem til lovp\u00e5lagt grense (mval. \u00a7 2-1). Fordi treningsmedlemskap er mva-unntatt (mval. \u00a7 3-8), kan du sl\u00e5 p\u00e5 bryteren over for \u00e5 simulere fremtidig kontantkostnad inkl. 25 % ikke-fradragsberettiget mva etter registrering. Illustrativt regneeksempel \u2014 ikke garantert utfall.",
     ready_eyebrow: "\u00c6rlig leveransestatus",
     ready_h2: "Det som kj\u00f8rer i dag \u2014 og det som settes opp med ditt\u00a0senter.",
@@ -254,6 +255,7 @@
     equip_aria: "Velg utstyr p\u00e5 gulvet",
     craft_aria: "Tre grunner til at medlemmene bruker appen hver \u00f8kt",
     tiers_aria: "Prisplaner i norske kroner",
+    currency_aria: "Visningsvaluta",
     presets_aria: "Hurtigvalg for medlemstall",
     pilot_aria: "Pilot-oppsett for ditt senter",
     foot_nav_aria: "Pilot-forh\u00e5ndsvisning og dokumentasjon"
@@ -336,6 +338,23 @@
   var elNetKr = d.getElementById("roi-net-kr");
   var elBreak = d.getElementById("roi-breakeven");
   var mvaToggle = d.getElementById("roi-mva-unrec");
+  var currencyBtns = d.querySelectorAll(".chip[data-currency]");
+  var fxNoteEl = d.getElementById("roi-fx-note");
+  var EN_FX_NOTE = "Showing Norway CountryPack (NOK) · switch to preview indicative USD / GBP / EUR equivalents";
+  var activeCurrency = "NOK";
+  var CURRENCIES = {
+    NOK: { code: "NOK", tiers: [4900, 5900, 9900], arpm: 653, tub: 126, pre: "" },
+    USD: { code: "USD", tiers: [450, 540, 900], arpm: 60, tub: 12, pre: "$" },
+    GBP: { code: "GBP", tiers: [355, 430, 720], arpm: 48, tub: 9, pre: "£" },
+    EUR: { code: "EUR", tiers: [420, 505, 850], arpm: 55, tub: 11, pre: "€" }
+  };
+  function moneyStr(val, cur) {
+    return cur.pre ? (cur.pre + fmtNum(val)) : fmtNum(val);
+  }
+  function unitPair(cur, isNb) {
+    if (cur.code === "NOK") return isNb ? ["kr/mnd", "kr/år", "kr"] : ["NOK/mo", "NOK/yr", "NOK"];
+    return [cur.code + "/mo", cur.code + "/yr", cur.code];
+  }
   var presets = d.querySelectorAll(".chip[data-members]");
   var tierCards = d.querySelectorAll(".tier[data-tier]");
   var liveGymEls = d.querySelectorAll("[data-live-gym]");
@@ -358,11 +377,28 @@
 
   function updateStaticPriceFormats() {
     var tierPrices = d.querySelectorAll(".tier__price");
-    var baseVals = [4900, 5900, 9900];
-    var unitLabel = activeLang === "nb" ? NB_TEXT.tier_unit : EN_TEXT.tier_unit;
+    var cur = CURRENCIES[activeCurrency] || CURRENCIES.NOK;
+    var isNb = activeLang === "nb";
+    var unitLabel = cur.code === "NOK"
+      ? (isNb ? NB_TEXT.tier_unit : EN_TEXT.tier_unit)
+      : (isNb ? cur.code + "/mnd (veiledende · 0 % MVA)" : cur.code + "/mo (indicative · 0% VAT)");
     tierPrices.forEach(function (el, idx) {
-      if (baseVals[idx] !== undefined) setAmount(el, fmtNum(baseVals[idx]), unitLabel);
+      if (cur.tiers[idx] !== undefined) setAmount(el, moneyStr(cur.tiers[idx], cur), unitLabel);
     });
+    currencyBtns.forEach(function (btn) {
+      var on = btn.getAttribute("data-currency") === cur.code;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (fxNoteEl) {
+      if (cur.code === "NOK") {
+        fxNoteEl.textContent = isNb ? NB_TEXT.roi_fx_note : (EN_TEXT.roi_fx_note || EN_FX_NOTE);
+      } else {
+        fxNoteEl.textContent = isNb
+          ? "Veiledende omregning i " + cur.code + " · norsk pakke faktureres i NOK"
+          : "Indicative " + cur.code + " equivalent · Norway CountryPack bills in NOK";
+      }
+    }
     presets.forEach(function (btn) {
       var val = Number(btn.getAttribute("data-members"));
       if (!isNaN(val)) btn.textContent = fmtNum(val);
@@ -377,51 +413,54 @@
     var tierLabel = isNb
       ? (tierKey === "start" ? "Start-lisens" : (tierKey === "vekst" ? "Vekst-lisens" : "Flere sentre-lisens"))
       : (tierKey === "start" ? "Start license" : (tierKey === "vekst" ? "Growth license" : "Multi-site license"));
-    var saasBaseNok = tierKey === "start" ? 4900 : (tierKey === "vekst" ? 5900 : 9900);
+    var cur = CURRENCIES[activeCurrency] || CURRENCIES.NOK;
+    var saasBaseNok = tierKey === "start" ? cur.tiers[0] : (tierKey === "vekst" ? cur.tiers[1] : cur.tiers[2]);
     var mvaOn = includeUnrecoverableMva();
     var saasCashMonthly = mvaOn ? Math.round(saasBaseNok * 1.25) : saasBaseNok;
     var saasCashAnnual = saasCashMonthly * 12;
-    var arpm = 653;
+    var arpm = cur.arpm;
     var retainedMembers = Math.round(members * 0.04);
     var retainedAnnual = retainedMembers * arpm * 12;
     var monthlyTubs = Math.round(members * 0.15);
-    var gymGpPerTub = 126;
+    var gymGpPerTub = cur.tub;
     var suppAnnual = monthlyTubs * gymGpPerTub * 12;
     var netAnnual = retainedAnnual + suppAnnual - saasCashAnnual;
     var tubsForFree = Math.ceil(saasCashMonthly / gymGpPerTub);
     var membersForFree = Math.ceil(saasCashAnnual / (arpm * 12));
-    var yrUnit = isNb ? "kr/\u00e5r" : "NOK/yr";
-    var moUnit = isNb ? "kr/mnd" : "NOK/mo";
+    var units = unitPair(cur, isNb);
+    var moUnit = units[0];
+    var yrUnit = units[1];
+    var shortUnit = units[2];
 
     if (slider) slider.value = String(members);
     if (out) out.textContent = fmtNum(members);
     liveMemberEls.forEach(function (el) { el.textContent = fmtNum(members); });
     if (elRetNote) {
       elRetNote.textContent = isNb
-        ? retainedMembers + " medlemmer/\u00e5r \u00b7 " + arpm + " kr/mnd snitt"
-        : retainedMembers + " members/yr \u00b7 " + arpm + " NOK/mo avg";
+        ? retainedMembers + " medlemmer/\u00e5r \u00b7 " + moneyStr(arpm, cur) + " " + moUnit + " snitt"
+        : retainedMembers + " members/yr \u00b7 " + moneyStr(arpm, cur) + " " + moUnit + " avg";
     }
-    setAmount(elRetKr, fmtNum(retainedAnnual), yrUnit);
+    setAmount(elRetKr, moneyStr(retainedAnnual, cur), yrUnit);
     if (elTubsNote) {
       elTubsNote.textContent = isNb
-        ? monthlyTubs + " bokser/mnd \u00b7 " + gymGpPerTub + " kr/boks til senteret"
-        : monthlyTubs + " tubs/mo \u00b7 " + gymGpPerTub + " NOK/tub to gym";
+        ? monthlyTubs + " bokser/mnd \u00b7 " + moneyStr(gymGpPerTub, cur) + " " + shortUnit + "/boks til senteret"
+        : monthlyTubs + " tubs/mo \u00b7 " + moneyStr(gymGpPerTub, cur) + " " + shortUnit + "/tub to gym";
     }
-    setAmount(elSuppKr, fmtNum(suppAnnual), yrUnit);
+    setAmount(elSuppKr, moneyStr(suppAnnual, cur), yrUnit);
     if (elLicNote) {
       if (isNb) {
         elLicNote.textContent = mvaOn
-          ? "Etter " + tierLabel + " " + fmtNum(saasBaseNok) + " " + moUnit + " (" + fmtNum(saasCashMonthly) + " " + moUnit + " \u00b7 " + fmtNum(saasCashAnnual) + " " + yrUnit + " inkl. 25 % simulert MVA)"
-          : "Etter " + tierLabel + " " + fmtNum(saasBaseNok) + " " + moUnit + " (0 % MVA \u00b7 " + fmtNum(saasCashAnnual) + " " + yrUnit + ")";
+          ? "Etter " + tierLabel + " " + moneyStr(saasBaseNok, cur) + " " + moUnit + " (" + moneyStr(saasCashMonthly, cur) + " " + moUnit + " \u00b7 " + moneyStr(saasCashAnnual, cur) + " " + yrUnit + " inkl. 25 % simulert MVA)"
+          : "Etter " + tierLabel + " " + moneyStr(saasBaseNok, cur) + " " + moUnit + " (0 % MVA \u00b7 " + moneyStr(saasCashAnnual, cur) + " " + yrUnit + ")";
       } else {
         elLicNote.textContent = mvaOn
-          ? "After " + tierLabel + " " + fmtNum(saasBaseNok) + " " + moUnit + " (" + fmtNum(saasCashMonthly) + " " + moUnit + " \u00b7 " + fmtNum(saasCashAnnual) + " " + yrUnit + " incl. 25% modeled VAT)"
-          : "After " + tierLabel + " " + fmtNum(saasBaseNok) + " " + moUnit + " (0% VAT/MVA \u00b7 " + fmtNum(saasCashAnnual) + " " + yrUnit + ")";
+          ? "After " + tierLabel + " " + moneyStr(saasBaseNok, cur) + " " + moUnit + " (" + moneyStr(saasCashMonthly, cur) + " " + moUnit + " \u00b7 " + moneyStr(saasCashAnnual, cur) + " " + yrUnit + " incl. 25% modeled VAT)"
+          : "After " + tierLabel + " " + moneyStr(saasBaseNok, cur) + " " + moUnit + " (0% VAT/MVA \u00b7 " + moneyStr(saasCashAnnual, cur) + " " + yrUnit + ")";
       }
     }
     if (elNetKr) {
       elNetKr.classList.toggle("is-neg", netAnnual < 0);
-      setAmount(elNetKr, (netAnnual >= 0 ? "+" : "") + fmtNum(netAnnual), yrUnit);
+      setAmount(elNetKr, (netAnnual >= 0 ? "+" : "-") + moneyStr(Math.abs(netAnnual), cur), yrUnit);
     }
     if (elBreak) {
       elBreak.textContent = isNb
@@ -442,6 +481,16 @@
       btn.addEventListener("click", function () { computeRoi(btn.getAttribute("data-members")); syncPilotSummary(); });
     });
   }
+  currencyBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.getAttribute("data-currency");
+      if (!CURRENCIES[code]) return;
+      activeCurrency = code;
+      updateStaticPriceFormats();
+      computeRoi(activeMembers);
+      syncPilotSummary();
+    });
+  });
   if (mvaToggle) {
     mvaToggle.addEventListener("click", function () {
       var next = mvaToggle.getAttribute("aria-checked") === "false";
