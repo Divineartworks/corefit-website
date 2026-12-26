@@ -155,7 +155,7 @@
     shelf_f3_dt: "Norsk MVA & sporbarhet",
     shelf_f3_dd: "15 % MVA \u00b7 batch- & utl\u00f8pssperre",
     shelf_cta: "Be om batch-COA i piloten",
-    shelf_note: "Privat pilotforh\u00e5ndsvisning \u2014 eget domene, live batch-QR og konsolltilgang klargj\u00f8res ved pilotoppstart.",
+    shelf_note: "Privat pilotforh\u00e5ndsvisning \u2014 eget domene, valgfrie kosttilskudd og konsolltilgang klargj\u00f8res ved pilotoppstart.",
     roi_eyebrow: "\u00c5pne norske priser \u00b7 ingen skjulte tillegg",
     roi_h2: "Fast lisens og \u00e6rlig regnestykke for ditt\u00a0senter.",
     roi_lead: "Ingen hemmelig tilbudsrunde. 0 % MVA \u2014 BLACKFORGE AS er ikke MVA-registrert (org.nr 937 768 532) f\u00f8r selskapet passerer lovp\u00e5lagt MVA-grense (mval. \u00a7 2-1). Bryteren under lar deg ogs\u00e5 simulere fremtidig 25 % ikke-fradragsberettiget mva (mval. \u00a7 3-8) etter registrering \u2014 medlemmene trener alltid gratis.",
