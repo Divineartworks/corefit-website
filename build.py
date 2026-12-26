@@ -12,6 +12,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import html
+import json
 import os
 import re
 import shutil
@@ -241,6 +242,47 @@ def check_dist_guards(
     return errors
 
 
+def build_json_ld(brand: str, site_url: str, *, is_pages_preview: bool) -> str:
+    """Emit structured Organization + SoftwareApplication schema without staging URL leaks."""
+    org: dict[str, object] = {
+        "@type": "Organization",
+        "name": "BLACKFORGE AS",
+        "taxID": "937768532",
+        "description": "Operator of CoreFit Gym OS (0% VAT/MVA — not VAT-registered below statutory threshold).",
+    }
+    app: dict[str, object] = {
+        "@type": "SoftwareApplication",
+        "name": f"{brand} Gym OS",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "inLanguage": ["en", "nb"],
+        "description": (
+            "English-first multi-tenant operating system for independent gyms — "
+            "combining an operator console, unmanned 05:00–23:00 door access, "
+            "and a free white-labeled member app. Norway (NO) is the first localized CountryPack."
+        ),
+        "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "NOK",
+            "lowPrice": "4900",
+            "highPrice": "9900",
+            "offerCount": 3,
+            "description": "Norway CountryPack tiers (~$450–$900/mo indicative). 0% VAT/MVA — not VAT-registered. Free for gym members.",
+        },
+        "provider": {"@type": "Organization", "name": "BLACKFORGE AS"},
+    }
+    if not is_pages_preview:
+        org["url"] = f"{site_url}/"
+        app["url"] = f"{site_url}/"
+        app["image"] = f"{site_url}/og.jpg"
+    payload = json.dumps(
+        {"@context": "https://schema.org", "@graph": [org, app]},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
 def main() -> int:
     DIST.mkdir(exist_ok=True)
     for child in DIST.iterdir():  # empty it in place: a preview server may hold the folder open
@@ -264,8 +306,9 @@ def main() -> int:
 
     contact = (f'<a class="btn" href="mailto:{html.escape(contact_email)}"><span data-i18n="contact_btn">Get in touch</span> {ARROW}</a>'
                if contact_email else "")
+    json_ld = build_json_ld(brand, site_url, is_pages_preview=is_pages_preview)
     if is_pages_preview:
-        head_meta_urls = '<meta property="og:image" content="og.jpg">'
+        head_meta_urls = f'<meta property="og:image" content="og.jpg">\n{json_ld}'
         staging_banner = (
             '<div class="staging-bar" role="note" aria-label="Pre-rebrand staging preview">'
             '<div class="wrap staging-bar__in">'
@@ -283,7 +326,8 @@ def main() -> int:
         head_meta_urls = (
             f'<meta property="og:image" content="{html.escape(site_url)}/og.jpg">\n'
             f'<meta property="og:url" content="{html.escape(site_url)}/">\n'
-            f'<link rel="canonical" href="{html.escape(site_url)}/">'
+            f'<link rel="canonical" href="{html.escape(site_url)}/">\n'
+            f'{json_ld}'
         )
         staging_banner = ""
         foot_disclosure = (
