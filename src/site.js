@@ -314,11 +314,16 @@
   var dock = d.getElementById("dock"), cta = d.getElementById("hero-cta"), end = d.getElementById("kontakt");
   if (dock && io && cta && end) {
     var seen = { cta: true, end: false };
+    var syncDock = function () {
+      dock.classList.toggle("on", scrollY > 180 && !seen.cta && !seen.end);
+    };
     var dx = new IntersectionObserver(function (es) {
       es.forEach(function (e) { seen[e.target === cta ? "cta" : "end"] = e.isIntersecting; });
-      dock.classList.toggle("on", !seen.cta && !seen.end);
+      syncDock();
     });
     dx.observe(cta); dx.observe(end);
+    addEventListener("scroll", syncDock, { passive: true });
+    syncDock();
   }
 
   // Zero-login interactive product studio tabs
