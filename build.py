@@ -432,7 +432,7 @@ def main() -> int:
         "h1{margin:0 0 12px;font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.1;letter-spacing:-.03em}"
         "p{margin:0 0 24px;color:#B4B7C0;font-size:1rem;line-height:1.55}"
         "a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;"
-        "border-radius:999px;background:#D94E1F;color:#FFFFFF;font-weight:600;font-size:.95rem;"
+        "border-radius:999px;background:#C23F14;color:#FFFFFF;font-weight:600;font-size:.95rem;"
         "text-decoration:none}"
         "a:hover{background:#C24118}"
         "a:focus-visible{outline:2px solid #F5F2EB;outline-offset:3px}"
