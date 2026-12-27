@@ -132,7 +132,9 @@ html[lang="nb"] .hero__body h1,html[lang="nb"] h1,html[lang="nb"] h2,html[lang="
 .hero__brand-chip{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,242,235,.58);white-space:nowrap}
 .hero__brand-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;min-width:0;max-width:100%}
 .hero__brand-row input{width:min(13.8rem,100%);max-width:100%;min-width:0;min-height:2.75rem;padding:.3rem .1rem;border:0;border-bottom:1px solid rgba(255,255,255,.22);border-radius:0;background:transparent;font-size:1rem;color:#FFFFFF;transition:border-color .15s}
-.hero__brand-row input:focus{outline:none;border-bottom-color:var(--accent)}
+.hero__brand-row input:focus{border-bottom-color:var(--accent)}
+.hero__brand-row input:focus:not(:focus-visible){outline:none}
+.hero__brand-row input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-bottom-color:var(--accent)}
 .hero__brand-row input::placeholder{color:rgba(245,242,235,.46)}
 .hero__swatches{display:flex;align-items:center;gap:0;flex-wrap:wrap;max-width:100%}
 
