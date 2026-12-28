@@ -8,16 +8,29 @@
 
   var NB_META = {
     title: "CoreFit \u2013 norsk senterkonsoll og medlemsapp for uavhengige treningssentre",
-    desc: "CoreFit er programvare for uavhengige treningssentre: senterkonsoll, ubemannet d\u00f8rtilgang 05:00\u201323:00 og gratis medlemsapp. Fra 4 900 kr/mnd. Overf\u00f8ring av betalinger gjennomg\u00e5s i en pilot.",
+    desc: "CoreFit er programvare for uavhengige treningssentre: senterkonsoll, ubemannet d\u00f8rtilgang 05:00\u201323:00 og gratis medlemsapp. Fra 4 900 kr/mnd, d\u00f8rtilgang fra 5 900 kr/mnd. Overf\u00f8ring av betalinger gjennomg\u00e5s i en pilot.",
     ogLocale: "nb_NO",
     ogTitle: "CoreFit \u2013 appen medlemmene faktisk trener i",
-    ogDesc: "Norsk senterkonsoll, ubemannet d\u00f8rtilgang 05:00\u201323:00 og gratis medlemsapp for uavhengige treningssentre. Fra 4 900 kr/mnd."
+    ogDesc: "Norsk senterkonsoll, ubemannet d\u00f8rtilgang 05:00\u201323:00 og gratis medlemsapp for uavhengige treningssentre. Fra 4 900 kr/mnd, d\u00f8rtilgang fra 5 900 kr/mnd."
   };
 
   var NB_TEXT = {
     tag_assume: "Antakelse",
     qr_note: "Kun illustrasjon. Koden kan ikke skannes.",
     deck_note: "Illustrasjon med eksempeldata",
+    year_l1: "\u00d8kter og total vekt",
+    year_l2: "Lengste rekke uker",
+    year_l3: "Personlige rekorder",
+    year_k: "\u00c5rsoppsummering",
+    year_h: "Medlemmets \u00e5r p\u00e5 \u00e9n skjerm.",
+    year_p: "\u00d8kter, l\u00f8ftet vekt, lengste rekke uker og rekorder, med senterets navn.",
+    shot_checkin: "Innsjekkingskode, demomedlem. Med d\u00f8rtilgang sl\u00e5tt p\u00e5 viser appen ogs\u00e5 en \u00e5pneknapp.",
+    shot_workout: "Aktiv \u00f8kt: hviletimer og ny rekord. Demomedlem.",
+    shot_progress: "Fremgangsgrafer. Demomedlem.",
+    shot_import: "Import av treningshistorikk.",
+    shot_year: "\u00c5rsoppsummering. Demomedlem.",
+    proof_2_dd: "Fra 5 900 kr/mnd \u00b7 Unloc, Salto, Shelly",
+    shot_receipt: "\u00d8ktkvittering med nye rekorder. Demomedlem.",
     skip_link: "Hopp til innholdet",
     staging_strong: "Forh\u00e5ndsvisning f\u00f8r navnebytte",
     staging_rest: "CoreFit (arbeidstittel)",
@@ -67,78 +80,50 @@
     dev_open: "\u00c5pen",
     dev_kicker_door: "Ubemannet dør · eksempeldata",
     dev_pass_sub: "Rullerende 30s kode",
-    proof_1_dt: "Fast lisens \u00b7 gratis app",
+    proof_1_dt: "Pris",
     proof_1_dd: "Fra 4 900 kr/mnd",
-    proof_2_dt: "Ubemannet drift",
-    proof_3_dt: "Bytte av system",
-    proof_3_dd: "Betalinger sjekkes i piloten",
-    proof_4_dt: "Norsk p\u00e5 gulvet",
-    proof_4_dd: "254 \u00f8velser \u00b7 import fra Strong & Hevy",
-    studio_eyebrow: "Interaktiv illustrasjon · eksempeldata · ingen innlogging",
-    studio_h2: "Se hvordan konsollen og appen virker før dere booker en\u00a0samtale.",
+    proof_2_dt: "D\u00f8rtilgang 05:00\u201323:00",
+    proof_3_dt: "Spr\u00e5k",
+    proof_3_dd: "Medlemsappen mest p\u00e5 norsk; konsollen ogs\u00e5 p\u00e5 engelsk",
+    proof_4_dt: "Plattform",
+    proof_4_dd: "Nettapp; ikke i app-butikkene enn\u00e5",
+    studio_eyebrow: "Ekte skjermbilder \u00b7 demomedlem \u00b7 ingen innlogging",
+    studio_h2: "Se medlemsappen f\u00f8r dere booker en\u00a0samtale.",
     studio_lead: "Bytt mellom skjermene under slik b\u00e5de senteret og medlemmene bruker dem hver dag.",
-    tab_1_b: "01 \u00b7 Innsjekk & d\u00f8r 05\u201323",
-    tab_1_s: "30 sek engangskode mot Unloc, Salto KS & Shelly",
-    tab_2_b: "02 \u00b7 Aktiv styrke\u00f8kt",
-    tab_2_s: "Skivekalkulator, hviletimer, rekorder",
-    tab_3_b: "03 \u00b7 \u00d8ktkvittering & 26 kg",
-    tab_3_s: "Neste reelle vekt som finnes i stativet",
-    tab_4_b: "04 \u00b7 Historikk-import",
-    tab_4_s: "Fra Strong, Hevy og FitNotes",
-    tab_5_b: "05 \u00b7 Utstyrsprofil i konsollen",
-    tab_5_s: "Medlemmene ser kun \u00f8velser for deres utstyr",
-    tour_door_open: "\u00c5pne ytterd\u00f8r n\u00e5",
-    tour_otp_rotate: "Ny kode",
-    tour_door_msg: "Demo · sender et signert åpnesignal til låsesystemet",
-    cap_1_k: "Ubemannet kl. 05:30",
-    cap_1_h: "Rask innsjekk uten krangel med l\u00e5sen.",
+    tab_1_b: "Innsjekk",
+    tab_1_s: "30 sek kode",
+    tab_2_b: "\u00d8kt",
+    tab_2_s: "Hviletimer og rekorder",
+    tab_3_b: "Fremgang",
+    tab_3_s: "Volum og maksl\u00f8ft",
+    tab_4_b: "Import",
+    tab_4_s: "Strong, Hevy, FitNotes",
+    tab_5_b: "\u00c5ret",
+    tab_5_s: "\u00c5rsoppsummering",
+    cap_1_k: "Innsjekk",
+    cap_1_h: "En kode som byttes hvert 30. sekund.",
     cap_1_p: "Innsjekkingskoden byttes hvert 30. sekund, så et skjermbilde slutter å virke innen ett minutt. Medlemmer uten aktivt medlemskap avvises, med 3 dagers frist ved forsinket betaling.",
-    cap_1_l1: "Dine egne åpningstider",
+    cap_1_l1: "D\u00f8rtilgang: fra planen til 5 900 kr/mnd",
     cap_1_l2: "Ingen ny åpning innen 15 sekunder",
     cap_1_l3: "Dørhendelser logges i konsollen",
-    tour_wo_pill: "Markl\u00f8ft \u00b7 Sett 3/4",
-    tour_wo_sub: "Foresl\u00e5tt arbeidsvekt (20 kg olympisk stang)",
-    tour_log_btn: "Logg sett \u00b7 start hvile",
-    tour_log_msg: "Virker uten dekning · lagres på telefonen",
     cap_2_k: "P\u00e5 gulvet med kritt",
     cap_2_h: "Neste vekt st\u00e5r der allerede.",
     cap_2_p: "Hvert sett \u00e5pner med et konkret forslag beregnet fra forrige \u00f8kt, med skivefordeling per side. Ett trykk logger settet, hviletimeren starter av seg selv, og ny rekord markeres tydelig i gull.",
     cap_2_l1: "Store trykkflater laget for \u00e9n h\u00e5nd mellom sett",
     cap_2_l2: "Lagres uten nett, synkroniseres senere",
     cap_2_l3: "254 norske \u00f8velser med muskel- og bevegelsestegning",
-    tour_rec_pill: "\u00d8kt fullf\u00f8rt",
-    tour_rec_sub: "Neste reelle manual i stativet",
-    tour_rack_summary: "Totalvolum +6 % \u00b7 1 ny gull-PR lagret i profilen",
-    cap_3_k: "Etter siste sett",
-    cap_3_h: "Kvitteringen som vet hva som ligger i stativet.",
-    cap_3_p: "Rekorder, endring i totalt løftet vekt og neste manual som faktisk finnes i stativet: 26 kg, aldri 26,5 kg.",
-    cap_3_l1: "Beregnet maksløft og fremgang",
-    cap_3_l2: "\u00c5rsoppsummering i senterets egen profilfarge",
-    cap_3_l3: "Fremgang medlemmene kan se",
-    tour_imp_pill: "Historikkfil",
-    tour_imp_dedup: "Duplikater hoppes over · kan angres",
-    tour_imp_status: "Gratis for medlemmer, som også kan ta med seg egne data",
+    cap_3_k: "Over tid",
+    cap_3_h: "Fremgang medlemmene kan se.",
+    cap_3_p: "Treningsvolum per uke og beregnet maksl\u00f8ft per \u00f8velse.",
+    cap_3_l1: "Volum per uke",
+    cap_3_l2: "Beregnet maksl\u00f8ft",
+    cap_3_l3: "Personlige rekorder",
     cap_4_k: "Null friksjon ved bytte",
     cap_4_h: "Medlemmene kan ta med seg treningsloggen.",
     cap_4_p: "Importer fra Strong, Hevy eller FitNotes: forhåndsvis først, angre med ett klikk. I vår test ble 258 av 323 øvelsesnavn gjenkjent automatisk.",
     cap_4_l1: "Forhåndsvisning før lagring",
     cap_4_l2: "Gratis for alle medlemmer \u2014 ingen betalingsmur i appen",
     cap_4_l3: "Medlemmene kan eksportere egne data",
-    equip_eyebrow: "Utstyrsprofil \u00b7",
-    equip_unit: "aktive \u00f8velser i appen",
-    equip_hint: "Trykk for \u00e5 sl\u00e5 utstyr av eller p\u00e5 \u2014 medlemsappen filtrerer seg umiddelbart:",
-    eq_1: "Manualstativ 2\u201350 kg (2 kg steg)",
-    eq_2: "Kneb\u00f8ystativ & olympisk stang",
-    eq_3: "Kabelt\u00e5rn & nedtrekk",
-    eq_4: "Beinpress & plate-loaded",
-    eq_5: "Kardio \u00b7 m\u00f8lle & SkiErg",
-    equip_sync_lbl: "Listen i medlemsappen",
-    cap_5_k: "Senterkonsoll \u00b7 Utstyr & profil",
-    cap_5_h: "Tilpasset akkurat det som st\u00e5r i ditt lokale.",
-    cap_5_p: "Legg inn utstyret én gang. Medlemmene ser øvelsene utstyret deres tillater.",
-    cap_5_l1: "Eget senternavn, logo og profilfarge i hele appen",
-    cap_5_l2: "Se hvem som ikke har vært innom på 14 dager",
-    cap_5_l3: "Faktura- og regnskapsfiler for Norge",
     ops_eyebrow: "Bygget for ubemannede sentre",
     ops_h2: "Ubemannet kl.\u00a005:30: vi tester på din dør i\u00a0piloten.",
     ops_lead: "I piloten sjekker vi overføringen av betalinger og døra deres før dere skrur av gammelt system.",
@@ -150,11 +135,9 @@
     rule_3_p: "Medlemmene m\u00f8ter ditt senternavn, din profilfarge og kun \u00f8velser som kan gj\u00f8res p\u00e5 utstyret dere faktisk eier \u2014 enten dere har bemanning p\u00e5 kvelden eller driver helubemannet i distriktet.",
     rule_4_h: "Dataene er deres",
     rule_4_p: "Senterkonsollen finnes på norsk og engelsk. Medlemsappen er i hovedsak på norsk i dag. Data kan eksporteres.",
-    rack_eyebrow: "Detaljene som gj\u00f8r at medlemmene blir",
+    rack_eyebrow: "Bygget rundt stativet ditt",
     rack_sr_instead: "I stedet for ",
     rack_lead: "En blind 2,5 kg-regel gjør 24 kg om til 26,5 kg, en manual som ikke finnes. CoreFit kjenner stativet: 24 blir 26.",
-    rack_quote: "\u00abNeste gang: 26 kg \u00d7 6\u20138\u00bb",
-    rack_quote_sub: "rett fra kvitteringen i appen",
     craft_1_h: "Dagens \u00f8kt p\u00e5 ett trykk",
     craft_1_p: "Programmet vet hvilken uke det er, viser \u00f8velser og estimert tid, og har 254 \u00f8velser med bevegelses- og muskeltegning.",
     craft_2_h: "Skiver, hviletimer & gull-PR",
@@ -203,7 +186,7 @@
     book_net_dt: "Beregnet gevinst etter lisens, uten kosttilskudd",
     book_be_dt: "Det som dekker lisensen",
     roi_fx_note: "Norske priser (NOK) · andre valutaer er omtrentlig omregning",
-    roi_foot: "Dette er antakelser, ikke resultater. Gjennomsnittlig medlemspris 653 kr/mnd: SATS Norge, rapport for 1. kvartal 2026 (en stor kjede; din pris kan være en annen). Du beholder 4 flere av 100 medlemmer i året: vår antakelse, ikke målt. Kosttilskudd: 15 av 100 medlemmer kjøper én boks i måneden, 180 kr i dekningsbidrag, 70 % til senteret: antakelse. 0 % MVA — BLACKFORGE AS er ikke MVA-registrert under lovens grense (mval. § 2-1). Treningsmedlemskap er unntatt MVA (mval. § 3-8), så bryteren viser kostnaden din hvis 25 % MVA kommer senere. Kun et regneeksempel — ikke en garanti.",
+    roi_foot: "Dette er antakelser, ikke resultater. Gjennomsnittlig medlemspris 653 kr/mnd: SATS Norge, rapport for 1. kvartal 2026 (en stor kjede; din pris kan være en annen). Du beholder 4 flere av 100 medlemmer i året: vår antakelse, ikke målt. Kosttilskudd: 15 av 100 medlemmer kjøper én boks i måneden, 180 kr i dekningsbidrag, 70 % til senteret: antakelse. 0 % MVA — BLACKFORGE AS er ikke MVA-registrert. Treningsmedlemskap er unntatt MVA, så bryteren viser kostnaden din hvis 25 % MVA kommer senere. Kun et regneeksempel — ikke en garanti.",
     ready_eyebrow: "\u00c6rlig leveransestatus",
     ready_h2: "Det som kj\u00f8rer i dag \u2014 og det som settes opp med ditt\u00a0senter.",
     ready_live_h: "Bygget og klargjort for pilotsentre",
@@ -226,7 +209,7 @@
     pilot_demo_btn: "\u00c5pne skreddersydd demo",
     foot_disclosure: "Forh\u00e5ndsvisning f\u00f8r navnebytte \u00b7 CoreFit Gym OS (arbeidstittel; BLACKFORGE AS driver ikke corefit.no) \u00b7 0 % MVA \u2014 BLACKFORGE AS er ikke MVA-registrert (org.nr 937 768 532). Privat pilotforh\u00e5ndsvisning \u2014 eget domene og konsolltilgang klargj\u00f8res ved pilotoppstart.",
     foot_disclosure_prod: "Drevet av BLACKFORGE AS (org.nr 937 768 532 \u00b7 0 % MVA \u2014 ikke MVA-registrert inntil lovp\u00e5lagt grense).",
-    foot_note: "Laget av BLACKFORGE AS for uavhengige treningssentre. Produktvisningene på siden er interaktive illustrasjoner med eksempeldata, ikke skjermbilder; bildene av treningssentre er laget med KI. Ingen informasjonskapsler, ingen sporing.",
+    foot_note: "Laget av BLACKFORGE AS for uavhengige treningssentre. Appskjermene er ekte bilder med et demomedlem; konsollvisningen og andre simuleringer er illustrasjoner; bildene av treningssentre er laget med KI. Ingen informasjonskapsler, ingen sporing.",
     foot_tour: "Interaktiv produkttur",
     foot_pilot: "Pilot-tilgang (konsoll & app)",
     foot_app: "Medlemsapp (logg inn)",
@@ -260,15 +243,6 @@
     feed_aria: "Siste hendelser fra d\u00f8rsystemet",
     proof_aria: "N\u00f8kkelfakta for norske sentre",
     tabs_aria: "Velg skjermbilde",
-    sim_checkin_aria: "Interaktiv forh\u00e5ndsvisning av 30 sekunders d\u00f8rinnsjekk",
-    sim_workout_aria: "Interaktiv skivekalkulator og settlogging",
-    sim_receipt_aria: "Interaktiv kvittering og stativtrinn-kalkulator",
-    sim_import_aria: "Interaktiv forh\u00e5ndsvisning av treningsimport",
-    sim_equip_aria: "Interaktiv utstyrsprofil for senterkonsollen",
-    bar_aria: "Velg vekt p\u00e5 stangen",
-    rack_aria: "Velg forrige manualvekt",
-    imp_aria: "Velg kildeapp for import",
-    equip_aria: "Velg utstyr p\u00e5 gulvet",
     craft_aria: "Tre grunner til at medlemmene bruker appen hver \u00f8kt",
     tiers_aria: "Prisplaner i norske kroner",
     currency_aria: "Visningsvaluta",
@@ -537,12 +511,8 @@
 
   var curatedSwatches = [
     { hex: "#FF6B35", r: 255, g: 107, b: 53 },
-    { hex: "#E3562D", r: 227, g: 86, b: 45 },
     { hex: "#D4AF37", r: 212, g: 175, b: 55 },
-    { hex: "#F59E0B", r: 245, g: 158, b: 11 },
-    { hex: "#22C55E", r: 34, g: 197, b: 94 },
     { hex: "#10B981", r: 16, g: 185, b: 129 },
-    { hex: "#38BDF8", r: 56, g: 189, b: 248 },
     { hex: "#0EA5E9", r: 14, g: 165, b: 233 },
     { hex: "#6366F1", r: 99, g: 102, b: 241 },
     { hex: "#E37B92", r: 227, g: 123, b: 146 }
@@ -732,14 +702,14 @@
         "CoreFit pilotforesp\u00f8rsel",
         "Senter: " + gymName + (orgVal ? " (" + orgVal + ")" : ""),
         "Medlemmer: " + m,
-        "Mva-grunnlag: " + (includeUnrecoverableMva() ? "Fremtidig 25 % ikke-fradragsberettiget mva simulert (mval. \u00a7 3-8)" : "0 % MVA \u2014 BLACKFORGE AS er ikke MVA-registrert (mval. \u00a7 2-1)"),
+        "Mva-grunnlag: " + (includeUnrecoverableMva() ? "Fremtidig 25 % ikke-fradragsberettiget mva simulert" : "0 % MVA \u2014 BLACKFORGE AS er ikke MVA-registrert"),
         "Beregnet gevinst uten kosttilskudd (antakelser): " + (elNetKr ? elNetKr.textContent.trim() : "se regnestykke"),
         "Skreddersydd forh\u00e5ndsvisning: " + demoUrl
       ] : [
         "CoreFit pilot request",
         "Gym: " + gymName + (orgVal ? " (" + orgVal + ")" : ""),
         "Members: " + m,
-        "VAT/MVA basis: " + (includeUnrecoverableMva() ? "Future 25% non-deductible VAT modeled (mval. \u00a7 3-8)" : "0% VAT/MVA \u2014 BLACKFORGE AS is not VAT-registered (mval. \u00a7 2-1)"),
+        "VAT/MVA basis: " + (includeUnrecoverableMva() ? "Future 25% non-deductible VAT modeled" : "0% VAT/MVA \u2014 BLACKFORGE AS is not VAT-registered"),
         "Estimated gain without supplements (assumptions): " + (elNetKr ? elNetKr.textContent.trim() : "see ROI calculator"),
         "Branded preview: " + demoUrl
       ];
@@ -897,198 +867,6 @@
     });
   }
 
-  var equipPills = d.querySelectorAll(".equip-pill[data-equip-ex]");
-  var equipCountEl = d.getElementById("equip-ex-count");
-  var equipRackEl = d.getElementById("equip-rack-note");
-  var equipSyncEl = d.getElementById("equip-sync-state");
-  var equipChanged = false;
-  function recalcEquip() {
-    if (!equipCountEl) return;
-    var total = 0;
-    var hasRack = false;
-    equipPills.forEach(function (btn) {
-      if (btn.classList.contains("is-on")) {
-        total += Number(btn.getAttribute("data-equip-ex") || 0);
-        if (btn.getAttribute("data-equip-rack") === "1") hasRack = true;
-      }
-    });
-    equipCountEl.textContent = String(total);
-    if (equipRackEl) {
-      equipRackEl.textContent = activeLang === "nb"
-        ? (hasRack ? "Stativtrinn: 24 \u2192 26 kg" : "Kun stang / kroppsvekt")
-        : (hasRack ? "Rack step: 24 \u2192 26 kg" : "Barbell / bodyweight only");
-    }
-    if (equipSyncEl) {
-      if (equipChanged) {
-        equipSyncEl.textContent = activeLang === "nb"
-          ? "Oppdatert \u00b7 " + total + " \u00f8velser"
-          : "Updated \u00b7 " + total + " lifts";
-      } else {
-        equipSyncEl.textContent = "Preview";
-      }
-    }
-  }
-  if (equipPills.length && equipCountEl) {
-    equipPills.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var next = !btn.classList.contains("is-on");
-        btn.classList.toggle("is-on", next);
-        btn.setAttribute("aria-pressed", next ? "true" : "false");
-        equipChanged = true;
-        recalcEquip();
-      });
-    });
-  }
-
-  // Round 3 interactive Band 2 mini-screens
-  var otpEl = d.getElementById("tour-otp-code");
-  var otpTtlEl = d.getElementById("tour-otp-ttl");
-  var tourOpenBtn = d.getElementById("tour-door-open");
-  var tourRotBtn = d.getElementById("tour-otp-rotate");
-  var tourDoorMsg = d.getElementById("tour-door-msg");
-  var otpPool = ["992M-HXXW", "418K-NTRV", "735P-QFJM", "209B-WLCX"];
-  var otpIdx = 0;
-  var otpSec = 28;
-  function renderOtpTtl() {
-    if (!otpTtlEl) return;
-    otpTtlEl.textContent = activeLang === "nb"
-      ? "Ny kode om " + otpSec + " sek \u00b7 Ingen ny \u00e5pning innen 15 sek"
-      : "New code in " + otpSec + "s \u00b7 No repeat for 15s";
-  }
-  function rotateOtp() {
-    otpIdx = (otpIdx + 1) % otpPool.length;
-    otpSec = 30;
-    if (otpEl) otpEl.textContent = otpPool[otpIdx];
-    renderOtpTtl();
-  }
-  if (otpEl && otpTtlEl) {
-    setInterval(function () {
-      otpSec -= 1;
-      if (otpSec <= 0) { rotateOtp(); return; }
-      renderOtpTtl();
-    }, 1000);
-  }
-  if (tourRotBtn) tourRotBtn.addEventListener("click", rotateOtp);
-  if (tourOpenBtn) {
-    tourOpenBtn.addEventListener("click", function () {
-      var isNb = activeLang === "nb";
-      tourOpenBtn.classList.add("is-done");
-      tourOpenBtn.textContent = isNb ? "D\u00f8r \u00e5pnet (Salto KS) \u2713" : "Door unlocked (Salto KS) \u2713";
-      if (tourDoorMsg) {
-        tourDoorMsg.textContent = isNb
-          ? "Demo: ingen ekte d\u00f8r \u00e5pnet for " + (activeGym || defaultGymShort()) + "."
-          : "Demo only, no real door opened for " + (activeGym || defaultGymShort()) + ".";
-      }
-      setTimeout(function () {
-        tourOpenBtn.classList.remove("is-done");
-        tourOpenBtn.textContent = activeLang === "nb" ? NB_TEXT.tour_door_open : EN_TEXT.tour_door_open;
-      }, 2200);
-    });
-  }
-
-  var barBtns = d.querySelectorAll(".mini-chip[data-bar-kg]");
-  var barTotal = d.getElementById("tour-bar-total");
-  var barPlates = d.getElementById("tour-bar-plates");
-  var tourLogBtn = d.getElementById("tour-log-btn");
-  var tourLogMsg = d.getElementById("tour-log-msg");
-  var activeBarKg = "100";
-  var plateMap = { "60": "20 kg", "80": "20 kg + 10 kg", "100": "20 kg + 20 kg", "120": "25 kg + 25 kg" };
-  function renderBar() {
-    if (barTotal) barTotal.textContent = activeBarKg + " kg \u00d7 5";
-    if (barPlates) {
-      barPlates.textContent = (activeLang === "nb" ? "Per side: " : "Per side: ") + (plateMap[activeBarKg] || "20 kg");
-    }
-  }
-  barBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeBarKg = btn.getAttribute("data-bar-kg") || "100";
-      barBtns.forEach(function (b) { b.classList.toggle("is-on", b === btn); });
-      renderBar();
-    });
-  });
-  if (tourLogBtn) {
-    tourLogBtn.addEventListener("click", function () {
-      var isNb = activeLang === "nb";
-      tourLogBtn.classList.add("is-done");
-      tourLogBtn.textContent = isNb ? "Sett logget \u00b7 Ny gull-PR \u2713" : "Set logged \u00b7 New gold PR \u2713";
-      if (tourLogMsg) {
-        tourLogMsg.textContent = isNb
-          ? "Hviletimer 02:30 startet \u00b7 Lagret lokalt (offline-sikret)."
-          : "Rest timer 02:30 started \u00b7 Saved locally (offline safe).";
-      }
-      setTimeout(function () {
-        tourLogBtn.classList.remove("is-done");
-        tourLogBtn.textContent = activeLang === "nb" ? NB_TEXT.tour_log_btn : EN_TEXT.tour_log_btn;
-      }, 2200);
-    });
-  }
-
-  var rackBtns = d.querySelectorAll(".mini-chip[data-rack-cur]");
-  var rackBad = d.getElementById("tour-rack-bad");
-  var rackGood = d.getElementById("tour-rack-good");
-  var rackNote = d.getElementById("tour-rack-note");
-  var activeRackCur = "24";
-  var rackMap = {
-    en: {
-      "20": ["22.5 kg", "22 kg", "20 \u2192 22 kg (2 kg steps on the rack)"],
-      "22.5": ["25.0 kg", "25 kg", "22.5 \u2192 25 kg (2.5 kg steps on the rack)"],
-      "24": ["26.5 kg", "26 kg", "Learned from your gym's 2 kg dumbbell rack"],
-      "28": ["30.5 kg", "30 kg", "28 \u2192 30 kg (avoids imaginary 30.5 kg)"]
-    },
-    nb: {
-      "20": ["22,5 kg", "22 kg", "20 \u2192 22 kg (2 kg steg i manualstativet)"],
-      "22.5": ["25,0 kg", "25 kg", "22,5 \u2192 25 kg (2,5 kg steg i stativet)"],
-      "24": ["26,5 kg", "26 kg", "L\u00e6rt fra senterets 2 kg manualstativ"],
-      "28": ["30,5 kg", "30 kg", "28 \u2192 30 kg (unng\u00e5r fiktive 30,5 kg)"]
-    }
-  };
-  function renderRack() {
-    var entry = rackMap[activeLang][activeRackCur];
-    if (entry) {
-      if (rackBad) rackBad.textContent = entry[0];
-      if (rackGood) rackGood.textContent = entry[1];
-      if (rackNote) rackNote.textContent = entry[2];
-    }
-  }
-  rackBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeRackCur = btn.getAttribute("data-rack-cur") || "24";
-      rackBtns.forEach(function (b) { b.classList.toggle("is-on", b === btn); });
-      renderRack();
-    });
-  });
-
-  var impBtns = d.querySelectorAll(".mini-chip[data-imp-src]");
-  var impSub = d.getElementById("tour-imp-sub");
-  var impMatch = d.getElementById("tour-imp-match");
-  var activeImpSrc = "strong";
-  var impMap = {
-    en: {
-      "strong": ["Strong export \u00b7 our test", "258 / 323 lift names"],
-      "hevy": ["Hevy export", "Preview first"],
-      "fitnotes": ["FitNotes export", "Preview first"]
-    },
-    nb: {
-      "strong": ["Strong-eksport \u00b7 v\u00e5r test", "258 / 323 \u00f8velsesnavn"],
-      "hevy": ["Hevy-eksport", "Forh\u00e5ndsvis f\u00f8rst"],
-      "fitnotes": ["FitNotes-eksport", "Forh\u00e5ndsvis f\u00f8rst"]
-    }
-  };
-  function renderImp() {
-    var entry = impMap[activeLang][activeImpSrc];
-    if (entry) {
-      if (impSub) impSub.textContent = entry[0];
-      if (impMatch) impMatch.textContent = entry[1];
-    }
-  }
-  impBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeImpSrc = btn.getAttribute("data-imp-src") || "strong";
-      impBtns.forEach(function (b) { b.classList.toggle("is-on", b === btn); });
-      renderImp();
-    });
-  });
-
   function applyLang(lang, updateUrl) {
     activeLang = lang === "nb" ? "nb" : "en";
     var isNb = activeLang === "nb";
@@ -1135,11 +913,6 @@
 
     updateStaticPriceFormats();
     applyPreview(activeGym, activeColor, activeMembers);
-    recalcEquip();
-    renderOtpTtl();
-    renderBar();
-    renderRack();
-    renderImp();
     syncPilotSummary();
 
     if (updateUrl && history && history.replaceState) {
@@ -1186,11 +959,6 @@
   } else {
     updateStaticPriceFormats();
     applyPreview(activeGym, activeColor, activeMembers);
-    recalcEquip();
-    renderOtpTtl();
-    renderBar();
-    renderRack();
-    renderImp();
     syncPilotSummary();
   }
 })();

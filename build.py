@@ -266,7 +266,7 @@ def build_json_ld(brand: str, site_url: str, *, is_pages_preview: bool) -> str:
         "inLanguage": ["en", "nb"],
         "description": (
             "Software for independent gyms: a gym console, unmanned 05:00–23:00 door access "
-            "and a free member app in the gym's name and colours. Prices are for Norway."
+            "and a free member app in the gym's name and colours. Prices are for Norway; door access from NOK 5,900 a month."
         ),
         "offers": {
             "@type": "AggregateOffer",
@@ -346,8 +346,7 @@ def main() -> int:
         )
         foot_nav_links = (
             '<a href="#produkt" data-i18n="foot_tour">Interactive product tour</a>\n'
-            '      <a href="#pilot" data-i18n="foot_pilot">Pilot access (console &amp; app)</a>\n'
-            '      <a href="llms.txt">llms.txt</a>'
+            '      <a href="#pilot" data-i18n="foot_pilot">Pilot access (console &amp; app)</a>'
         )
     else:
         top_login_link = f'<a class="top__login" href="{html.escape(console_url)}" data-i18n="top_login">Log in</a>'
@@ -390,7 +389,6 @@ def main() -> int:
         'id="pilot-skjema"',
         'id="pilot-aff"',
         'id="roi-mva-unrec"',
-        "mval.",
         'data-accent="#E3562D"',
         'data-accent="#6366F1"',
         "min-height:2.75rem",
@@ -398,13 +396,12 @@ def main() -> int:
         'step="1"',
         "scroll-margin-top",
         "nordic-hero",
+        "shot-05-checkin",
+        "shot-02-active-workout",
+        "shot-03-receipt",
         "unmanned-door",
-        "reception-shelf",
         'id="hero-unlock-btn"',
         'id="hero-logset-btn"',
-        "data-equip-sim",
-        'data-tour-sim="checkin"',
-        'data-tour-sim="workout"',
         'href="#pilot"',
         'id="pilot"',
         "Private Pilot Preview",
@@ -449,7 +446,7 @@ def main() -> int:
         "</head>\n<body>\n<main>\n"
         f'<p class="eyebrow">{html.escape(brand)} · 404</p>\n'
         "<h1>This page isn&rsquo;t here.</h1>\n"
-        "<p>The link may be outdated or mistyped. Head back to the overview to see the door console, member app, and calculator.</p>\n"
+        "<p>The link may be outdated or mistyped. Head back to the overview to see the gym console, member app and calculator.</p>\n"
         f'<a href="/">Back to {html.escape(brand)} &rarr;</a>\n'
         '<p class="meta">BLACKFORGE AS · org. no. 937 768 532</p>\n'
         "</main>\n</body>\n</html>\n"
@@ -485,18 +482,18 @@ def main() -> int:
         )
     llms_txt = (
         f"# {brand} — software and unmanned door access for independent gyms\n\n"
-        f"> A gym console, door access and a free member app for independent gyms. Prices are for Norway. Operated by BLACKFORGE AS (org.nr 937 768 532; VAT/MVA not registered, below the legal threshold).\n"
+        f"> A gym console, door access and a free member app for independent gyms. Prices are for Norway. Operated by BLACKFORGE AS (org.nr 937 768 532; VAT/MVA not registered).\n"
         f"> The gym pays 4 900–9 900 NOK/mo; members train free in an app with the gym's name and colours.\n\n"
         f"## What it does\n"
-        f"- Unmanned door access (05:00–23:00): signed open signal to Unloc, Salto KS or Shelly locks, with single-use 30-second grants. Tested on the gym's own lock during the pilot.\n"
+        f"- Unmanned door access (05:00–23:00, from the 5 900 NOK/mo plan): signed open signal to Unloc, Salto KS or Shelly locks, with single-use 30-second grants. Tested on the gym's own lock during the pilot.\n"
         f"- Member training app: 254 lifts, 253 illustrations, weights that match the gym's dumbbell rack, offline logging, and history import from Strong, Hevy or FitNotes with preview and undo.\n"
-        f"- Member app language: mainly Norwegian today. Gym console: English and Norwegian.\n"
+        f"- Web app today, not yet in the app stores. Member app language: mainly Norwegian. Gym console: English and Norwegian.\n"
         f"- Payments: Vipps in the Norway version. A handover of existing AvtaleGiro and Vipps agreements is reviewed in the pilot; a switch without any gap is not promised.\n"
         f"- Optional, switched off by default: front-desk supplement sales with a 70/30 gross-profit split (gym/CoreFit).\n\n"
         f"{surface_block}"
         f"## Norsk bokmål (kort oversikt)\n"
         f"- Senterkonsoll og gratis medlemsapp for uavhengige treningssentre: 4 900–9 900 kr/mnd (0 % MVA — BLACKFORGE AS er ikke MVA-registrert), 0 kr for medlemmer.\n"
-        f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), import av treningshistorikk med forhåndsvisning og angring. Overføring av AvtaleGiro og Vipps gjennomgås i piloten. Salg av kosttilskudd er valgfritt og avslått som standard.\n"
+        f"- Ubemannet inngang 05:00–23:00 fra 5 900 kr/mnd (Unloc / Salto KS / Shelly), import av treningshistorikk med forhåndsvisning og angring. Overføring av AvtaleGiro og Vipps gjennomgås i piloten. Salg av kosttilskudd er valgfritt og avslått som standard.\n"
     )
     (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
     guard_errors = check_dist_guards(DIST, is_pages_preview=is_pages_preview, inline_js=js)

@@ -310,3 +310,17 @@ def test_page_makes_no_unproven_claims_and_headline_excludes_supplements() -> No
     assert 'id="roi-net-kr">+54,576' in static_html
     assert 'data-i18n="tag_assume"' in static_html
     assert "SATS Norway, Q1 2026" in static_html
+
+
+def test_tour_shows_real_screens_and_door_price_is_stated() -> None:
+    assert _run_build().returncode == 0
+    html = (ROOT / "dist" / "index.html").read_text(encoding="utf-8")
+    body = _strip_script_and_style(html)
+    for screen in ("05-checkin", "02-active-workout", "04-progress", "06-import-history", "07-year-review", "03-receipt"):
+        assert f"shot-{screen}" in body, screen
+    assert "08-console-equipment" not in body
+    assert "mini-phone" not in body
+    assert 'href="llms.txt"' not in body
+    assert "mval." not in body
+    assert "From 5,900 NOK/mo · Unloc, Salto, Shelly" in body
+    assert body.index('class="wrap hero__proof"') < body.index('class="wrap hero-deck-wrap"')
