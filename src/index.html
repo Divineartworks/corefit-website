@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{BRAND}} — operator console &amp; free member app for independent gyms</title>
-<meta name="description" content="{{BRAND}} is an English-first global multi-tenant operating system for independent gyms — combining an operator console, unmanned 05:00–23:00 door access, a free white-labeled member app, and zero-downtime billing migration. Norway (NO) is the first localized CountryPack from 4,900 NOK/mo.">
+<meta name="description" content="{{BRAND}} is software for independent gyms: a gym console, unmanned 05:00–23:00 door access and a free member app. Norwegian price list from 4,900 NOK/mo. Payment handover is reviewed in a pilot.">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{{BRAND}} — the app your members actually train in">
-<meta property="og:description" content="Multi-tenant gym operator console, unmanned 05:00–23:00 door access, and a free white-labeled member app. From 4,900 NOK/mo in the Norway CountryPack (~$450/mo).">
+<meta property="og:description" content="Gym console, unmanned 05:00–23:00 door access and a free member app. From 4,900 NOK/mo (about $450) on the Norwegian price list.">
 {{HEAD_META_URLS}}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -51,7 +51,7 @@
 
   <div class="wrap hero__body">
     <div class="hero__copy">
-      <p class="eyebrow eyebrow--dark" data-i18n="hero_eyebrow">Independent Gym Operating System</p>
+      <p class="eyebrow eyebrow--dark" data-i18n="hero_eyebrow">Software for independent gyms</p>
       <h1 id="hero-h" data-i18n="hero_h1">The app your members actually train&nbsp;in.</h1>
     </div>
     <div class="hero__aside">
@@ -66,8 +66,8 @@
     <div class="hero-deck" aria-label="Live preview of operator console, member app, and brand colors" data-i18n-aria="stage_aria">
       <div class="hero-deck__head">
         <div class="hero-seg" role="tablist" aria-label="Hero preview mode">
-          <button type="button" role="tab" id="hero-tab-member" class="is-on" aria-selected="true" aria-controls="hero-pane-member" data-i18n="hero_tab_member">Member App</button>
-          <button type="button" role="tab" id="hero-tab-door" aria-selected="false" aria-controls="hero-pane-door" data-i18n="hero_tab_door">Door Console</button>
+          <button type="button" role="tab" id="hero-tab-door" class="is-on" aria-selected="true" aria-controls="hero-pane-door" data-i18n="hero_tab_door">Gym console</button>
+          <button type="button" role="tab" id="hero-tab-member" aria-selected="false" aria-controls="hero-pane-member" data-i18n="hero_tab_member">Member App</button>
         </div>
 
         <div class="hero__brandbar" aria-label="Preview your own gym name and brand color" data-i18n-aria="hero_brand_aria">
@@ -85,12 +85,12 @@
         </div>
       </div>
 
-      <div id="hero-pane-member" class="hero-pane is-on" role="tabpanel" aria-labelledby="hero-tab-member">
+      <div id="hero-pane-member" class="hero-pane" role="tabpanel" aria-labelledby="hero-tab-member" hidden>
         <div class="deck-bay deck-bay--wide">
-          <p class="deck-kicker" data-i18n="dev_kicker_member">Active workout · Offline</p>
+          <p class="deck-kicker" data-i18n="dev_kicker_member">Active workout · sample data</p>
           <div class="deck-main-row">
             <strong class="deck-title" data-i18n="member_tag">Incline dumbbell press</strong>
-            <span class="deck-badge" id="dev-set-badge" data-i18n="dev_pr">PR · +2 kg</span>
+            <span class="deck-badge" id="dev-set-badge" data-i18n="dev_pr">Record · +2 kg</span>
           </div>
           <div class="deck-sub-row">
             <span class="num deck-metric" id="hero-set-weight">26 kg × 8</span>
@@ -116,9 +116,9 @@
         </div>
       </div>
 
-      <div id="hero-pane-door" class="hero-pane" role="tabpanel" aria-labelledby="hero-tab-door" hidden>
+      <div id="hero-pane-door" class="hero-pane is-on" role="tabpanel" aria-labelledby="hero-tab-door">
         <div class="deck-bay deck-bay--wide">
-          <p class="deck-kicker" data-i18n="dev_kicker_door">Unmanned door · 05:00–23:00</p>
+          <p class="deck-kicker" data-i18n="dev_kicker_door">Unmanned door · sample data</p>
           <div class="deck-main-row">
             <strong class="deck-title num deck-code">992M-HXXW</strong>
             <span class="deck-meta" data-i18n="dev_pass_sub">Rotating 30s pass</span>
@@ -148,9 +148,10 @@
             <b data-live-gym>Nordic Strength · Stavanger</b>
             <span class="console-mock__pill" id="hero-door-status"><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="hero_door_open">05:00–23:00 · Open</span></span>
           </div>
-          <button type="button" class="sim-btn deck-btn" id="hero-unlock-btn" data-i18n="hero_unlock_btn">Test door unlock</button>
+          <button type="button" class="sim-btn deck-btn" id="hero-unlock-btn" data-i18n="hero_unlock_btn">Try a demo door unlock</button>
         </div>
       </div>
+      <p class="deck-note" data-i18n="deck_note">Illustration with sample data</p>
     </div>
   </div>
 </section>
@@ -166,8 +167,8 @@
       <dd>05:00–23:00 · Unloc / Salto / Shelly</dd>
     </div>
     <div>
-      <dt data-i18n="proof_3_dt">Zero-downtime switch</dt>
-      <dd data-i18n="proof_3_dd">AvtaleGiro &amp; Vipps</dd>
+      <dt data-i18n="proof_3_dt">Changing systems</dt>
+      <dd data-i18n="proof_3_dd">Payments checked in the pilot</dd>
     </div>
     <div>
       <dt data-i18n="proof_4_dt">Gym-floor built</dt>
@@ -180,8 +181,8 @@
 <section class="studio" id="produkt" aria-labelledby="tour-h">
   <div class="wrap studio__head">
     <div>
-      <p class="eyebrow eyebrow--dark" data-i18n="studio_eyebrow">Interactive tour · zero login</p>
-      <h2 id="tour-h" data-i18n="studio_h2">Try the console and app before booking a&nbsp;call.</h2>
+      <p class="eyebrow eyebrow--dark" data-i18n="studio_eyebrow">Interactive illustration · sample data · no login</p>
+      <h2 id="tour-h" data-i18n="studio_h2">See how the console and app work before booking a&nbsp;call.</h2>
     </div>
   </div>
 
@@ -193,7 +194,7 @@
       </button>
       <button type="button" class="studio__tab" role="tab" aria-selected="false" data-tour="workout">
         <b data-i18n="tab_2_b">02 · Strength session</b>
-        <span data-i18n="tab_2_s">Plate math, rest timer, gold PR</span>
+        <span data-i18n="tab_2_s">Plate math, rest timer, records</span>
       </button>
       <button type="button" class="studio__tab" role="tab" aria-selected="false" data-tour="receipt">
         <b data-i18n="tab_3_b">03 · Receipt &amp; 26 kg</b>
@@ -201,7 +202,7 @@
       </button>
       <button type="button" class="studio__tab" role="tab" aria-selected="false" data-tour="import">
         <b data-i18n="tab_4_b">04 · History import</b>
-        <span data-i18n="tab_4_s">Strong, Hevy &amp; FitNotes CSV</span>
+        <span data-i18n="tab_4_s">From Strong, Hevy &amp; FitNotes</span>
       </button>
       <button type="button" class="studio__tab" role="tab" aria-selected="false" data-tour="console">
         <b data-i18n="tab_5_b">05 · Floor equipment</b>
@@ -217,24 +218,24 @@
             <span class="mini-phone__pill">05:00–23:00</span>
           </div>
           <div class="mini-phone__qrbox">
-            <div class="mini-phone__qrgrid" aria-hidden="true"></div>
+            <p class="mini-phone__qrnote" data-i18n="qr_note">Illustration only. Not a scannable code.</p>
             <strong class="mini-phone__otp num" id="tour-otp-code">992M-HXXW</strong>
-            <span class="mini-phone__ttl num" id="tour-otp-ttl">New code in 28s · Anti-passback on</span>
+            <span class="mini-phone__ttl num" id="tour-otp-ttl">New code in 28s · No repeat for 15s</span>
           </div>
           <div class="mini-phone__actions">
             <button type="button" class="mini-btn" id="tour-door-open" data-i18n="tour_door_open">Unlock front door now</button>
             <button type="button" class="mini-btn mini-btn--ghost" id="tour-otp-rotate" data-i18n="tour_otp_rotate">New code</button>
           </div>
-          <p class="mini-phone__status" id="tour-door-msg" data-i18n="tour_door_msg">Ready · Signed webhook to Unloc / Salto KS</p>
+          <p class="mini-phone__status" id="tour-door-msg" data-i18n="tour_door_msg">Demo · sends a signed open signal to your lock system</p>
         </div>
         <div class="studio__cap">
           <span class="studio__kicker" data-i18n="cap_1_k">Unmanned at 05:30</span>
           <h3 data-i18n="cap_1_h">Fast entry without fighting the lock.</h3>
-          <p data-i18n="cap_1_p">QR codes rotate every 30s so old screenshots fail. Expired accounts lock out automatically via signed Unloc, Salto KS, or Shelly webhooks.</p>
+          <p data-i18n="cap_1_p">Check-in codes change every 30 seconds, so a screenshot stops working within a minute. Members without an active membership are refused, with 3 days' grace for a late payment.</p>
           <ul class="studio__list">
-            <li data-i18n="cap_1_l1">Per-door timezone &amp; hours</li>
-            <li data-i18n="cap_1_l2">15s anti-passback &amp; offline backup</li>
-            <li data-i18n="cap_1_l3">Live audit log in console</li>
+            <li data-i18n="cap_1_l1">Your own opening hours</li>
+            <li data-i18n="cap_1_l2">No repeat unlock within 15 seconds</li>
+            <li data-i18n="cap_1_l3">Door events logged in the console</li>
           </ul>
         </div>
       </div>
@@ -257,7 +258,7 @@
             <button type="button" class="mini-chip" data-bar-kg="120">120 kg</button>
           </div>
           <button type="button" class="mini-btn" id="tour-log-btn" data-i18n="tour_log_btn">Log set · start rest</button>
-          <p class="mini-phone__status" id="tour-log-msg" data-i18n="tour_log_msg">Offline safe · queued locally with zero basement signal</p>
+          <p class="mini-phone__status" id="tour-log-msg" data-i18n="tour_log_msg">Works without signal · saved on the phone</p>
         </div>
         <div class="studio__cap">
           <span class="studio__kicker" data-i18n="cap_2_k">On the floor with chalk</span>
@@ -265,7 +266,7 @@
           <p data-i18n="cap_2_p">Targets load from last session with per-side plates. One tap logs the set and starts rest.</p>
           <ul class="studio__list">
             <li data-i18n="cap_2_l1">One-hand tap targets</li>
-            <li data-i18n="cap_2_l2">Offline queue syncs automatically</li>
+            <li data-i18n="cap_2_l2">Saved offline, synced later</li>
             <li data-i18n="cap_2_l3">254 illustrated lifts</li>
           </ul>
         </div>
@@ -293,11 +294,11 @@
         <div class="studio__cap">
           <span class="studio__kicker" data-i18n="cap_3_k">After the last set</span>
           <h3 data-i18n="cap_3_h">The receipt that knows what sits on your rack.</h3>
-          <p data-i18n="cap_3_p">PRs, volume delta, and the next real dumbbell on your rack — 26 kg, never 26.5 kg.</p>
+          <p data-i18n="cap_3_p">Records, change in total weight lifted, and the next dumbbell that exists on your rack: 26 kg, never 26.5 kg.</p>
           <ul class="studio__list">
-            <li data-i18n="cap_3_l1">1RM &amp; progression curves</li>
+            <li data-i18n="cap_3_l1">Estimated one-rep max and progress</li>
             <li data-i18n="cap_3_l2">Branded year-in-review</li>
-            <li data-i18n="cap_3_l3">Progress that drives renewals</li>
+            <li data-i18n="cap_3_l3">Progress members can see</li>
           </ul>
         </div>
       </div>
@@ -306,7 +307,7 @@
         <div class="mini-phone" data-tour-sim="import" aria-label="Interactive workout history import preview" data-i18n-aria="sim_import_aria">
           <div class="mini-phone__bar">
             <span class="mini-phone__gym" data-live-gym-short>Nordic Strength</span>
-            <span class="mini-phone__pill" data-i18n="tour_imp_pill">CSV · 30 sec</span>
+            <span class="mini-phone__pill" data-i18n="tour_imp_pill">History file</span>
           </div>
           <div class="mini-phone__chips" role="group" aria-label="Select source workout app" data-i18n-aria="imp_aria">
             <button type="button" class="mini-chip is-on" data-imp-src="strong">Strong</button>
@@ -314,20 +315,20 @@
             <button type="button" class="mini-chip" data-imp-src="fitnotes">FitNotes</button>
           </div>
           <div class="mini-phone__weight">
-            <span class="mini-phone__sub" id="tour-imp-sub">Strong export · 412 workouts found</span>
-            <strong class="num" id="tour-imp-match">258 / 323 lifts</strong>
-            <span class="mini-phone__plates" id="tour-imp-dedup" data-i18n="tour_imp_dedup">Deduplicated · 0 lost PRs · 1-click undo</span>
+            <span class="mini-phone__sub" id="tour-imp-sub">Strong export · our test</span>
+            <strong class="num" id="tour-imp-match">258 / 323 lift names</strong>
+            <span class="mini-phone__plates" id="tour-imp-dedup" data-i18n="tour_imp_dedup">Duplicates skipped · can be undone</span>
           </div>
-          <p class="mini-phone__status" data-i18n="tour_imp_status">Free for every member — full GDPR Art. 20 portability</p>
+          <p class="mini-phone__status" data-i18n="tour_imp_status">Free for members, who can also take their data with them</p>
         </div>
         <div class="studio__cap">
           <span class="studio__kicker" data-i18n="cap_4_k">Zero switching friction</span>
-          <h3 data-i18n="cap_4_h">Members bring five years of logs in 30 seconds.</h3>
-          <p data-i18n="cap_4_p">Import Strong, Hevy, or FitNotes with dry-run preview and 1-click undo. 258/323 lifts auto-map.</p>
+          <h3 data-i18n="cap_4_h">Members can bring their training log with them.</h3>
+          <p data-i18n="cap_4_p">Import from Strong, Hevy or FitNotes: preview first, undo with one click. In our test, 258 of 323 lift names matched automatically.</p>
           <ul class="studio__list">
-            <li data-i18n="cap_4_l1">Dry-run before commit</li>
+            <li data-i18n="cap_4_l1">Preview before saving</li>
             <li data-i18n="cap_4_l2">Free for every member</li>
-            <li data-i18n="cap_4_l3">Full data export rights</li>
+            <li data-i18n="cap_4_l3">Members can export their data</li>
           </ul>
         </div>
       </div>
@@ -350,18 +351,18 @@
             <button type="button" class="equip-pill is-on" aria-pressed="true" data-equip-ex="22" data-i18n="eq_5">Cardio · treadmill &amp; SkiErg</button>
           </div>
           <div class="equip-sim__foot">
-            <span data-i18n="equip_sync_lbl">Synced to member app</span>
-            <strong class="num" id="equip-sync-state">Live · 0 ms</strong>
+            <span data-i18n="equip_sync_lbl">Member app list</span>
+            <strong class="num" id="equip-sync-state">Preview</strong>
           </div>
         </div>
         <div class="studio__cap">
           <span class="studio__kicker" data-i18n="cap_5_k">Operator console · Equipment &amp; brand</span>
           <h3 data-i18n="cap_5_h">Matched to the exact steel on your floor.</h3>
-          <p data-i18n="cap_5_p">Toggle equipment once. Every program and lift adapts to your floor automatically.</p>
+          <p data-i18n="cap_5_p">Set your equipment once. Members see the lifts your floor allows.</p>
           <ul class="studio__list">
             <li data-i18n="cap_5_l1">Custom name, logo &amp; accent</li>
-            <li data-i18n="cap_5_l2">14-day churn radar</li>
-            <li data-i18n="cap_5_l3">KID, EHF 3.0 &amp; SAF-T exports (NO)</li>
+            <li data-i18n="cap_5_l2">See who has not visited for 14 days</li>
+            <li data-i18n="cap_5_l3">Invoice and accounting files for Norway</li>
           </ul>
         </div>
       </div>
@@ -369,12 +370,12 @@
   </div>
 </section>
 
-<!-- BAND 3: ARCHITECTURAL 05:30 UNMANNED & ZERO-DOWNTIME MIGRATION (WARM LIMESTONE) -->
+<!-- BAND 3: ARCHITECTURAL 05:30 UNMANNED & PAYMENT HANDOVER (WARM LIMESTONE) -->
 <section class="ops" id="drift" aria-labelledby="ops-h">
   <div class="wrap ops__intro">
-    <p class="eyebrow" data-i18n="ops_eyebrow">Built for unmanned reality</p>
-    <h2 id="ops-h" data-i18n="ops_h2">Built for unstaffed 05:30 mornings — verified on your door before&nbsp;launch.</h2>
-    <p class="lead" data-i18n="ops_lead">Solve billing handoff and morning door locks before turning off your old system.</p>
+    <p class="eyebrow" data-i18n="ops_eyebrow">Built for unmanned gyms</p>
+    <h2 id="ops-h" data-i18n="ops_h2">Unstaffed 05:30 mornings: we test on your door during the&nbsp;pilot.</h2>
+    <p class="lead" data-i18n="ops_lead">In the pilot we check your payment handover and your door before you turn off your old system.</p>
   </div>
 
   <div class="wrap editorial-row">
@@ -385,15 +386,15 @@
       <article class="rule-item">
         <span class="rule-item__num num">01</span>
         <div>
-          <h3 data-i18n="rule_1_h">AvtaleGiro &amp; Vipps migration</h3>
-          <p data-i18n="rule_1_p">Mandates, KID references, and recurring Vipps run in parallel before cutover, with a 3-day grace window.</p>
+          <h3 data-i18n="rule_1_h">AvtaleGiro &amp; Vipps handover</h3>
+          <p data-i18n="rule_1_p">The pilot starts with a review of your payment agreements. We have not tested a move from your current supplier, so we promise no date and no gap-free switch until it is done.</p>
         </div>
       </article>
       <article class="rule-item">
         <span class="rule-item__num num">02</span>
         <div>
           <h3 data-i18n="rule_2_h">Unmanned 05:00–23:00 access</h3>
-          <p data-i18n="rule_2_p">Per-door hours with signed Unloc, Salto KS, and Shelly webhooks plus offline backup codes.</p>
+          <p data-i18n="rule_2_p">Set opening hours. The system sends a signed open signal to Unloc, Salto KS or Shelly locks. Agree on a backup plan for internet outages.</p>
         </div>
       </article>
     </div>
@@ -411,8 +412,8 @@
       <article class="rule-item">
         <span class="rule-item__num num">04</span>
         <div>
-          <h3 data-i18n="rule_4_h">English-first core, local packs, zero lock-in</h3>
-          <p data-i18n="rule_4_p">Global English by default, Norwegian Bokmål ready, and full data export anytime.</p>
+          <h3 data-i18n="rule_4_h">Your data stays yours</h3>
+          <p data-i18n="rule_4_p">The gym console comes in English and Norwegian. The member app is mainly in Norwegian today. Data can be exported.</p>
         </div>
       </article>
     </div>
@@ -429,7 +430,7 @@
     <div class="rack__hero">
       <p class="eyebrow eyebrow--dark" data-i18n="rack_eyebrow">The details that keep members training</p>
       <h2 id="rack-h"><span class="sr" data-i18n="rack_sr_instead">Instead of </span><span class="rack__no"><s>26.5&nbsp;kg</s></span><span class="sr">:</span> 26&nbsp;kg.</h2>
-      <p class="lead lead--dark" data-i18n="rack_lead">A blind +2.5 kg rule turns 24 kg into imaginary 26.5 kg. {{BRAND}} learns your rack: 24 becomes 26.</p>
+      <p class="lead lead--dark" data-i18n="rack_lead">A blind +2.5 kg rule turns 24 kg into 26.5 kg, a dumbbell that does not exist. {{BRAND}} knows your rack: 24 becomes 26.</p>
       <p class="rack__quote"><span data-i18n="rack_quote">“Next time: 26 kg × 6–8”</span><span class="rack__quote-sub" data-i18n="rack_quote_sub">straight from the post-workout receipt</span></p>
     </div>
 
@@ -447,7 +448,7 @@
       <article>
         <span class="num">03</span>
         <h3 data-i18n="craft_3_h">Offline first</h3>
-        <p data-i18n="craft_3_p">Zero basement signal required. Syncs when back online.</p>
+        <p data-i18n="craft_3_p">Works without signal in the basement. Syncs when back online.</p>
       </article>
     </div>
   </div>
@@ -460,25 +461,25 @@
       {{img:reception-shelf|(min-width: 60rem) 46vw, 100vw|Sealed supplement canisters (01 Strength, 02 Hydration, 03 Protein) on a Scandinavian oak and limestone reception desk|editorial-media__img|eager}}
     </figure>
     <div class="shelf__copy">
-      <p class="eyebrow" data-i18n="shelf_eyebrow">Optional add-on · zero inventory commitment</p>
-      <h2 id="shelf-h" data-i18n="shelf_h2">Let the front desk pay for your software — completely&nbsp;optional.</h2>
-      <p class="lead" data-i18n="shelf_lead">Members pre-order sealed creatine, electrolytes, and protein in-app for counter pickup — zero stock commitment.</p>
+      <p class="eyebrow" data-i18n="shelf_eyebrow">Optional extra · switched off today</p>
+      <h2 id="shelf-h" data-i18n="shelf_h2">Optional: supplement sales at the front&nbsp;desk.</h2>
+      <p class="lead" data-i18n="shelf_lead">If you turn it on, members can pre-order sealed creatine, electrolytes and protein in the app and collect them at the desk.</p>
       <dl class="shelf__facts">
         <div>
-          <dt data-i18n="shelf_f1_dt">Gym gross-profit share</dt>
-          <dd class="num" data-i18n="shelf_f1_dd">70% (~126 NOK / tub)</dd>
+          <dt data-i18n="shelf_f1_dt">Gym's share of the profit</dt>
+          <dd class="num" data-i18n="shelf_f1_dd">70% (about 126 NOK a tub, assumed)</dd>
         </div>
         <div>
-          <dt data-i18n="shelf_f2_dt">Break-even for Growth tier</dt>
-          <dd class="num" data-i18n="shelf_f2_dd">47 tubs/mo (0% VAT/MVA)</dd>
+          <dt data-i18n="shelf_f2_dt">Tubs a month to cover Growth</dt>
+          <dd class="num" data-i18n="shelf_f2_dd">47 (on the same assumption)</dd>
         </div>
         <div>
-          <dt data-i18n="shelf_f3_dt">NO food VAT &amp; traceability</dt>
-          <dd data-i18n="shelf_f3_dd">15% food VAT · batch &amp; expiry lock</dd>
+          <dt data-i18n="shelf_f3_dt">Norwegian food VAT</dt>
+          <dd data-i18n="shelf_f3_dd">15% on supplements</dd>
         </div>
       </dl>
-      <p class="shelf__link-wrap"><a class="btn btn--ghost btn--sm" href="#pilot"><span data-i18n="shelf_cta">Request batch COA</span> {{ARROW}}</a></p>
-      <p class="shelf__note" data-i18n="shelf_note">Optional supplement SKUs activate on pilot launch.</p>
+      <p class="shelf__link-wrap"><a class="btn btn--ghost btn--sm" href="#pilot"><span data-i18n="shelf_cta">See pilot setup</span> {{ARROW}}</a></p>
+      <p class="shelf__note" data-i18n="shelf_note">Supplier and stock terms are agreed before this is turned on.</p>
     </div>
   </div>
 </section>
@@ -486,9 +487,9 @@
 <!-- BAND 6: TRANSPARENT PRICING & LIVE VAT/MVA ROI CALCULATOR -->
 <section class="roi" id="regnestykke" aria-labelledby="roi-h">
   <div class="wrap roi__head">
-    <p class="eyebrow" data-i18n="roi_eyebrow">Pricing &amp; ROI</p>
-    <h2 id="roi-h" data-i18n="roi_h2">Flat license, honest ROI.</h2>
-    <p class="lead" data-i18n="roi_lead">Norway CountryPack (~$450–$900/mo). 0% VAT/MVA — BLACKFORGE AS (937 768 532) is not VAT-registered. Members train free.</p>
+    <p class="eyebrow" data-i18n="roi_eyebrow">Pricing &amp; estimate</p>
+    <h2 id="roi-h" data-i18n="roi_h2">Flat price, and an estimate you can&nbsp;check.</h2>
+    <p class="lead" data-i18n="roi_lead">Norway price list (about $450–$900 a month). 0% VAT/MVA — BLACKFORGE AS (org. no. 937 768 532) is not VAT-registered. Members train free.</p>
   </div>
 
   <div class="wrap roi__currency-row">
@@ -498,17 +499,17 @@
       <button type="button" class="chip" data-currency="GBP">GBP</button>
       <button type="button" class="chip" data-currency="EUR">EUR</button>
     </div>
-    <p class="roi__fx-note" id="roi-fx-note" data-i18n="roi_fx_note">Norway pack (NOK) · switch for indicative equivalents</p>
+    <p class="roi__fx-note" id="roi-fx-note" data-i18n="roi_fx_note">Norwegian prices (NOK) · other currencies are rough conversions</p>
   </div>
 
-  <div class="wrap tiers" aria-label="License plans in NOK (Norway CountryPack)" data-i18n-aria="tiers_aria">
+  <div class="wrap tiers" aria-label="License plans in NOK (Norway price list)" data-i18n-aria="tiers_aria">
     <article class="tier" data-tier="start">
       <div class="tier__top"><h3 data-i18n="t1_h">Start</h3><span data-i18n="t1_cap">Up to 300</span></div>
       <p class="tier__price num">4,900 <small data-i18n="tier_unit">NOK/mo (0% VAT/MVA)</small></p>
       <ul>
         <li data-i18n="t1_l1">Free white-label member app</li>
         <li data-i18n="t1_l2">Console, roster &amp; equipment</li>
-        <li data-i18n="t1_l3">30s check-in + CSV import</li>
+        <li data-i18n="t1_l3">30s check-in code + history import</li>
       </ul>
     </article>
     <article class="tier is-active" data-tier="vekst">
@@ -525,8 +526,8 @@
       <p class="tier__price num">9,900 <small data-i18n="tier_unit">NOK/mo (0% VAT/MVA)</small></p>
       <ul>
         <li data-i18n="t3_l1">Growth across all sites</li>
-        <li data-i18n="t3_l2">Webhooks, EHF &amp; SAF-T (NO)</li>
-        <li data-i18n="t3_l3">Priority AvtaleGiro &amp; Vipps switch</li>
+        <li data-i18n="t3_l2">Door-lock connection, e-invoices &amp; accountant export (Norway)</li>
+        <li data-i18n="t3_l3">Priority help with AvtaleGiro &amp; Vipps handover</li>
       </ul>
     </article>
   </div>
@@ -555,7 +556,7 @@
 
       <button type="button" role="switch" aria-checked="false" id="roi-mva-unrec" class="roi__mva">
         <span class="roi__mva-pill" aria-hidden="true"></span>
-        <span data-i18n="roi_mva_lbl">Model future 25% VAT/MVA (mval. § 3-8)</span>
+        <span data-i18n="roi_mva_lbl">Show cost if 25% VAT/MVA is added later (today 0%)</span>
       </button>
 
       <!-- Always-visible Brand Previewer (no buried accordion) -->
@@ -588,23 +589,23 @@
     <div class="roi__ledger" aria-live="polite">
       <dl class="book">
         <div class="book__row">
-          <dt><span data-i18n="book_ret_dt">Retained membership revenue</span> <span class="roi__sub" id="roi-retained-note">16 members/yr · 653 NOK/mo avg</span></dt>
+          <dt><span data-i18n="book_ret_dt">Membership income you keep</span> <span class="tag" data-i18n="tag_assume">Assumption</span> <span class="roi__sub" id="roi-retained-note">16 more members kept a year · 653 NOK/mo each</span></dt>
           <dd class="num" id="roi-retained-kr">125,376 <small>NOK/yr</small></dd>
         </div>
-        <div class="book__row">
-          <dt><span data-i18n="book_supp_dt">Optional 70% supplement share</span> <span class="roi__sub" id="roi-tubs-note">60 tubs/mo · 126 NOK/tub to gym</span></dt>
-          <dd class="num" id="roi-supp-kr">90,720 <small>NOK/yr</small></dd>
-        </div>
         <div class="book__row book__row--net">
-          <dt><span data-i18n="book_net_dt">Estimated net gain after license</span> <span class="roi__sub" id="roi-license-note">After Growth license 5,900 NOK/mo (0% VAT/MVA · 70,800 NOK/yr)</span></dt>
-          <dd class="num roi__net" id="roi-net-kr">+145,296 <small>NOK/yr</small></dd>
+          <dt><span data-i18n="book_net_dt">Estimated gain after license, without supplements</span> <span class="tag" data-i18n="tag_assume">Assumption</span> <span class="roi__sub" id="roi-license-note">After Growth license 5,900 NOK/mo (0% VAT/MVA · 70,800 NOK/yr)</span></dt>
+          <dd class="num roi__net" id="roi-net-kr">+54,576 <small>NOK/yr</small></dd>
         </div>
-        <div class="book__row">
-          <dt data-i18n="book_be_dt">Break-even for free member app</dt>
-          <dd id="roi-breakeven">47 tubs/mo or 10 retained members/yr</dd>
+        <div class="book__row book__row--be">
+          <dt data-i18n="book_be_dt">What covers the license</dt>
+          <dd id="roi-breakeven">10 retained members a year</dd>
+        </div>
+        <div class="book__row book__row--opt">
+          <dt><span data-i18n="book_supp_dt">Optional extra, not included above: supplement sales</span> <span class="tag" data-i18n="tag_assume">Assumption</span> <span class="roi__sub" id="roi-tubs-note">60 tubs/mo · 126 NOK/tub to gym</span></dt>
+          <dd class="num" id="roi-supp-kr">+90,720 <small>NOK/yr</small></dd>
         </div>
       </dl>
-      <p class="roi__foot" data-i18n="roi_foot">653 NOK/mo ARPM, 4% churn drop, 15% attach (180 NOK GP, 70/30). 0% VAT/MVA (mval. § 2-1). Illustrative only.</p>
+      <p class="roi__foot" data-i18n="roi_foot">These are assumptions, not results. Average fee 653 NOK/month: SATS Norway, Q1 2026 report (a large chain; your fee may differ). You keep 4 more members per 100 each year: our assumption, not measured. Supplements: 15 in 100 members buy one tub a month, 180 NOK gross profit, 70% to the gym: assumption. 0% VAT/MVA — BLACKFORGE AS is not VAT-registered below the legal threshold (mval. § 2-1). Gym memberships are VAT-exempt in Norway (mval. § 3-8), so the switch shows your cost if 25% VAT is added later. Illustrative only — not a guaranteed outcome.</p>
     </div>
   </div>
 </section>
@@ -617,22 +618,22 @@
       <h2 data-i18n="ready_h2">What runs today — and what we configure with your&nbsp;gym.</h2>
       <div class="readiness__cols">
         <div>
-          <h3><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="ready_live_h">Built &amp; staged for pilot gyms</span></h3>
+          <h3><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="ready_live_h">Built, ready for pilot gyms</span></h3>
           <ul>
-            <li data-i18n="ready_l1">Member app: 254 lifts, rack math &amp; offline queue</li>
-            <li data-i18n="ready_l2">Console: equipment profile, churn radar &amp; branding</li>
-            <li data-i18n="ready_l3">05:00–23:00 door access &amp; 30s rotating codes</li>
+            <li data-i18n="ready_l1">Member app: 254 lifts, rack-aware weights, works offline</li>
+            <li data-i18n="ready_l2">Console: equipment, members at risk of leaving, branding</li>
+            <li data-i18n="ready_l3">05:00–23:00 door access &amp; 30-second codes (tested on your lock in the pilot)</li>
             <li data-i18n="ready_l4">Strong, Hevy &amp; FitNotes import with undo</li>
-            <li data-i18n="ready_l5">KID, EHF 3.0 &amp; SAF-T exports (NO)</li>
+            <li data-i18n="ready_l5">Invoice and accounting files for Norway (checked with you at setup)</li>
           </ul>
         </div>
         <div>
           <h3><span class="dot" aria-hidden="true"></span><span data-i18n="ready_pilot_h">Tailored during pilot onboarding</span></h3>
           <ul>
-            <li data-i18n="pilot_l1">Parallel AvtaleGiro &amp; Vipps audit</li>
+            <li data-i18n="pilot_l1">Review of your AvtaleGiro &amp; Vipps payments</li>
             <li data-i18n="pilot_l2">Door test: Unloc, Salto KS, or Shelly</li>
-            <li data-i18n="pilot_l3">App Store / Play packaging (PWA live now)</li>
-            <li data-i18n="pilot_l4">Optional 70/30 counter retail</li>
+            <li data-i18n="pilot_l3">App Store / Google Play versions (web app today)</li>
+            <li data-i18n="pilot_l4">Optional 70/30 front-desk sales</li>
           </ul>
         </div>
       </div>
@@ -642,7 +643,7 @@
     <div class="pilot" id="pilot-skjema" aria-label="Pilot setup for your gym" data-i18n-aria="pilot_aria">
       <p class="eyebrow" data-i18n="pilot_eyebrow">Private Pilot Preview</p>
       <h2 id="close-h" data-i18n="pilot_h2">Prepare a pilot for your&nbsp;gym.</h2>
-      <p class="pilot__lead" data-i18n="pilot_lead">Custom domain &amp; console provisioned on activation. Copy a brief or preview below.</p>
+      <p class="pilot__lead" data-i18n="pilot_lead">Your own web address and console access are set up when the pilot starts. Copy a short summary or preview below.</p>
       <input type="hidden" id="pilot-aff" value="">
       <div class="pilot__grid">
         <label class="pilot__field">
@@ -673,7 +674,7 @@
     <div class="foot__brand">
       <a class="mark" href="#top" aria-label="{{BRAND}}, back to top" data-i18n-aria="mark_aria">{{LOGO}}<span>{{BRAND}}</span></a>
       {{FOOT_DISCLOSURE}}
-      <p data-i18n="foot_note">Built by BLACKFORGE AS for independent gyms. Real app captures; AI-illustrated gym photography. Zero cookies, zero tracking.</p>
+      <p data-i18n="foot_note">Built by BLACKFORGE AS for independent gyms. Product previews on this page are interactive illustrations with sample data, not screenshots; gym photography is AI-illustrated. Zero cookies, zero tracking.</p>
     </div>
     <nav class="foot__nav" aria-label="Pilot preview and documentation" data-i18n-aria="foot_nav_aria">
       {{FOOT_NAV_LINKS}}

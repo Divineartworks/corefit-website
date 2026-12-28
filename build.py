@@ -262,12 +262,11 @@ def build_json_ld(brand: str, site_url: str, *, is_pages_preview: bool) -> str:
         "@type": "SoftwareApplication",
         "name": f"{brand} Gym OS",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web, iOS, Android",
+        "operatingSystem": "Web",
         "inLanguage": ["en", "nb"],
         "description": (
-            "English-first multi-tenant operating system for independent gyms — "
-            "combining an operator console, unmanned 05:00–23:00 door access, "
-            "and a free white-labeled member app. Norway (NO) is the first localized CountryPack."
+            "Software for independent gyms: a gym console, unmanned 05:00–23:00 door access "
+            "and a free member app in the gym's name and colours. Prices are for Norway."
         ),
         "offers": {
             "@type": "AggregateOffer",
@@ -275,7 +274,7 @@ def build_json_ld(brand: str, site_url: str, *, is_pages_preview: bool) -> str:
             "lowPrice": "4900",
             "highPrice": "9900",
             "offerCount": 3,
-            "description": "Norway CountryPack tiers (~$450–$900/mo indicative). 0% VAT/MVA — not VAT-registered. Free for gym members.",
+            "description": "Norwegian price list (about $450–$900/mo). 0% VAT/MVA — not VAT-registered. Free for gym members.",
         },
         "provider": {"@type": "Organization", "name": "BLACKFORGE AS"},
     }
@@ -323,7 +322,7 @@ def main() -> int:
         foot_disclosure = (
             f'<p class="foot__disclosure" data-i18n="foot_disclosure">Pre-rebrand staging preview · {html.escape(brand)} Gym OS '
             '(working title; BLACKFORGE AS does not operate corefit.no) · 0% VAT/MVA — BLACKFORGE AS (org. no. 937 768 532) is not VAT-registered. '
-            'Private Pilot Preview — Custom domain &amp; console access provisioned on pilot activation.</p>'
+            'Private Pilot Preview — Your own web address and console access are set up when a pilot starts.</p>'
         )
     else:
         head_meta_urls = (
@@ -341,7 +340,7 @@ def main() -> int:
     if withhold_surface_hosts:
         top_login_link = (
             '<a class="top__login" href="#pilot" '
-            'title="Private Pilot Preview — Custom domain &amp; console access provisioned on pilot activation" '
+            'title="Private Pilot Preview — your own web address and console access are set up when a pilot starts" '
             'data-i18n="top_pilot_link" data-i18n-title="top_pilot_title">'
             'Pilot access</a>'
         )
@@ -450,7 +449,7 @@ def main() -> int:
         "</head>\n<body>\n<main>\n"
         f'<p class="eyebrow">{html.escape(brand)} · 404</p>\n'
         "<h1>This page isn&rsquo;t here.</h1>\n"
-        "<p>The link may be outdated or mistyped. Head back to the overview to explore the door console, member app, and calculator.</p>\n"
+        "<p>The link may be outdated or mistyped. Head back to the overview to see the door console, member app, and calculator.</p>\n"
         f'<a href="/">Back to {html.escape(brand)} &rarr;</a>\n'
         '<p class="meta">BLACKFORGE AS · org. no. 937 768 532</p>\n'
         "</main>\n</body>\n</html>\n"
@@ -471,32 +470,33 @@ def main() -> int:
     if is_pages_preview:
         surface_block = (
             f"## Deployment Status (Pre-Rebrand Staging Preview)\n"
-            f"- This Cloudflare Pages preview hosts the Norway (`NO`) pilot showcase ahead of custom global Gym OS domain cutover (`BLACKFORGE AS` does not operate `corefit.no`).\n"
-            f"- [Staging Showcase & ROI Simulator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, and ROI calculator.\n"
-            f"- Member PWA & Operator Console URLs are provisioned per tenant on custom domains at pilot onboarding (staging preview hosts withheld from public production directory).\n"
+            f"- This preview shows the Norway pilot before the product gets its own name and web address (`BLACKFORGE AS` does not operate `corefit.no`).\n"
+            f"- [Staging Showcase & ROI Simulator]({site_url}/): Interactive door illustration, gym colour preview, and ROI calculator.\n"
+            f"- The member app and gym console get their own web address when a pilot starts (staging preview hosts withheld from public production directory).\n"
             f"- [XML Sitemap]({site_url}/sitemap.xml): Public preview sitemap.\n\n"
         )
     else:
         surface_block = (
             f"## Live Public Surfaces\n"
-            f"- [Public Showcase & ROI Calculator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, ROI calculator, and pilot request form.\n"
-            f"- [Member App]({app_url}/): Free white-labeled member training and check-in PWA.\n"
+            f"- [Public Showcase & ROI Calculator]({site_url}/): Interactive door illustration, gym colour preview, ROI calculator, and pilot request form.\n"
+            f"- [Member App]({app_url}/): Free white-labeled member training and check-in web app.\n"
             f"- [Operator Console]({console_url}/): Gym admin branding, unmanned door schedules, and member operations.\n"
             f"- [XML Sitemap]({site_url}/sitemap.xml): Public indexable sitemap.\n\n"
         )
     llms_txt = (
-        f"# {brand} — Global Multi-Tenant B2B Gym Revenue OS & Unmanned Door Access\n\n"
-        f"> English-first global multi-tenant operating system for independent gyms and boutique fitness studios, with Norway (`NO`) as the first localized `CountryPack`. Operated by BLACKFORGE AS (org.nr 937 768 532; VAT/MVA not yet registered below statutory threshold).\n"
-        f"> The gym pays a predictable SaaS floor (4 900–9 900 NOK/mo in the Norway pack); members train free in a white-labeled app.\n\n"
-        f"## Core Capabilities (Anti-Commodity Physical & Revenue Anchors)\n"
-        f"- Unmanned physical door access (05:00–23:00): Unloc, Salto KS, Shelly, and HMAC webhook door unlocks with single-use 30s grants.\n"
-        f"- Fastest-in-class member workout & nutrition ledger: 254 lifts, 253 illustrations, rack-aware dumbbell rounding, 10-minute Strong/Hevy/CSV member migration with dry-run preview & 1-click atomic undo, and localized nutrition tables.\n"
-        f"- Embedded gym commerce: 70/30 supplement gross-profit share (proven 3rd-party SKUs + private-label path) and local recurring billing rails (Vipps / AvtaleGiro in Norway `CountryPack`).\n"
-        f"- White-label multi-tenant branding synced live from the Operator Console into the member PWA.\n\n"
+        f"# {brand} — software and unmanned door access for independent gyms\n\n"
+        f"> A gym console, door access and a free member app for independent gyms. Prices are for Norway. Operated by BLACKFORGE AS (org.nr 937 768 532; VAT/MVA not registered, below the legal threshold).\n"
+        f"> The gym pays 4 900–9 900 NOK/mo; members train free in an app with the gym's name and colours.\n\n"
+        f"## What it does\n"
+        f"- Unmanned door access (05:00–23:00): signed open signal to Unloc, Salto KS or Shelly locks, with single-use 30-second grants. Tested on the gym's own lock during the pilot.\n"
+        f"- Member training app: 254 lifts, 253 illustrations, weights that match the gym's dumbbell rack, offline logging, and history import from Strong, Hevy or FitNotes with preview and undo.\n"
+        f"- Member app language: mainly Norwegian today. Gym console: English and Norwegian.\n"
+        f"- Payments: Vipps in the Norway version. A handover of existing AvtaleGiro and Vipps agreements is reviewed in the pilot; a switch without any gap is not promised.\n"
+        f"- Optional, switched off by default: front-desk supplement sales with a 70/30 gross-profit split (gym/CoreFit).\n\n"
         f"{surface_block}"
-        f"## Norsk Bokmål (Kort oversikt — Norway CountryPack)\n"
-        f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre: 4 900–9 900 kr/mnd (0 % MVA — BLACKFORGE AS er ikke MVA-registrert), 0 kr for medlemmer.\n"
-        f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), 10-minutters medlemsimport med 1-klikks angring, Vipps / AvtaleGiro og 70/30-margin på kosttilskudd i egen app.\n"
+        f"## Norsk bokmål (kort oversikt)\n"
+        f"- Senterkonsoll og gratis medlemsapp for uavhengige treningssentre: 4 900–9 900 kr/mnd (0 % MVA — BLACKFORGE AS er ikke MVA-registrert), 0 kr for medlemmer.\n"
+        f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), import av treningshistorikk med forhåndsvisning og angring. Overføring av AvtaleGiro og Vipps gjennomgås i piloten. Salg av kosttilskudd er valgfritt og avslått som standard.\n"
     )
     (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
     guard_errors = check_dist_guards(DIST, is_pages_preview=is_pages_preview, inline_js=js)

@@ -290,3 +290,23 @@ def test_404_page_built_with_root_links_and_csp_hash() -> None:
     digest = base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode("ascii")
     assert f"'sha256-{digest}'" in hdr
 
+
+
+def test_page_makes_no_unproven_claims_and_headline_excludes_supplements() -> None:
+    assert _run_build().returncode == 0
+    dist = ROOT / "dist"
+    js = (ROOT / "src" / "site.js").read_text(encoding="utf-8")
+    js_text = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), js)
+    static_html = _strip_script_and_style((dist / "index.html").read_text(encoding="utf-8"))
+    head = (dist / "index.html").read_text(encoding="utf-8").split("<style")[0]
+    shipped = "\n".join((static_html, head, js_text, (dist / "llms.txt").read_text(encoding="utf-8"))).lower()
+    for claim in (
+        "zero-downtime", "null nedetid", "uten inntektsstopp", "real app captures", "ekte opptak",
+        "fastest-in-class", "10-minute", "0 ms", "countrypack", "batch coa", "batch-coa", "in 30 seconds",
+    ):
+        assert claim not in shipped, f"unproven claim or jargon on the page: {claim!r}"
+    # Supplements are optional and switched off: they never count in the headline gain.
+    assert "var netAnnual = retainedAnnual - saasCashAnnual;" in js
+    assert 'id="roi-net-kr">+54,576' in static_html
+    assert 'data-i18n="tag_assume"' in static_html
+    assert "SATS Norway, Q1 2026" in static_html

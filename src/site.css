@@ -369,7 +369,7 @@ html[lang="nb"] .hero__body h1,html[lang="nb"] h1,html[lang="nb"] h2,html[lang="
 .book__row--net dd{font-size:1.85rem;color:var(--good)}
 .book__row--net dd.is-neg{color:var(--warn)}
 .book__row:last-child{border-bottom:none}
-.book__row:last-child dd{font-family:var(--font-body);font-size:.94rem;font-weight:700;white-space:normal;text-align:right}
+.book__row--be dd{font-family:var(--font-body);font-size:.94rem;font-weight:700;white-space:normal;text-align:right}
 .roi__foot{margin:1.2rem 0 0;padding-top:1rem;border-top:1px solid var(--rule);font-size:.78rem;line-height:1.55;color:var(--ink-3)}
 
 /* Band 7: Readiness & Pilot Card */
@@ -433,7 +433,7 @@ html[lang="nb"] .hero__body h1,html[lang="nb"] h1,html[lang="nb"] h2,html[lang="
   .hero__body .eyebrow{margin-bottom:.45rem;font-size:.64rem}
   .hero__body h1{font-size:clamp(1.92rem,7.9vw,2.3rem);max-width:16ch}
   .hero__aside{gap:.8rem;width:100%}
-  .lead{font-size:.94rem;margin-top:0}
+  .lead{font-size:.94rem;margin-top:.9rem}
   .hero__scrim{background:linear-gradient(180deg,rgba(11,12,15,.72) 0%,rgba(11,12,15,.60) 55%,rgba(11,12,15,.94) 100%)}
   .hero__cta{display:grid;grid-template-columns:1fr;margin-top:0;width:100%}
   .hero__cta .btn{width:100%}
@@ -445,7 +445,7 @@ html[lang="nb"] .hero__body h1,html[lang="nb"] h1,html[lang="nb"] h2,html[lang="
   .pilot__grid{grid-template-columns:1fr}
   .book__row{flex-direction:column;align-items:flex-start;gap:.35rem}
   .book__row dd{white-space:normal;text-align:left}
-  .book__row:last-child dd{text-align:left}
+  .book__row--be dd{text-align:left}
   .dock{display:block;position:fixed;left:.875rem;right:.875rem;bottom:.875rem;z-index:45;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s}
   .dock.on{opacity:1;pointer-events:auto;transform:none}
   .dock .btn{width:100%;box-shadow:0 12px 28px rgba(17,18,20,.26)}
@@ -456,3 +456,17 @@ html[lang="nb"] .hero__body h1,html[lang="nb"] h1,html[lang="nb"] h2,html[lang="
 }
 .roi__currency-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-bottom:1.1rem}
 .roi__fx-note{margin:0;color:var(--ink-2);font-size:.86rem}
+
+.craft-strip h3{margin-bottom:.8rem}
+.tag{display:inline-block;margin-left:.3rem;padding:.05rem .45rem;border:1px dashed var(--ink-3);border-radius:999px;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);vertical-align:middle}
+.book__row--opt{margin-top:.9rem;padding:.9rem 1rem;border:1px dashed var(--rule-strong);border-radius:12px}
+.book__row.book__row--opt dd{font-size:1.1rem;color:var(--ink-2)}
+.mini-phone__qrnote{margin:0;width:100%;padding:.7rem .6rem;border:1px dashed var(--ink-3);border-radius:10px;font-size:.8rem;line-height:1.45;color:var(--ink-2)}
+.hero-deck__head .hero__brand-row{flex-wrap:nowrap;align-items:center}
+.hero-deck__head .hero__brand-row input{border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:.3rem .75rem}
+.hero-deck__head .hero__brand-row input::placeholder{color:rgba(245,242,235,.72)}
+.hero-deck__head .hero__brand-chip{color:rgba(245,242,235,.8)}
+.hero-deck__head .swatch::before,.roi__swatches .swatch::before{opacity:1;width:1rem;height:1rem}
+@media (min-width:60rem){.hero-deck__head .hero__swatches{flex-wrap:nowrap;flex:none}}
+.deck-note{margin:0;padding:.55rem 1.65rem;border-top:1px solid rgba(255,255,255,.09);font-size:.75rem;color:rgba(245,242,235,.66)}
+@media (max-width:59.99rem){.hero-deck__head .hero__brand-row{flex-wrap:wrap}.hero-deck__head .hero__brandbar{padding:.6rem 0}.deck-note{padding:.55rem 1.05rem}}
