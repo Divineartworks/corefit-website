@@ -256,7 +256,7 @@
     sw_fjord: "Fjordbl\u00e5",
     sw_indigo: "Indigo",
     sw_coral: "Korall",
-    stage_aria: "Live forh\u00e5ndsvisning av norsk senterkonsoll og medlemsapp",
+    stage_aria: "Illustrasjon av senterkonsoll og medlemsapp",
     feed_aria: "Siste hendelser fra d\u00f8rsystemet",
     proof_aria: "N\u00f8kkelfakta for norske sentre",
     tabs_aria: "Velg skjermbilde",
