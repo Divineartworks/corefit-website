@@ -244,3 +244,11 @@ def test_guard_catches_mixed_language_mva_in_norwegian_llms_line(tmp_path: Path)
     (tmp_path / "llms.txt").write_text(mixed_llms, encoding="utf-8")
     errs = build.check_dist_guards(tmp_path, is_pages_preview=True, inline_js="var ok = 1;")
     assert any("not MVA-registered" in e and "kr/mnd" in e for e in errs), errs
+
+
+def test_the_site_stores_nothing_on_the_visitors_device() -> None:
+    # The footer says zero cookies, zero tracking. Reading or removing an old key
+    # is fine; writing one is not.
+    js = (ROOT / "src" / "site.js").read_text(encoding="utf-8")
+    for writer in ("setItem(", "document.cookie", "indexedDB", "sessionStorage[", "localStorage["):
+        assert writer not in js, writer

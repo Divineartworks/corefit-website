@@ -635,6 +635,7 @@
       if (history && history.replaceState) {
         var keep = new URLSearchParams();
         if (activeLang === "nb") keep.set("lang", "nb");
+        if (activeAff) keep.set("aff", activeAff);
         var qStr = keep.toString();
         history.replaceState(null, "", location.pathname + (qStr ? "?" + qStr : "") + location.hash);
       }
@@ -1103,15 +1104,16 @@
   var qColor = qs.get("color");
   var qMembers = qs.get("members");
   var qAff = sanitizeAff(qs.get("pp_seller_code") || qs.get("aff") || qs.get("ref"));
-  try {
-    if (qAff) {
-      sessionStorage.setItem("cf_partner_aff", qAff);
-      activeAff = qAff;
-    } else {
-      activeAff = sanitizeAff(sessionStorage.getItem("cf_partner_aff"));
-    }
-  } catch (e) {
-    activeAff = qAff;
+  // The partner code lives in page memory and in the address only. Nothing is
+  // stored on the visitor's device; the key an earlier version wrote is removed.
+  activeAff = qAff;
+  try { sessionStorage.removeItem("cf_partner_aff"); } catch (e) {}
+  if (activeAff) {
+    langLinks.forEach(function (lnk) {
+      var q = new URLSearchParams((lnk.getAttribute("href") || "?").slice(1));
+      q.set("aff", activeAff);
+      lnk.setAttribute("href", "?" + q.toString());
+    });
   }
   if (pilotAff) pilotAff.value = activeAff;
   if (qGym && pilotGym) pilotGym.value = qGym;
