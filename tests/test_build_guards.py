@@ -158,6 +158,16 @@ def test_mobile_inputs_and_lang_switcher_meet_sizing_floor() -> None:
     assert "min-height:2.75rem" in sw_block
 
 
+def test_pilot_buttons_wrap_on_narrow_phones() -> None:
+    css = (ROOT / "src" / "site.css").read_text(encoding="utf-8")
+
+    idx = css.find(".pilot__actions .btn{")
+    assert idx != -1, "missing CSS rule .pilot__actions .btn{"
+    block = css[idx : css.find("}", idx)]
+    assert "white-space:normal" in block
+    assert "max-width:100%" in block
+
+
 @pytest.mark.parametrize("bad_token", build.FORBIDDEN_VAT_TOKENS)
 def test_guard_catches_vat_regression_in_index_llms_and_site_js(tmp_path: Path, bad_token: str) -> None:
     clean_html = '<html lang="en"><body>Pre-rebrand staging preview 937 768 532</body></html>'
