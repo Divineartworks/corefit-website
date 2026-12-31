@@ -168,6 +168,20 @@ def test_pilot_buttons_wrap_on_narrow_phones() -> None:
     assert "max-width:100%" in block
 
 
+def test_form_fields_may_shrink_and_grids_stack_on_tight_screens() -> None:
+    css = (ROOT / "src" / "site.css").read_text(encoding="utf-8")
+
+    for rule in (
+        ".pilot__field,.pilot__field input,.roi__field,.roi__field input{min-width:0}",
+        ".pilot__grid{grid-template-columns:minmax(0,1fr)}",
+        ".roi__grid,.pilot-band__grid,.readiness__cols{grid-template-columns:minmax(0,1fr)}",
+    ):
+        # Last in the file, so no earlier rule for the same element wins over it.
+        assert css.rfind(rule) > css.find(".pilot__grid{display:grid"), rule
+    assert "@media (max-width: 1199px){" in css
+    assert "@media (max-width: 374px){" in css
+
+
 @pytest.mark.parametrize("bad_token", build.FORBIDDEN_VAT_TOKENS)
 def test_guard_catches_vat_regression_in_index_llms_and_site_js(tmp_path: Path, bad_token: str) -> None:
     clean_html = '<html lang="en"><body>Pre-rebrand staging preview 937 768 532</body></html>'

@@ -398,3 +398,13 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 }
 .roi__currency-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-bottom:1.1rem}
 .roi__fx-note{margin:0;color:var(--ink-2);font-size:.86rem}
+
+/* Fit: form fields may shrink to their columns, and the grids stack before they push the page wider than the screen. */
+.pilot__field,.pilot__field input,.roi__field,.roi__field input{min-width:0}
+.pilot__field{align-content:space-between}
+@media (max-width: 1199px){
+  .pilot__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 374px){
+  .roi__grid,.pilot-band__grid,.readiness__cols{grid-template-columns:minmax(0,1fr)}
+}
