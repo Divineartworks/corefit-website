@@ -268,3 +268,16 @@ def test_guard_catches_mixed_language_mva_in_norwegian_llms_line(tmp_path: Path)
     (tmp_path / "llms.txt").write_text(mixed_llms, encoding="utf-8")
     errs = build.check_dist_guards(tmp_path, is_pages_preview=True, inline_js="var ok = 1;")
     assert any("not MVA-registered" in e and "kr/mnd" in e for e in errs), errs
+
+
+def test_the_site_stores_nothing_on_the_visitors_device() -> None:
+    # The footer says zero cookies, zero tracking. The one storage line allowed is
+    # the removal of the key an earlier version wrote; naming a store anywhere else
+    # in the shipped sources is red, however the write is spelled.
+    cleanup = r'(?m)^[ \t]*try \{ sessionStorage\.removeItem\("cf_partner_aff"\); \} catch \(e\) \{\}[ \t]*$'
+    js = (ROOT / "src" / "site.js").read_text(encoding="utf-8")
+    rest, removals = re.subn(cleanup, "", js)
+    assert removals == 1, "the old partner-code key is no longer removed on load"
+    rest += (ROOT / "src" / "index.html").read_text(encoding="utf-8")
+    hit = re.search(r"sessionStorage|localStorage|indexedDB|\.cookie\b|cookieStore|serviceWorker|\bcaches\b", rest)
+    assert not hit, hit and hit.group(0)
