@@ -337,6 +337,8 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 .pilot__field input{min-height:2.85rem;padding:.58rem .85rem;border-radius:10px;border:1px solid var(--rule-strong);background:var(--stone);font-size:1rem}
 .pilot__summary{margin:1.1rem 0;padding:.85rem 1rem;border-radius:10px;background:var(--stone);font-size:.86rem;color:var(--ink-2);line-height:1.5}
 .pilot__actions{display:flex;flex-wrap:wrap;gap:.65rem}
+/* Long Norwegian button labels wrap: unwrapped they set the card wider than a 320 px phone. */
+.pilot__actions .btn{max-width:100%;white-space:normal;text-align:center}
 .pilot__status{min-height:1.35rem;margin:.85rem 0 0;font-size:.85rem;font-weight:600;color:var(--good)}
 
 /* Footer */
@@ -396,3 +398,13 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 }
 .roi__currency-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-bottom:1.1rem}
 .roi__fx-note{margin:0;color:var(--ink-2);font-size:.86rem}
+
+/* Fit: form fields may shrink to their columns, and the grids stack before they push the page wider than the screen. */
+.pilot__field,.pilot__field input,.roi__field,.roi__field input{min-width:0}
+.pilot__field{align-content:space-between}
+@media (max-width: 1199px){
+  .pilot__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 374px){
+  .roi__grid,.pilot-band__grid,.readiness__cols{grid-template-columns:minmax(0,1fr)}
+}
