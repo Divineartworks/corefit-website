@@ -281,3 +281,14 @@ def test_the_site_stores_nothing_on_the_visitors_device() -> None:
     rest += (ROOT / "src" / "index.html").read_text(encoding="utf-8")
     hit = re.search(r"sessionStorage|localStorage|indexedDB|\.cookie\b|cookieStore|serviceWorker|\bcaches\b", rest)
     assert not hit, hit and hit.group(0)
+
+
+def test_unknown_paths_get_a_real_404_page_the_csp_allows() -> None:
+    res = _run_build()
+    assert res.returncode == 0, res.stderr
+
+    dist = ROOT / "dist"
+    not_found = (dist / "404.html").read_text(encoding="utf-8")
+    assert 'href="/"' in not_found and "noindex" in not_found
+    style = re.search(r"<style>(.*?)</style>", not_found, re.S)
+    assert style and build.csp_hash(style.group(1)) in (dist / "_headers").read_text(encoding="utf-8")
