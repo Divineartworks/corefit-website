@@ -423,6 +423,24 @@ def main() -> int:
         print("defect-class guard failed: legacy 08-console-equipment checkbox screenshot forbidden", file=sys.stderr)
         return 1
     (DIST / "index.html").write_text(page, encoding="utf-8")
+    # Without 404.html, Cloudflare Pages answers every unknown path with the home page and HTTP 200.
+    not_found_css = (
+        "body{margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;background:#111214;"
+        "color:#F5F2EB;font-family:system-ui,-apple-system,sans-serif;line-height:1.5}"
+        "a{color:#F5F2EB}a:focus-visible{outline:2px solid #F5F2EB;outline-offset:3px}"
+    )
+    (DIST / "404.html").write_text(
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        '<meta name="robots" content="noindex">\n'
+        f"<title>Page not found — {html.escape(brand)}</title>\n"
+        f"<style>{not_found_css}</style>\n</head>\n<body>\n<main>\n"
+        "<h1>This page isn&rsquo;t here.</h1>\n"
+        "<p>The link may be outdated or mistyped.</p>\n"
+        f'<p><a href="/">Back to {html.escape(brand)}</a></p>\n'
+        "</main>\n</body>\n</html>\n",
+        encoding="utf-8",
+    )
     (DIST / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg" width="64" height="64"'), encoding="utf-8")
     mark = Image.open(ASSETS / "brand" / "corefit-mark-1024.png").convert("RGBA")
     mark.resize((48, 48), Image.Resampling.LANCZOS).save(DIST / "favicon.png", optimize=True)
@@ -482,7 +500,7 @@ def main() -> int:
         encoding="utf-8",
     )
     csp = ("default-src 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; "
-           f"style-src {csp_hash(css)}; script-src {csp_hash(js)}; "
+           f"style-src {csp_hash(css)} {csp_hash(not_found_css)}; script-src {csp_hash(js)}; "
            "base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
     (DIST / "_headers").write_text(
         "/*\n"
