@@ -339,6 +339,7 @@ h3{font-size:clamp(1.12rem,1.45vw,1.32rem);font-weight:800;letter-spacing:-0.024
 .pilot__actions{display:flex;flex-wrap:wrap;gap:.65rem}
 /* Long Norwegian button labels wrap: unwrapped they set the card wider than a 320 px phone. */
 .pilot__actions .btn{max-width:100%;white-space:normal;text-align:center}
+.pilot__contact a,.foot__contact a{display:inline-block;min-height:2.75rem;line-height:2.75rem;font-weight:600;color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 .pilot__status{min-height:1.35rem;margin:.85rem 0 0;font-size:.85rem;font-weight:600;color:var(--good)}
 
 /* Footer */
