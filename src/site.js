@@ -8,10 +8,10 @@
 
   var NB_META = {
     title: "CoreFit \u2013 norsk senterkonsoll og medlemsapp for uavhengige treningssentre",
-    desc: "CoreFit samler norsk senterkonsoll, ubemannet 05:00\u201323:00 d\u00f8rtilgang, gratis medlemsapp og trygg AvtaleGiro/Vipps-overgang for uavhengige treningssentre. Fast lisens fra 4 900 kr/mnd.",
+    desc: "CoreFit samler norsk senterkonsoll, innsjekk med kode i skranken, gratis medlemsapp og import av medlemslisten for uavhengige treningssentre. Fast lisens fra 4 900 kr/mnd.",
     ogLocale: "nb_NO",
     ogTitle: "CoreFit \u2013 appen medlemmene faktisk trener i",
-    ogDesc: "Norsk senterkonsoll, ubemannet d\u00f8rtilgang 05:00\u201323:00 og gratis medlemsapp for uavhengige treningssentre. Fra 4 900 kr/mnd."
+    ogDesc: "Norsk senterkonsoll, innsjekk med kode og gratis medlemsapp for uavhengige treningssentre. Fra 4 900 kr/mnd."
   };
 
   var NB_TEXT = {
@@ -19,7 +19,7 @@
     staging_strong: "Forh\u00e5ndsvisning f\u00f8r navnebytte",
     staging_rest: "CoreFit Gym OS (arbeidstittel) \u00b7 0 % MVA \u2014 BLACKFORGE AS (org.nr 937 768 532) er ikke MVA-registrert",
     nav_product: "Produktet",
-    nav_unmanned: "Ubemannet",
+    nav_operations: "Drift",
     nav_pricing: "Pris & MVA",
     nav_pilot: "Pilot",
     top_pilot_link: "Pilot-tilgang",
@@ -29,23 +29,23 @@
     contact_btn: "Ta kontakt",
     hero_eyebrow: "Norsk senterdrift \u00b7 150\u20131\u00a0500 medlemmer",
     hero_h1: "Appen medlemmene faktisk trener\u00a0i.",
-    hero_lead: "CoreFit gir deg norsk senterkonsoll, ubemannet 05:00\u201323:00 d\u00f8rtilgang og en gratis medlemsapp i ditt eget navn \u2014 med parallell overgang fra dagens AvtaleGiro og Vipps.",
+    hero_lead: "CoreFit gir deg norsk senterkonsoll, innsjekk i skranken med en kode som byttes hvert 30. sekund og en gratis medlemsapp i ditt eget navn.",
     hero_cta_1: "Se konsoll & app",
     hero_cta_2: "Pris & regnestykke",
     hero_brand_label: "Test med ditt senternavn",
-    hero_door_open: "D\u00f8r 05:00\u201323:00 \u00b7 \u00c5pen",
-    hero_unlock_btn: "Test d\u00f8r\u00e5pning",
+    hero_door_open: "Skranke \u00b7 Innsjekk",
+    hero_checkin_btn: "Test en innsjekk",
     kpi_members: "Aktive medlemmer",
     kpi_members_sub: "+14 siste 30 d",
     kpi_checkins: "Innsjekk i dag",
-    kpi_churn: "14d frafallsvarsel",
+    kpi_churn: "Trener sjeldnere",
     kpi_churn_sub: "Klar for oppf\u00f8lging",
-    feed_1: "30s engangskode \u00b7 Salto KS",
-    feed_2: "QR-innsjekk \u00b7 Unloc",
+    feed_1: "30 sek kode \u00b7 skranken",
+    feed_2: "QR-innsjekk \u00b7 skranken",
     feed_3_b: "Utl\u00f8pt medlemskap",
-    feed_3_em: "Avvist automatisk",
-    feed_ok: "\u00c5pnet",
-    feed_warn: "Sperret",
+    feed_3_em: "Avvist ved innsjekk",
+    feed_ok: "Sjekket inn",
+    feed_warn: "Avvist",
     member_free: "Medlemsapp \u00b7 Gratis",
     member_tag: "Aktiv \u00f8kt \u00b7 Skr\u00e5benk manualer",
     member_badge: "Neste reelle vekt i stativet",
@@ -53,33 +53,34 @@
     member_rest_init: "Hvile 02:45 \u00b7 Offline sikret",
     proof_1_dt: "Fast lisens \u00b7 gratis app",
     proof_1_dd: "Fra 4 900 kr/mnd",
-    proof_2_dt: "Ubemannet drift",
-    proof_3_dt: "Trygt systembytte",
-    proof_3_dd: "AvtaleGiro & Vipps uten inntektsstopp",
+    proof_2_dt: "Innsjekk i skranken",
+    proof_3_dt: "Medlemslisten din",
+    proof_3_dd: "CSV-import med forh\u00e5ndsvisning",
     proof_4_dt: "Norsk p\u00e5 gulvet",
     proof_4_dd: "254 \u00f8velser \u00b7 import fra Strong & Hevy",
-    studio_eyebrow: "Ekte norsk programvare \u00b7 ingen innloggingsvegg",
+    studio_eyebrow: "Interaktiv forh\u00e5ndsvisning \u00b7 uten innlogging",
     studio_h2: "Forh\u00e5ndsvis konsollen og medlemsflyten \u2014 f\u00f8r dere booker \u00e9n\u00a0samtale.",
     studio_lead: "Bytt mellom skjermene under slik b\u00e5de senteret og medlemmene bruker dem hver dag.",
-    tab_1_b: "01 \u00b7 Innsjekk & d\u00f8r 05\u201323",
-    tab_1_s: "30 sek engangskode mot Unloc, Salto KS & Shelly",
+    tab_1_b: "01 \u00b7 Innsjekkskode",
+    tab_1_s: "Ny kode hvert 30. sekund",
     tab_2_b: "02 \u00b7 Aktiv styrke\u00f8kt",
     tab_2_s: "Skivekalkulator, hviletimer og ny rekord i gull",
     tab_3_b: "03 \u00b7 \u00d8ktkvittering & 26 kg",
     tab_3_s: "Neste reelle vekt som finnes i stativet",
     tab_4_b: "04 \u00b7 Historikk-import",
-    tab_4_s: "Strong, Hevy & FitNotes uten \u00e5 miste loggen",
+    tab_4_s: "Ta med eksport fra Strong, Hevy og FitNotes",
     tab_5_b: "05 \u00b7 Utstyrsprofil i konsollen",
-    tab_5_s: "Medlemmene ser kun \u00f8velser for deres utstyr",
-    tour_door_open: "\u00c5pne ytterd\u00f8r n\u00e5",
+    tab_5_s: "Medlemmene kan filtrere \u00f8velser p\u00e5 utstyret deres",
     tour_otp_rotate: "Ny kode",
-    tour_door_msg: "Klar \u00b7 Signert webhook mot Unloc / Salto KS",
-    cap_1_k: "Ubemannet kl. 05:30",
-    cap_1_h: "Rask innsjekk uten krangel med l\u00e5sen.",
-    cap_1_p: "Engangskode og QR roterer hvert 30. sekund, slik at gamle skjermbilder aldri slipper noen inn. Utl\u00f8pte medlemskap sperres automatisk, og godkjente d\u00f8rhendelser sendes signert til Unloc, Salto KS eller Shelly-rel\u00e9.",
-    cap_1_l1: "Oslo-tidssone med egne \u00e5pningstider per d\u00f8r",
-    cap_1_l2: "15 sek anti-passback og offline n\u00f8dkode-plan",
-    cap_1_l3: "Full hendelseslogg synlig i senterkonsollen",
+    tour_code_msg: "Hver kode virker \u00e9n gang",
+    kpi_checkins_sub: "QR eller tekstkode",
+    proof_2_dd: "QR-kode som byttes hvert 30. sekund",
+    cap_1_k: "I skranken",
+    cap_1_h: "En innsjekkskode som byttes hvert 30. sekund.",
+    cap_1_p: "Medlemsappen viser en QR-kode og en tekstkode som byttes hvert 30. sekund. De ansatte skanner eller taster den inn i senterkonsollen, og hver kode virker \u00e9n gang.",
+    cap_1_l1: "Ny kode hvert 30. sekund",
+    cap_1_l2: "Hver kode virker \u00e9n gang",
+    cap_1_l3: "Innsjekkene vises i senterkonsollen",
     tour_wo_pill: "Markl\u00f8ft \u00b7 Sett 3/4",
     tour_wo_sub: "Foresl\u00e5tt arbeidsvekt (20 kg olympisk stang)",
     tour_log_btn: "Logg sett \u00b7 start hvile",
@@ -98,42 +99,42 @@
     cap_3_p: "Medlemmet f\u00e5r en ren oppsummering med nye rekorder f\u00f8rst, totalvolum mot sist og neste vekt som faktisk finnes i manualstativet \u2014 26 kg, ikke teoretiske 26,5 kg.",
     cap_3_l1: "Beregnet 1RM og progresjonskurve per \u00f8velse",
     cap_3_l2: "\u00c5rsoppsummering i senterets egen profilfarge",
-    cap_3_l3: "Synlig fremgang som reduserer medlemsfrafall",
+    cap_3_l3: "Fremgang medlemmene kan se",
     tour_imp_pill: "CSV \u00b7 30 sek",
-    tour_imp_dedup: "Duplikatsikret \u00b7 0 tapte rekorder \u00b7 1-klikks angring",
-    tour_imp_status: "Gratis for alle medlemmer \u2014 full GDPR Art. 20-eksport",
-    cap_4_k: "Null friksjon ved bytte",
-    cap_4_h: "Medlemmene tar med fem \u00e5rs logg p\u00e5 30 sekunder.",
-    cap_4_p: "Duplikatsikret import fra Strong, Hevy og FitNotes gjenkjenner 258 av 323 vanlige \u00f8velsesnavn automatisk \u2014 med forh\u00e5ndsvisning og 1-klikks angring, slik at lojale l\u00f8ftere slipper \u00e5 starte p\u00e5 null.",
+    tour_imp_dedup: "Forh\u00e5ndsvisning f\u00f8rst \u00b7 allerede importerte \u00f8kter hoppes over",
+    tour_imp_status: "Gratis for alle medlemmer",
+    cap_4_k: "Bytte av app",
+    cap_4_h: "Medlemmene tar med seg treningsloggen.",
+    cap_4_p: "Import fra Strong, Hevy og FitNotes, med forh\u00e5ndsvisning f\u00f8r noe lagres, slik at erfarne l\u00f8ftere slipper \u00e5 starte p\u00e5 null.",
     cap_4_l1: "Forh\u00e5ndsvisning f\u00f8r import lagres",
     cap_4_l2: "Gratis for alle medlemmer \u2014 ingen betalingsmur i appen",
-    cap_4_l3: "Full eksportrett for b\u00e5de senter og medlem",
+    cap_4_l3: "Medlemmene kan laste ned egne data som CSV",
     equip_eyebrow: "Utstyrsprofil \u00b7",
-    equip_unit: "aktive \u00f8velser i appen",
-    equip_hint: "Trykk for \u00e5 sl\u00e5 utstyr av eller p\u00e5 \u2014 medlemsappen filtrerer seg umiddelbart:",
+    equip_unit: "\u00f8velser passer filteret",
+    equip_hint: "Sl\u00e5 utstyr av og p\u00e5 for \u00e5 se hva filteret \u00abP\u00e5 mitt senter\u00bb ville vist:",
     eq_1: "Manualstativ 2\u201350 kg (2 kg steg)",
     eq_2: "Kneb\u00f8ystativ & olympisk stang",
     eq_3: "Kabelt\u00e5rn & nedtrekk",
     eq_4: "Beinpress & plate-loaded",
     eq_5: "Kardio \u00b7 m\u00f8lle & SkiErg",
-    equip_sync_lbl: "Synkronisert til medlemsapp",
+    equip_sync_lbl: "Filteret \u00abP\u00e5 mitt senter\u00bb i medlemsappen",
     cap_5_k: "Senterkonsoll \u00b7 Utstyr & profil",
-    cap_5_h: "Tilpasset akkurat det som st\u00e5r i ditt lokale.",
-    cap_5_p: "Sl\u00e5 av og p\u00e5 stenger, stativer, kabelmaskiner og kondisjon \u00e9n gang. Alle programmer og \u00f8velser i medlemsappen tilpasses automatisk til utstyret p\u00e5 deres gulv.",
+    cap_5_h: "Utstyret deres som filter for medlemmene.",
+    cap_5_p: "Velg hvilke stenger, stativer, kabelmaskiner og kondisjonsapparater dere har. Medlemmene kan filtrere \u00f8velsene p\u00e5 det utstyret i appen.",
     cap_5_l1: "Eget senternavn, logo og profilfarge i hele appen",
-    cap_5_l2: "14-dagers frafallsoversikt og \u00e9n-klikk invitasjonslenke",
+    cap_5_l2: "Liste over medlemmer som trener sjeldnere, og invitasjonslenker",
     cap_5_l3: "M\u00e5nedlig MVA-oversikt til regnskapsf\u00f8reren, som CSV-fil",
-    ops_eyebrow: "Bygget for norsk virkelighet",
-    ops_h2: "Bygget for ubemannet drift kl.\u00a005:30 \u2014 testet p\u00e5 din d\u00f8r f\u00f8r\u00a0oppstart.",
-    ops_lead: "To ting stopper norske sentereiere fra \u00e5 bytte leverand\u00f8r: frykt for hull i AvtaleGiro-innbetalingene og frykt for at ytterd\u00f8ra svikter om morgenen. Vi l\u00f8ser begge f\u00f8r gammelt system skrus av.",
-    rule_1_h: "AvtaleGiro & Vipps uten inntektsstopp",
-    rule_1_p: "Parallell overgangsplan: eksisterende AvtaleGiro-fullmakter, MOD10 KID-grunnlag og Vipps Faste Betalinger kartlegges og verifiseres f\u00f8r dere skrur av gammel leverand\u00f8r. 3 dagers sk\u00e5nsom purrefrist hindrer un\u00f8dvendig d\u00f8rstengning ved forsinket trekk.",
-    rule_2_h: "Ubemannet 05:00\u201323:00 med dokumentert n\u00f8dplan",
-    rule_2_p: "Styr \u00e5pningstider i Oslo-tid direkte i konsollen. Signerte webhooks mot Unloc, Salto KS og Shelly kombinert med lokal offline-reserve og vakttelefon i appen hvis internett p\u00e5 senteret faller ut.",
+    ops_eyebrow: "P\u00e5 treningsgulvet",
+    ops_h2: "Satt opp for ditt senter, ikke en kjedemal.",
+    ops_lead: "Start med medlemslisten og innsjekk i skranken. CoreFit flytter ikke AvtaleGiro-avtaler.",
+    rule_1_h: "Ta med medlemslisten",
+    rule_1_p: "Importer medlemmer fra en CSV-fil, med forh\u00e5ndsvisning f\u00f8r noe lagres. Angrer du importen, trekkes invitasjonene den opprettet tilbake.",
+    rule_2_h: "Innsjekk i skranken",
+    rule_2_p: "Medlemmet viser QR-koden eller tekstkoden i appen, og de ansatte skanner eller taster den inn i konsollen. Koden byttes hvert 30. sekund og virker \u00e9n gang.",
     rule_3_h: "Senteret ditt. Ikke en amerikansk kjede.",
-    rule_3_p: "Medlemmene m\u00f8ter ditt senternavn, din profilfarge og kun \u00f8velser som kan gj\u00f8res p\u00e5 utstyret dere faktisk eier \u2014 enten dere har bemanning p\u00e5 kvelden eller driver helubemannet i distriktet.",
-    rule_4_h: "Ren norsk bokm\u00e5l & null innl\u00e5sing",
-    rule_4_p: "Hver knapp, \u00f8velse, kvittering og faktura p\u00e5 naturlig norsk bokm\u00e5l. Direkte kontakt med teamet i Norge \u2014 og full rett til \u00e5 eksportere egne medlems- og regnskapsdata n\u00e5r som helst.",
+    rule_3_p: "Medlemmene m\u00f8ter ditt senternavn og din profilfarge, og kan filtrere \u00f8velsene p\u00e5 utstyret dere eier.",
+    rule_4_h: "Norsk bokm\u00e5l",
+    rule_4_p: "Appen og konsollen finnes p\u00e5 norsk bokm\u00e5l. Medlemmene kan laste ned egne data som CSV, og den m\u00e5nedlige MVA-oversikten kommer som CSV-fil.",
     rack_eyebrow: "Detaljene som gj\u00f8r at medlemmene blir",
     rack_sr_instead: "I stedet for ",
     rack_lead: "En blind 2,5 kg-regel gj\u00f8r 24 kg manualer om til 26,5 kg \u2014 en vekt som ikke finnes. CoreFit l\u00e6rer manualstativet fra \u00f8ktene som logges og foresl\u00e5r neste reelle vekt: 24 blir 26, 22,5 blir 25.",
@@ -152,9 +153,9 @@
     shelf_f1_dd: "70 % (ca. 126 kr/boks)",
     shelf_f2_dt: "Nullpunkt for Vekst-lisens",
     shelf_f2_dd: "47 bokser/mnd (0 % MVA)",
-    shelf_f3_dt: "Norsk MVA & sporbarhet",
+    shelf_f3_dt: "Norsk MVA & batcher",
     shelf_f3_dd: "15 % MVA \u00b7 batch- & utl\u00f8pssperre",
-    shelf_cta: "Be om batch-COA i piloten",
+    shelf_cta: "Sp\u00f8r om kosttilskudd i piloten",
     shelf_note: "Privat pilotforh\u00e5ndsvisning \u2014 eget domene, valgfrie kosttilskudd og konsolltilgang klargj\u00f8res ved pilotoppstart.",
     roi_eyebrow: "\u00c5pne norske priser \u00b7 ingen skjulte tillegg",
     roi_h2: "Fast lisens og \u00e6rlig regnestykke for ditt\u00a0senter.",
@@ -163,18 +164,18 @@
     t1_cap: "Inntil 300 medlemmer",
     t2_h: "Vekst",
     t2_cap: "300\u2013900 medlemmer",
-    t3_h: "Flere sentre",
+    t3_h: "Stort",
     t3_cap: "900+ medlemmer",
     tier_unit: "kr/mnd (0 % MVA)",
     t1_l1: "Gratis medlemsapp p\u00e5 norsk (ubegrenset bruk)",
     t1_l2: "Senterkonsoll, medlemsregister & utstyrsprofil",
     t1_l3: "Innsjekk med 30 sek engangskode + import fra Strong/Hevy",
-    t2_l1: "Alt i Start + ubemannet d\u00f8rtilgang (05:00\u201323:00)",
+    t2_l1: "Alt i Start",
     t2_l2: "Eget senternavn, logo og profilfarge i hele appen",
     t2_l3: "Valgfri 70/30-deling p\u00e5 kosttilskudd i resepsjon/app",
-    t3_l1: "Alt i Vekst p\u00e5 tvers av flere lokasjoner",
-    t3_l2: "Signerte webhooks til d\u00f8rsystem og m\u00e5nedlig MVA-oversikt (CSV)",
-    t3_l3: "Prioritert norsk overf\u00f8ringshjelp for AvtaleGiro & Vipps",
+    t3_l1: "Alt i Vekst",
+    t3_l2: "M\u00e5nedlig MVA-oversikt som CSV-fil",
+    t3_l3: "Hjelp med import av medlemslisten",
     roi_reset: "Tilbakestill",
     roi_slider_lbl: "Aktive medlemmer i ditt senter",
     roi_mva_lbl: "Simuler fremtidig 25 % ikke-fradragsberettiget mva etter MVA-registrering (mval. \u00a7 3-8 \u2014 i dag 0 % MVA)",
@@ -184,7 +185,7 @@
     roi_copy: "Kopier delbar lenke",
     book_ret_dt: "Beholdt medlemsinntekt",
     book_supp_dt: "Valgfri 70 % andel av kosttilskudd",
-    book_net_dt: "Beregnet netto gevinst etter lisens",
+    book_net_dt: "Beregnet netto gevinst etter lisens, inkl. valgfritt salg av kosttilskudd",
     book_be_dt: "Nullpunkt for gratis app",
     roi_fx_note: "Viser norsk pakke (NOK) · velg USD / GBP / EUR for veiledende omregning",
     roi_foot: "Tallgrunnlag: 653 kr/mnd norsk gjennomsnittspris (SATS Q1 2026), 4 % \u00e5rlig frafallsreduksjon, valgfri 15 % kj\u00f8psandel p\u00e5 1 boks/mnd med 180 kr dekningsbidrag (70/30-deling). 0 % MVA \u2014 BLACKFORGE AS er ikke MVA-registrert (org.nr 937 768 532) frem til lovp\u00e5lagt grense (mval. \u00a7 2-1). Fordi treningsmedlemskap er mva-unntatt (mval. \u00a7 3-8), kan du sl\u00e5 p\u00e5 bryteren over for \u00e5 simulere fremtidig kontantkostnad inkl. 25 % ikke-fradragsberettiget mva etter registrering. Illustrativt regneeksempel \u2014 ikke garantert utfall.",
@@ -192,25 +193,25 @@
     ready_h2: "Det som kj\u00f8rer i dag \u2014 og det som settes opp med ditt\u00a0senter.",
     ready_live_h: "Bygget og klargjort for pilotsentre",
     ready_l1: "Norsk medlemsapp med 254 \u00f8velser, 26 kg-stativlogikk og offline-lagring",
-    ready_l2: "Senterkonsoll med utstyrsprofil, frafallsvarsel og egen farge/logo",
-    ready_l3: "Ubemannet d\u00f8rtilgang 05:00\u201323:00 (Oslo-tid), 30s kode & signerte webhooks",
-    ready_l4: "Duplikatsikret import fra Strong, Hevy og FitNotes med 1-klikks angring",
+    ready_l2: "Senterkonsoll med utstyrsprofil, liste over medlemmer i faresonen og egen farge/logo",
+    ready_l3: "Innsjekk i skranken med en kode som byttes hvert 30. sekund",
+    ready_l4: "Import fra Strong, Hevy og FitNotes med forh\u00e5ndsvisning",
     ready_l5: "M\u00e5nedlig MVA-oversikt som CSV-fil, settes opp sammen med dere ved oppstart. CoreFit sender ikke EHF-faktura for senteret",
     ready_pilot_h: "Skreddersys i pilotoppstart",
-    pilot_l1: "Parallell kartlegging av deres AvtaleGiro & Vipps Faste Betalinger",
-    pilot_l2: "Fysisk d\u00f8rtest mot deres eksisterende Unloc, Salto KS eller Shelly-rel\u00e9",
+    pilot_l1: "Gjennomgang av dagens faste betalinger. CoreFit flytter ikke AvtaleGiro-avtaler",
+    pilot_l2: "Oppsett av innsjekk i skranken",
     pilot_l3: "App Store & Google Play-utrulling (nettapp virker i dag uten nedlasting)",
     pilot_l4: "Valgfri 70/30 kosttilskudd-utlevering i resepsjon eller skap",
     pilot_aria: "Pilot-oppsett for ditt senter",
     pilot_eyebrow: "Privat pilotforh\u00e5ndsvisning \u00b7 Faste pilotvilk\u00e5r i Norge",
     pilot_h2: "Klargj\u00f8r en uforpliktende pilot for ditt\u00a0senter.",
-    pilot_lead: "Privat pilotforh\u00e5ndsvisning \u2014 eget domene og konsolltilgang klargj\u00f8res ved pilotoppstart. Personlig oppsett, utstyrsprofil og null nedetid ved overgang. Fyll inn senternavn for \u00e5 kopiere et ferdig oppsett eller \u00e5pne skreddersydd forh\u00e5ndsvisning.",
+    pilot_lead: "Privat pilotforh\u00e5ndsvisning \u2014 eget domene og konsolltilgang klargj\u00f8res ved pilotoppstart. Personlig oppsett, utstyrsprofil og import av medlemslisten. Fyll inn senternavn for \u00e5 kopiere et ferdig oppsett eller \u00e5pne en skreddersydd demo.",
     lbl_org: "Kommune eller org.nr (valgfritt)",
     pilot_copy_btn: "Kopier ferdig pilot-oppsett",
     pilot_demo_btn: "\u00c5pne skreddersydd demo",
     foot_disclosure: "Forh\u00e5ndsvisning f\u00f8r navnebytte \u00b7 CoreFit Gym OS (arbeidstittel; BLACKFORGE AS driver ikke corefit.no) \u00b7 0 % MVA \u2014 BLACKFORGE AS er ikke MVA-registrert (org.nr 937 768 532). Privat pilotforh\u00e5ndsvisning \u2014 eget domene og konsolltilgang klargj\u00f8res ved pilotoppstart.",
     foot_disclosure_prod: "Drevet av BLACKFORGE AS (org.nr 937 768 532 \u00b7 0 % MVA \u2014 ikke MVA-registrert inntil lovp\u00e5lagt grense).",
-    foot_note: "Bygget i Norge for uavhengige treningssentre. Skjermbildene i produktturen er ekte opptak fra appen og konsollen; arkitekturbildene er illustrert med KI. Ingen informasjonskapsler, ingen sporing.",
+    foot_note: "Bygget i Norge for uavhengige treningssentre. Produktvisningene p\u00e5 denne siden er illustrasjoner; arkitekturbildene er laget med KI. Ingen informasjonskapsler, ingen sporing.",
     foot_tour: "Interaktiv produkttur",
     foot_pilot: "Pilot-tilgang (konsoll & app)",
     foot_app: "Medlemsapp (logg inn)",
@@ -241,10 +242,10 @@
     sw_indigo: "Indigo",
     sw_coral: "Korall",
     stage_aria: "Live forh\u00e5ndsvisning av norsk senterkonsoll og medlemsapp",
-    feed_aria: "Siste hendelser fra d\u00f8rsystemet",
+    feed_aria: "Siste innsjekker",
     proof_aria: "N\u00f8kkelfakta for norske sentre",
     tabs_aria: "Velg skjermbilde",
-    sim_checkin_aria: "Interaktiv forh\u00e5ndsvisning av 30 sekunders d\u00f8rinnsjekk",
+    sim_checkin_aria: "Interaktiv forh\u00e5ndsvisning av innsjekkskode som byttes hvert 30. sekund",
     sim_workout_aria: "Interaktiv skivekalkulator og settlogging",
     sim_receipt_aria: "Interaktiv kvittering og stativtrinn-kalkulator",
     sim_import_aria: "Interaktiv forh\u00e5ndsvisning av treningsimport",
@@ -684,13 +685,13 @@
         ? fmtNum(baseNok) + " kr/mnd (" + fmtNum(Math.round(baseNok * 1.25)) + " kr inkl. 25 % simulert MVA)"
         : fmtNum(baseNok) + " kr/mnd (0 % MVA \u2014 ikke MVA-registrert)";
       var affNb = activeAff ? " \u00b7 selgerkode " + activeAff : "";
-      pilotSummary.textContent = "Valgt st\u00f8rrelse: " + fmtNum(m) + " medlemmer \u00b7 veiledende lisens " + licNb + (netText ? " \u00b7 estimert nettoeffekt " + netText : "") + affNb + ".";
+      pilotSummary.textContent = "Valgt st\u00f8rrelse: " + fmtNum(m) + " medlemmer \u00b7 veiledende lisens " + licNb + (netText ? " \u00b7 estimert nettoeffekt inkl. kosttilskudd " + netText : "") + affNb + ".";
     } else {
       var licEn = mvaOn
         ? fmtNum(baseNok) + " NOK/mo (" + fmtNum(Math.round(baseNok * 1.25)) + " NOK incl. 25% modeled VAT)"
         : fmtNum(baseNok) + " NOK/mo (0% VAT/MVA \u2014 not VAT-registered)";
       var affEn = activeAff ? " \u00b7 partner code " + activeAff : "";
-      pilotSummary.textContent = "Selected size: " + fmtNum(m) + " members \u00b7 guide license " + licEn + (netText ? " \u00b7 estimated net gain " + netText : "") + affEn + ".";
+      pilotSummary.textContent = "Selected size: " + fmtNum(m) + " members \u00b7 guide license " + licEn + (netText ? " \u00b7 estimated net gain incl. supplement sales " + netText : "") + affEn + ".";
     }
   }
 
@@ -713,14 +714,14 @@
         "Senter: " + gymName + (orgVal ? " (" + orgVal + ")" : ""),
         "Medlemmer: " + m,
         "Mva-grunnlag: " + (includeUnrecoverableMva() ? "Fremtidig 25 % ikke-fradragsberettiget mva simulert (mval. \u00a7 3-8)" : "0 % MVA \u2014 BLACKFORGE AS er ikke MVA-registrert (mval. \u00a7 2-1)"),
-        "Estimert nettoeffekt: " + (elNetKr ? elNetKr.textContent.trim() : "se regnestykke"),
+        "Estimert nettoeffekt (inkl. valgfritt salg av kosttilskudd): " + (elNetKr ? elNetKr.textContent.trim() : "se regnestykke"),
         "Skreddersydd forh\u00e5ndsvisning: " + demoUrl
       ] : [
         "CoreFit pilot request",
         "Gym: " + gymName + (orgVal ? " (" + orgVal + ")" : ""),
         "Members: " + m,
         "VAT/MVA basis: " + (includeUnrecoverableMva() ? "Future 25% non-deductible VAT modeled (mval. \u00a7 3-8)" : "0% VAT/MVA \u2014 BLACKFORGE AS is not VAT-registered (mval. \u00a7 2-1)"),
-        "Estimated net gain: " + (elNetKr ? elNetKr.textContent.trim() : "see ROI calculator"),
+        "Estimated net gain (incl. optional supplement sales): " + (elNetKr ? elNetKr.textContent.trim() : "see ROI calculator"),
         "Branded preview: " + demoUrl
       ];
       if (activeAff) briefLines.push((isNb ? "Selgerkode: " : "Partner code: ") + activeAff);
@@ -762,13 +763,13 @@
   }
 
   // Round 2 interactive hero simulators
-  var unlockBtn = d.getElementById("hero-unlock-btn");
+  var checkinBtn = d.getElementById("hero-checkin-btn");
   var doorFeed = d.getElementById("hero-door-feed");
   var doorPill = d.getElementById("hero-door-status");
   var checkinsEl = d.getElementById("hero-checkins-count");
   var checkins = 186;
-  if (unlockBtn && doorFeed) {
-    unlockBtn.addEventListener("click", function () {
+  if (checkinBtn && doorFeed) {
+    checkinBtn.addEventListener("click", function () {
       var isNb = activeLang === "nb";
       checkins += 1;
       if (checkinsEl) checkinsEl.textContent = String(checkins);
@@ -779,8 +780,8 @@
       var gymLabel = activeGym || (isNb ? "Eiertest" : "Owner test");
       var sp = d.createElement("span"); sp.className = "num"; sp.textContent = hh + ":" + mm;
       var b = d.createElement("b"); b.textContent = gymLabel + " (test)";
-      var em = d.createElement("em"); em.textContent = isNb ? "30s engangskode \u00b7 Salto KS" : "30s one-time code \u00b7 Salto KS";
-      var i = d.createElement("i"); i.className = "ok"; i.textContent = isNb ? "\u00c5pnet" : "Granted";
+      var em = d.createElement("em"); em.textContent = isNb ? "30 sek kode \u00b7 skranken" : "30s code \u00b7 front desk";
+      var i = d.createElement("i"); i.className = "ok"; i.textContent = isNb ? "Sjekket inn" : "Checked in";
       li.appendChild(sp); li.appendChild(b); li.appendChild(em); li.appendChild(i);
       doorFeed.insertBefore(li, doorFeed.firstChild);
       while (doorFeed.children.length > 3) doorFeed.removeChild(doorFeed.lastChild);
@@ -788,9 +789,9 @@
         doorPill.classList.add("is-pulse");
         setTimeout(function () { doorPill.classList.remove("is-pulse"); }, 900);
       }
-      unlockBtn.textContent = isNb ? "D\u00f8r \u00e5pnet \u2713" : "Door unlocked \u2713";
+      checkinBtn.textContent = isNb ? "Sjekket inn \u2713" : "Checked in \u2713";
       setTimeout(function () {
-        unlockBtn.textContent = activeLang === "nb" ? NB_TEXT.hero_unlock_btn : EN_TEXT.hero_unlock_btn;
+        checkinBtn.textContent = activeLang === "nb" ? NB_TEXT.hero_checkin_btn : EN_TEXT.hero_checkin_btn;
       }, 1800);
     });
   }
@@ -865,7 +866,7 @@
           ? "Oppdatert \u00b7 " + total + " \u00f8velser"
           : "Updated \u00b7 " + total + " lifts";
       } else {
-        equipSyncEl.textContent = "Live \u00b7 0 ms";
+        equipSyncEl.textContent = activeLang === "nb" ? "Eksempel" : "Example";
       }
     }
   }
@@ -884,17 +885,15 @@
   // Round 3 interactive Band 2 mini-screens
   var otpEl = d.getElementById("tour-otp-code");
   var otpTtlEl = d.getElementById("tour-otp-ttl");
-  var tourOpenBtn = d.getElementById("tour-door-open");
   var tourRotBtn = d.getElementById("tour-otp-rotate");
-  var tourDoorMsg = d.getElementById("tour-door-msg");
   var otpPool = ["992M-HXXW", "418K-NTRV", "735P-QFJM", "209B-WLCX"];
   var otpIdx = 0;
   var otpSec = 28;
   function renderOtpTtl() {
     if (!otpTtlEl) return;
     otpTtlEl.textContent = activeLang === "nb"
-      ? "Ny kode om " + otpSec + " sek \u00b7 Anti-passback aktiv"
-      : "New code in " + otpSec + "s \u00b7 Anti-passback on";
+      ? "Ny kode om " + otpSec + " sek"
+      : "New code in " + otpSec + "s";
   }
   function rotateOtp() {
     otpIdx = (otpIdx + 1) % otpPool.length;
@@ -910,23 +909,6 @@
     }, 1000);
   }
   if (tourRotBtn) tourRotBtn.addEventListener("click", rotateOtp);
-  if (tourOpenBtn) {
-    tourOpenBtn.addEventListener("click", function () {
-      var isNb = activeLang === "nb";
-      tourOpenBtn.classList.add("is-done");
-      tourOpenBtn.textContent = isNb ? "D\u00f8r \u00e5pnet (Salto KS) \u2713" : "Door unlocked (Salto KS) \u2713";
-      if (tourDoorMsg) {
-        tourDoorMsg.textContent = isNb
-          ? "Signert hendelse logget i konsollen for " + (activeGym || defaultGymShort()) + "."
-          : "Signed event logged in console for " + (activeGym || defaultGymShort()) + ".";
-      }
-      setTimeout(function () {
-        tourOpenBtn.classList.remove("is-done");
-        tourOpenBtn.textContent = activeLang === "nb" ? NB_TEXT.tour_door_open : EN_TEXT.tour_door_open;
-      }, 2200);
-    });
-  }
-
   var barBtns = d.querySelectorAll(".mini-chip[data-bar-kg]");
   var barTotal = d.getElementById("tour-bar-total");
   var barPlates = d.getElementById("tour-bar-plates");
@@ -1005,14 +987,14 @@
   var activeImpSrc = "strong";
   var impMap = {
     en: {
-      "strong": ["Strong export \u00b7 412 workouts found", "258 / 323 lifts"],
-      "hevy": ["Hevy CSV \u00b7 318 workouts found", "264 / 310 lifts"],
-      "fitnotes": ["FitNotes CSV \u00b7 520 workouts found", "241 / 285 lifts"]
+      "strong": ["Strong export \u00b7 example", "Preview first"],
+      "hevy": ["Hevy export \u00b7 example", "Preview first"],
+      "fitnotes": ["FitNotes export \u00b7 example", "Preview first"]
     },
     nb: {
-      "strong": ["Strong eksport \u00b7 412 \u00f8kter funnet", "258 / 323 \u00f8velser"],
-      "hevy": ["Hevy CSV \u00b7 318 \u00f8kter funnet", "264 / 310 \u00f8velser"],
-      "fitnotes": ["FitNotes CSV \u00b7 520 \u00f8kter funnet", "241 / 285 \u00f8velser"]
+      "strong": ["Strong eksport \u00b7 eksempel", "Forh\u00e5ndsvisning"],
+      "hevy": ["Hevy eksport \u00b7 eksempel", "Forh\u00e5ndsvisning"],
+      "fitnotes": ["FitNotes eksport \u00b7 eksempel", "Forh\u00e5ndsvisning"]
     }
   };
   function renderImp() {
