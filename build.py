@@ -265,8 +265,8 @@ def build_json_ld(brand: str, site_url: str, *, is_pages_preview: bool) -> str:
         "operatingSystem": "Web, iOS, Android",
         "inLanguage": ["en", "nb"],
         "description": (
-            "English-first multi-tenant operating system for independent gyms — "
-            "combining an operator console, unmanned 05:00–23:00 door access, "
+            "English-first operating system for independent gyms — "
+            "an operator console, front-desk check-in codes, "
             "and a free white-labeled member app. Norway (NO) is the first localized CountryPack."
         ),
         "offers": {
@@ -387,9 +387,7 @@ def main() -> int:
         '<html lang="en">',
         'data-lang="en"',
         'data-lang="nb"',
-        "05:00–23:00",
-        "AvtaleGiro",
-        "Vipps",
+        "CoreFit does not move AvtaleGiro mandates",
         "4,900",
         "4 900",
         'href="#produkt"',
@@ -404,9 +402,9 @@ def main() -> int:
         'step="1"',
         "scroll-margin-top",
         "nordic-hero",
-        "unmanned-door",
+        "chalk",
         "reception-shelf",
-        'id="hero-unlock-btn"',
+        'id="hero-checkin-btn"',
         'id="hero-logset-btn"',
         "data-equip-sim",
         'data-tour-sim="checkin"',
@@ -455,32 +453,43 @@ def main() -> int:
         surface_block = (
             f"## Deployment Status (Pre-Rebrand Staging Preview)\n"
             f"- This Cloudflare Pages preview hosts the Norway (`NO`) pilot showcase ahead of custom global Gym OS domain cutover (`BLACKFORGE AS` does not operate `corefit.no`).\n"
-            f"- [Staging Showcase & ROI Simulator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, and ROI calculator.\n"
+            f"- [Staging Showcase & ROI Simulator]({site_url}/): Interactive product preview, white-label theme switcher, and ROI calculator.\n"
             f"- Member PWA & Operator Console URLs are provisioned per tenant on custom domains at pilot onboarding (staging preview hosts withheld from public production directory).\n"
             f"- [XML Sitemap]({site_url}/sitemap.xml): Public preview sitemap.\n\n"
         )
     else:
         surface_block = (
             f"## Live Public Surfaces\n"
-            f"- [Public Showcase & ROI Calculator]({site_url}/): Interactive unmanned door simulator, white-label theme switcher, ROI calculator, and pilot request form.\n"
+            f"- [Public Showcase & ROI Calculator]({site_url}/): Interactive product preview, white-label theme switcher, ROI calculator, and pilot request form.\n"
             f"- [Member App]({app_url}/): Free white-labeled member training and check-in PWA.\n"
-            f"- [Operator Console]({console_url}/): Gym admin branding, unmanned door schedules, and member operations.\n"
+            f"- [Operator Console]({console_url}/): Gym admin branding, check-in, and member operations.\n"
             f"- [XML Sitemap]({site_url}/sitemap.xml): Public indexable sitemap.\n\n"
         )
     llms_txt = (
-        f"# {brand} — Global Multi-Tenant B2B Gym Revenue OS & Unmanned Door Access\n\n"
-        f"> English-first global multi-tenant operating system for independent gyms and boutique fitness studios, with Norway (`NO`) as the first localized `CountryPack`. Operated by BLACKFORGE AS (org.nr 937 768 532; VAT/MVA not yet registered below statutory threshold).\n"
-        f"> The gym pays a predictable SaaS floor (4 900–9 900 NOK/mo in the Norway pack); members train free in a white-labeled app.\n\n"
-        f"## Core Capabilities (Anti-Commodity Physical & Revenue Anchors)\n"
-        f"- Unmanned physical door access (05:00–23:00): Unloc, Salto KS, Shelly, and HMAC webhook door unlocks with single-use 30s grants.\n"
-        f"- Fastest-in-class member workout & nutrition ledger: 254 lifts, 253 illustrations, rack-aware dumbbell rounding, 10-minute Strong/Hevy/CSV member migration with dry-run preview & 1-click atomic undo, and localized nutrition tables.\n"
-        f"- Embedded gym commerce: 70/30 supplement gross-profit share (proven 3rd-party SKUs + private-label path) and local recurring billing rails (Vipps / AvtaleGiro in Norway `CountryPack`).\n"
-        f"- White-label multi-tenant branding synced live from the Operator Console into the member PWA.\n\n"
+        f"# {brand} — Gym operator console and member app\n\n"
+        f"> English-first operating system for independent gyms and boutique fitness studios, with Norway (`NO`) as the first localized `CountryPack`. Operated by BLACKFORGE AS (org.nr 937 768 532; VAT/MVA not yet registered below statutory threshold).\n"
+        f"> The gym pays a flat license (4 900–9 900 NOK/mo in the Norway pack); members train free in a white-labeled app.\n\n"
+        f"## Core Capabilities\n"
+        f"- Front-desk check-in: the member app shows a QR and text code that changes every 30 seconds and works once. CoreFit does not open doors.\n"
+        f"- Member workouts: 254 lifts, rack-aware dumbbell rounding, offline set logging, and Strong/Hevy/FitNotes history import with preview.\n"
+        f"- Member list import from CSV with preview; optional supplement pre-order with desk pickup (70/30 gross-profit share).\n"
+        f"- Your gym name, logo, and color in the member app. CoreFit does not move AvtaleGiro mandates and does not send e-invoices (EHF).\n\n"
         f"{surface_block}"
         f"## Norsk Bokmål (Kort oversikt — Norway CountryPack)\n"
         f"- Norsk senterkonsoll og gratis medlemsapp for uavhengige treningssentre: 4 900–9 900 kr/mnd (0 % MVA — BLACKFORGE AS er ikke MVA-registrert), 0 kr for medlemmer.\n"
-        f"- Ubemannet inngang 05:00–23:00 (Unloc / Salto KS / Shelly), 10-minutters medlemsimport med 1-klikks angring, Vipps / AvtaleGiro og 70/30-margin på kosttilskudd i egen app.\n"
+        f"- Innsjekk i skranken med kode, import av medlemsliste og treningslogg, og valgfritt salg av kosttilskudd. CoreFit åpner ikke dører og flytter ikke AvtaleGiro-avtaler.\n"
     )
+    # Claims the product does not back must not come back (door access waits for a real door test).
+    unbacked = [
+        "door access", "unlock", "unmanned", "ubemannet", "dørtilgang", "d\\u00f8rtilgang",
+        "salto", "unloc", "shelly", "anti-passback", "1-click", "zero-downtime", "kid ", "saf-t",
+        "ready in production",
+    ]
+    public_text = (page + "\n" + llms_txt).lower()
+    claimed = [s for s in unbacked if s in public_text]
+    if claimed:
+        print("unbacked product claim guard failed:", claimed, file=sys.stderr)
+        return 1
     (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
     guard_errors = check_dist_guards(DIST, is_pages_preview=is_pages_preview, inline_js=js)
     if guard_errors:
