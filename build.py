@@ -35,7 +35,9 @@ def load_config() -> dict[str, str]:
 
 
 CONFIG = load_config()
-CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
+# The published BLACKFORGE address (blackforgeworks.com). Without it a gym has no way to reach anyone.
+DEFAULT_CONTACT_EMAIL = "business@blackforgeworks.com"
+CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "").strip() or DEFAULT_CONTACT_EMAIL
 
 FORBIDDEN_VAT_TOKENS = (
     "eks. mva",
@@ -304,7 +306,7 @@ def main() -> int:
     page = re.sub(r"\{\{img:([^}]*)\}\}", lambda m: photo(m, preloads), page)
     page = re.sub(r"\{\{shot:([^}]*)\}\}", shot, page)
     cfg = load_config()
-    contact_email = os.environ.get("CONTACT_EMAIL", "").strip()
+    contact_email = CONTACT_EMAIL
     site_url = cfg["SITE_URL"]
     brand = cfg["BRAND"]
     app_url = cfg["APP_URL"]
@@ -312,8 +314,9 @@ def main() -> int:
     is_pages_preview = is_staging_host(site_url)
     withhold_surface_hosts = is_pages_preview or is_staging_host(app_url) or is_staging_host(console_url)
 
-    contact = (f'<a class="btn" href="mailto:{html.escape(contact_email)}"><span data-i18n="contact_btn">Get in touch</span> {ARROW}</a>'
-               if contact_email else "")
+    contact = (f'<a class="btn" id="pilot-contact" href="mailto:{html.escape(contact_email)}?subject=CoreFit%20pilot%20request">'
+               f'<span data-i18n="contact_btn">Get in touch</span> {ARROW}</a>')
+    contact_line = f'<a href="mailto:{html.escape(contact_email)}">{html.escape(contact_email)}</a>'
     json_ld = build_json_ld(brand, site_url, is_pages_preview=is_pages_preview)
     if is_pages_preview:
         head_meta_urls = f'<meta property="og:image" content="og.jpg">\n{json_ld}'
@@ -367,7 +370,8 @@ def main() -> int:
         "LOGO": LOGO,
         "ARROW": ARROW,
         "CONTACT_BUTTON": contact,
-        "APP_BTN_MOD": " btn--ghost" if contact_email else "",
+        "CONTACT_LINE": contact_line,
+        "APP_BTN_MOD": " btn--ghost",
         "PRELOADS": "\n".join(preloads),
         "HEAD_META_URLS": head_meta_urls,
         "STAGING_BANNER": staging_banner,
@@ -393,6 +397,7 @@ def main() -> int:
         'href="#produkt"',
         'id="pilot-skjema"',
         'id="pilot-aff"',
+        'id="pilot-contact"',
         'id="roi-mva-unrec"',
         "mval.",
         'data-accent="#E3562D"',
